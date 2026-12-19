@@ -1,0 +1,288 @@
+{
+  "channels": [
+    "actual_q",
+    "command_q",
+    "dq",
+    "is_moving",
+    "present_load_raw",
+    "tau_abs",
+    "temperature",
+    "voltage"
+  ],
+  "command_correlation": [
+    [
+      1.0,
+      -0.99940012,
+      0.49031794,
+      -0.46358728,
+      0.49031794,
+      -0.46358728
+    ],
+    [
+      -0.99940012,
+      1.0,
+      -0.51664067,
+      0.43647271,
+      -0.46358728,
+      0.49031794
+    ],
+    [
+      0.49031794,
+      -0.51664067,
+      1.0,
+      0.49031794,
+      -0.46358728,
+      -0.99940012
+    ],
+    [
+      -0.46358728,
+      0.43647271,
+      0.49031794,
+      1.0,
+      -0.99940012,
+      -0.51664067
+    ],
+    [
+      0.49031794,
+      -0.46358728,
+      -0.46358728,
+      -0.99940012,
+      1.0,
+      0.49031794
+    ],
+    [
+      -0.46358728,
+      0.49031794,
+      -0.99940012,
+      -0.51664067,
+      0.49031794,
+      1.0
+    ]
+  ],
+  "experiment": "so101-sysid-50motion-train-actuator-bandwidth",
+  "fields": 48,
+  "file": "so101-sysid-50motion-train-actuator-bandwidth.parquet",
+  "interpretation": "Native reported units. Tracking error only, no actuator model scored.",
+  "joint_order": [
+    "elbow",
+    "jaw",
+    "pitch",
+    "rotation",
+    "wrist_pitch",
+    "wrist_roll"
+  ],
+  "records": 1873752,
+  "sha256": "fd635358a50977901a316b87511b03966166eb35612bacdc0d5e6e60a85b94a6",
+  "signals": {
+    "elbow": {
+      "actual_range": [
+        -0.11428156869748027,
+        0.14956312681885
+      ],
+      "command_age_ms": {
+        "max": 115.471004,
+        "median": 10.102274999999999,
+        "min": 0.223521,
+        "p99": 53.255248
+      },
+      "command_count": 6000,
+      "command_period_ms": {
+        "max": 115.73615099999999,
+        "median": 16.862156,
+        "min": 1.636691,
+        "p99": 58.60065903999991
+      },
+      "command_range": [
+        -0.15000000000000002,
+        0.15000000000000002
+      ],
+      "command_span_s": 119.97163389200001,
+      "first_goal": 0.04800000000000004,
+      "last_q_before_first_goal": 0.09433981845496693,
+      "pre_command_readings": 6,
+      "reading_count": 43756,
+      "sensor_period_ms": {
+        "max": 50.026809,
+        "median": 2.091982,
+        "min": 2.000194,
+        "p99": 28.488247739999995
+      },
+      "tracking_mae_raw_units": 0.028110881915747347
+    },
+    "jaw": {
+      "actual_range": [
+        0.355463347164592,
+        0.6431535269709544
+      ],
+      "command_age_ms": {
+        "max": 115.471004,
+        "median": 10.102274999999999,
+        "min": 0.223521,
+        "p99": 53.255248
+      },
+      "command_count": 6000,
+      "command_period_ms": {
+        "max": 115.73615099999999,
+        "median": 16.862156,
+        "min": 1.636691,
+        "p99": 58.60065903999991
+      },
+      "command_range": [
+        0.35,
+        0.65
+      ],
+      "command_span_s": 119.97163389200001,
+      "first_goal": 0.455,
+      "last_q_before_first_goal": 0.45712309820193636,
+      "pre_command_readings": 6,
+      "reading_count": 43756,
+      "sensor_period_ms": {
+        "max": 50.026809,
+        "median": 2.091982,
+        "min": 2.000194,
+        "p99": 28.488247739999995
+      },
+      "tracking_mae_raw_units": 0.011715140501877101
+    },
+    "pitch": {
+      "actual_range": [
+        -0.8482913757007595,
+        -0.5506991028509451
+      ],
+      "command_age_ms": {
+        "max": 115.471004,
+        "median": 10.102274999999999,
+        "min": 0.223521,
+        "p99": 53.255248
+      },
+      "command_count": 6000,
+      "command_period_ms": {
+        "max": 115.73615099999999,
+        "median": 16.862156,
+        "min": 1.636691,
+        "p99": 58.60065903999991
+      },
+      "command_range": [
+        -0.85,
+        -0.5499999999999999
+      ],
+      "command_span_s": 119.97163389200001,
+      "first_goal": -0.751,
+      "last_q_before_first_goal": -0.7516505860639642,
+      "pre_command_readings": 6,
+      "reading_count": 43756,
+      "sensor_period_ms": {
+        "max": 50.026809,
+        "median": 2.091982,
+        "min": 2.000194,
+        "p99": 28.488247739999995
+      },
+      "tracking_mae_raw_units": 0.012915948618967034
+    },
+    "rotation": {
+      "actual_range": [
+        -0.14112623248547898,
+        0.13959225169759334
+      ],
+      "command_age_ms": {
+        "max": 115.471004,
+        "median": 10.102274999999999,
+        "min": 0.223521,
+        "p99": 53.255248
+      },
+      "command_count": 6000,
+      "command_period_ms": {
+        "max": 115.73615099999999,
+        "median": 16.862156,
+        "min": 1.636691,
+        "p99": 58.60065903999991
+      },
+      "command_range": [
+        -0.15,
+        0.15
+      ],
+      "command_span_s": 119.97163389200001,
+      "first_goal": -0.15,
+      "last_q_before_first_goal": -0.14112623248547898,
+      "pre_command_readings": 6,
+      "reading_count": 43756,
+      "sensor_period_ms": {
+        "max": 50.026809,
+        "median": 2.091982,
+        "min": 2.000194,
+        "p99": 28.488247739999995
+      },
+      "tracking_mae_raw_units": 0.014810127422271745
+    },
+    "wrist_pitch": {
+      "actual_range": [
+        -0.13575729972787923,
+        0.1449611844551931
+      ],
+      "command_age_ms": {
+        "max": 115.471004,
+        "median": 10.102274999999999,
+        "min": 0.223521,
+        "p99": 53.255248
+      },
+      "command_count": 6000,
+      "command_period_ms": {
+        "max": 115.73615099999999,
+        "median": 16.862156,
+        "min": 1.636691,
+        "p99": 58.60065903999991
+      },
+      "command_range": [
+        -0.15,
+        0.15
+      ],
+      "command_span_s": 119.97163389200001,
+      "first_goal": 0.147,
+      "last_q_before_first_goal": 0.1418932228794218,
+      "pre_command_readings": 6,
+      "reading_count": 43756,
+      "sensor_period_ms": {
+        "max": 50.026809,
+        "median": 2.091982,
+        "min": 2.000194,
+        "p99": 28.488247739999995
+      },
+      "tracking_mae_raw_units": 0.016976070003696577
+    },
+    "wrist_roll": {
+      "actual_range": [
+        -0.14035924209153616,
+        0.14035924209153616
+      ],
+      "command_age_ms": {
+        "max": 115.471004,
+        "median": 10.102274999999999,
+        "min": 0.223521,
+        "p99": 53.255248
+      },
+      "command_count": 6000,
+      "command_period_ms": {
+        "max": 115.73615099999999,
+        "median": 16.862156,
+        "min": 1.636691,
+        "p99": 58.60065903999991
+      },
+      "command_range": [
+        -0.15,
+        0.15
+      ],
+      "command_span_s": 119.97163389200001,
+      "first_goal": 0.054,
+      "last_q_before_first_goal": 0.04678641403051206,
+      "pre_command_readings": 6,
+      "reading_count": 43756,
+      "sensor_period_ms": {
+        "max": 50.026809,
+        "median": 2.091982,
+        "min": 2.000194,
+        "p99": 28.488247739999995
+      },
+      "tracking_mae_raw_units": 0.014100888807653271
+    }
+  }
+}

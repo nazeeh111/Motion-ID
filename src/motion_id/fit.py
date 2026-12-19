@@ -49,7 +49,10 @@ def _accelerator():
         obj = lib.objective
         obj.argtypes = [ptr, ptr, ctypes.c_size_t, ctypes.c_size_t, ptr]
         obj.restype = ctypes.c_double
-        return fn, obj
+        hold = lib.hold
+        hold.argtypes = [ptr, ptr, ctypes.c_size_t, ctypes.c_size_t, ptr, ptr, ptr, ptr, ptr]
+        hold.restype = None
+        return fn, obj, hold
 
 
 class FastRollout:

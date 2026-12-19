@@ -60,6 +60,20 @@ def parser():
 def main(argv=None):
     p = parser()
     a = p.parse_args(argv)
+    paths = vars(a)
+    destination = paths.get("out") or paths.get("csv")
+    if destination is not None:
+        inputs = [paths.get(k) for k in ("run", "source", "model", "rig")]
+        inputs += paths.get("runs", []) + paths.get("calibration", [])
+        if any(
+            source is not None
+            and (
+                source.resolve() == destination.resolve()
+                or (destination.exists() and source.exists() and destination.samefile(source))
+            )
+            for source in inputs
+        ):
+            p.error("Output would overwrite an input file")
     try:
         if a.action == "fetch":
             print(fetch(a.archive))
@@ -100,6 +114,7 @@ def main(argv=None):
             r = Recording.load(a.run)
             y = replay(model, r, a.backend)
             stats = score(r, y, model.uncertainty)
+            stats["outside_fit_envelope"] = model.outside_fit(r)
             used = model.provenance.get("fit", []) + model.provenance.get("calibration", [])
             stats["used_for_fit_or_calibration"] = any(
                 row["source_sha256"] == r.source_sha256 for row in used
@@ -132,7 +147,15 @@ def main(argv=None):
                             ]
                         )
             print(json.dumps(stats, indent=2, allow_nan=False))
-    except (OSError, ValueError, RuntimeError, ImportError, TypeError, KeyError) as exc:
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        ImportError,
+        TypeError,
+        KeyError,
+        OverflowError,
+    ) as exc:
         p.error(str(exc))
 
 

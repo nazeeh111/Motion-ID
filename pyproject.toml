@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=77"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"
 
 [project]
 name = "motion-id"
@@ -20,16 +20,20 @@ Issues = "https://github.com/nazeeh111/Motion-ID/issues"
 [project.optional-dependencies]
 native = ["mujoco>=3.3,<5"]
 learning = ["torch>=2.4,<3"]
-bench = ["torch>=2.4,<3", "mujoco>=3.3,<5", "better-actuator-models==1.2.0", "scipy>=1.13,<2", "pytest>=8,<10"]
+bench = ["torch>=2.4,<3", "mujoco[sysid]==4.0.1", "better-actuator-models==1.2.0", "scipy>=1.13,<2", "pytest>=8,<10"]
 demo = ["pillow>=10,<14"]
+anchor = ["duckdb>=1.4,<3"]
 
 [project.scripts]
 motion-id = "motion_id.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
-[tool.setuptools.package-data]
-motion_id = ["*.c"]
+[tool.uv.build-backend]
+source-include = [
+    "bench/*.py", "bench/split.json", "bench/requirements.txt",
+    "docs/*.md", "docs/*.png", "examples/*.py", "examples/hip/*.json",
+    "examples/hip/*.csv", "tests/*.py", "models/*.json", "results/*.json",
+    "results/*.csv"
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

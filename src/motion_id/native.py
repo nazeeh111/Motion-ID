@@ -68,11 +68,16 @@ class Native:
         goal = float(goal)
         if not -math.pi <= goal <= math.pi or enabled not in (True, False):
             raise ValueError("Expected a radian goal and binary enable")
+        if self.m.opt.timestep != DT:
+            raise ValueError("A changed MuJoCo timestep violates the calibrated contract")
+        old_time = self.d.time
         q, v = float(self.d.qpos[0]), float(self.d.qvel[0])
         self.d.ctrl[0] = drive(self.model.params, self.rig, q, v, self.previous, goal, enabled)
         mj.mj_step(self.m, self.d)
         self.previous, self.tick = goal, self.tick + 1
-        if abs(self.d.time - self.tick * DT) > 1e-8 or not math.isfinite(self.d.qpos[0]):
+        if self.d.time != old_time + DT or not all(
+            map(math.isfinite, (self.d.qpos[0], self.d.qvel[0]))
+        ):
             raise FloatingPointError("MuJoCo time or state diverged")
         return float(self.d.qpos[0])
 

@@ -1,0 +1,145 @@
+{
+  "archive_sha256": "d0ad06eb792c02e94801a91a8fd85c342af4a6f2f82b99c413e2f5c1ebbdf1f6",
+  "first_timestamp_s": {
+    "max": 0.013390682870522141,
+    "median": 0.012500559678301215,
+    "min": 0.01088790490757674,
+    "p99": 0.01334365964634344
+  },
+  "grid_duration_s": 1036.645,
+  "grid_input_age_s": {
+    "max": 0.008673888985067713,
+    "median": 0.0022438554698602786,
+    "min": 0.0,
+    "p99": 0.004590959755703921
+  },
+  "initial_abs_reported_speed_rad_s": {
+    "max": 0.8209985808636541,
+    "median": 0.0,
+    "min": 0.0,
+    "p99": 0.7935162348116068
+  },
+  "nonempty_load_max_gravity_diff": 0.0,
+  "nonempty_load_max_inertia_diff": 8.673617379884035e-19,
+  "raw_duration_s": 1037.0570865926566,
+  "raw_period_s": {
+    "max": 0.009182756068184972,
+    "median": 0.0044974779593758285,
+    "min": 0.003691791440360248,
+    "p99": 0.004973004120402035
+  },
+  "raw_samples": 230727,
+  "rig_settings": {
+    "0": {
+      "arm_kg": 0.01618,
+      "arm_m": 0.1,
+      "gravity_Nm": 0.00793357985,
+      "inertia_kg_m2": 5.393333333333334e-05,
+      "module": "1",
+      "payload_inertia_kg_m2": 0.0,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "runs": 21,
+      "zero_dd": 1351.0
+    },
+    "1": {
+      "arm_kg": 0.01618,
+      "arm_m": 0.1,
+      "gravity_Nm": 0.14918464379000002,
+      "inertia_kg_m2": 0.0018394653333333336,
+      "module": "1",
+      "payload_inertia_kg_m2": 5.71e-05,
+      "payload_kg": 0.12003,
+      "payload_offset_m": 0.02,
+      "runs": 21,
+      "zero_dd": 1351.0
+    },
+    "2": {
+      "arm_kg": 0.02136,
+      "arm_m": 0.15,
+      "gravity_Nm": 0.14906402199499996,
+      "inertia_kg_m2": 0.0025096109999999997,
+      "module": "1",
+      "payload_inertia_kg_m2": 3.77e-05,
+      "payload_kg": 0.07999,
+      "payload_offset_m": 0.02,
+      "runs": 21,
+      "zero_dd": 1344.0
+    },
+    "3": {
+      "arm_kg": 0.02136,
+      "arm_m": 0.15,
+      "gravity_Nm": 0.4133708914649999,
+      "inertia_kg_m2": 0.007168116999999998,
+      "module": "1",
+      "payload_inertia_kg_m2": 0.0001144,
+      "payload_kg": 0.23853,
+      "payload_offset_m": 0.02,
+      "runs": 21,
+      "zero_dd": 1344.0
+    },
+    "4": {
+      "arm_kg": 0.0,
+      "arm_m": 0.0,
+      "gravity_Nm": 0.0,
+      "inertia_kg_m2": 0.0,
+      "module": "2",
+      "payload_inertia_kg_m2": 0.0,
+      "payload_kg": 0.0,
+      "payload_offset_m": 0.0,
+      "runs": 21,
+      "zero_dd": 1550.0
+    },
+    "5": {
+      "arm_kg": 0.01618,
+      "arm_m": 0.1,
+      "gravity_Nm": 0.08014190513000001,
+      "inertia_kg_m2": 0.0009662173333333335,
+      "module": "2",
+      "payload_inertia_kg_m2": 2.87e-05,
+      "payload_kg": 0.06136,
+      "payload_offset_m": 0.02,
+      "runs": 21,
+      "zero_dd": 1936.0
+    },
+    "6": {
+      "arm_kg": 0.01872,
+      "arm_m": 0.125,
+      "gravity_Nm": 0.24009719261499998,
+      "inertia_kg_m2": 0.0035546995,
+      "module": "2",
+      "payload_inertia_kg_m2": 7.68e-05,
+      "payload_kg": 0.16078,
+      "payload_offset_m": 0.02,
+      "runs": 21,
+      "zero_dd": 1942.0
+    },
+    "7": {
+      "arm_kg": 0.02136,
+      "arm_m": 0.15,
+      "gravity_Nm": 0.14908069329999998,
+      "inertia_kg_m2": 0.0025099,
+      "module": "2",
+      "payload_inertia_kg_m2": 3.77e-05,
+      "payload_kg": 0.08,
+      "payload_offset_m": 0.02,
+      "runs": 21,
+      "zero_dd": 1938.0
+    }
+  },
+  "roles": {
+    "calibration": 19,
+    "fit": 48,
+    "gain120": 28,
+    "gait_hip": 32,
+    "sin_time_square": 32,
+    "validation": 9
+  },
+  "tail_s": {
+    "max": 0.004947477525565347,
+    "median": 0.002529587752650997,
+    "min": 4.288843367206141e-05,
+    "p99": 0.004834883839357218
+  },
+  "unique_protocol_cells": 160
+}

@@ -113,3 +113,38 @@ def test_c99_equivalence():
     a = fit(runs, budget=32, fast=True)
     b = fit(runs, budget=32)
     assert a.params == b.params
+
+
+def test_fit_limits_and_no_input_overwrite(tmp_path):
+    source = tmp_path / "trajectory.json"
+    r = lift()
+    r.save(source)
+    original = source.read_bytes()
+    with pytest.raises(SystemExit):
+        main(["fit", str(source), "-o", str(source)])
+    assert source.read_bytes() == original
+    servo = fit([r], budget=4)
+    assert servo.outside_fit(r) == []
+    changed = replace(r, rig=replace(r.rig, kp=120))
+    assert servo.outside_fit(changed) == ["kp"]
+    copy = servo.payload()
+    copy["contract"]["dt_s"] = 1
+    assert servo.payload()["contract"]["dt_s"] == 0.005
+
+
+def test_cache_integrity_before_use(tmp_path, monkeypatch):
+    import io
+
+    from motion_id import dataset
+
+    archive = tmp_path / "download.zip"
+    monkeypatch.setattr(
+        dataset.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(b"truncated")
+    )
+    with pytest.raises(ValueError, match="integrity"):
+        dataset.fetch(archive)
+    assert not archive.exists()
+    archive.write_bytes(b"existing unrelated file")
+    with pytest.raises(ValueError, match="Existing"):
+        dataset.fetch(archive)
+    assert archive.read_bytes() == b"existing unrelated file"

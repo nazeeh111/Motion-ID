@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import shutil
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -17,15 +19,19 @@ def fetch(path):
             raise ValueError("Existing archive has the wrong SHA-256")
         return path
     path.parent.mkdir(exist_ok=True, parents=True)
-    tmp = path.with_suffix(".partial")
-    h = hashlib.sha256()
-    with urllib.request.urlopen(ARCHIVE_URL, timeout=120) as src, tmp.open("xb") as out:
-        while chunk := src.read(2**20):
-            h.update(chunk)
-            out.write(chunk)
-    if h.hexdigest() != ARCHIVE_SHA:
-        raise ValueError("Download failed integrity check")
-    tmp.replace(path)
+    # Verify the entire stream before publishing a new file. Use an anonymous
+    # temporary file, so cleanup never requires removing a destination directory.
+    with tempfile.TemporaryFile() as tmp:
+        h = hashlib.sha256()
+        with urllib.request.urlopen(ARCHIVE_URL, timeout=120) as src:
+            while chunk := src.read(2**20):
+                h.update(chunk)
+                tmp.write(chunk)
+        if h.hexdigest() != ARCHIVE_SHA:
+            raise ValueError("Download failed integrity check")
+        tmp.seek(0)
+        with path.open("xb") as out:
+            shutil.copyfileobj(tmp, out, length=2**20)
     return path
 
 
@@ -63,6 +69,7 @@ def prepare(archive, out):
     if len(keys) != 8:
         raise ValueError("Unexpected module and load configuration")
     manifest = []
+    outputs = {}
     for name, r in logs.items():
         rank = keys.index(key(r))
         split = role(r, rank)
@@ -72,7 +79,7 @@ def prepare(archive, out):
         path = prefix / Path(name).name
         if path.exists() and path.read_bytes() != encoded:
             raise ValueError(f"Different data already at {path}")
-        path.write_bytes(encoded)
+        outputs[path] = encoded
         manifest.append(
             dict(
                 member=name,
@@ -85,7 +92,15 @@ def prepare(archive, out):
                 n=len(r),
             )
         )
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    index = out / "manifest.json"
+    index_bytes = (json.dumps(manifest, indent=2) + "\n").encode()
+    if index.exists() and index.read_bytes() != index_bytes:
+        raise ValueError("Different data manifest already present")
+    outputs[index] = index_bytes
+    for target, content in outputs.items():
+        if not target.exists():
+            with target.open("xb") as f:
+                f.write(content)
     return manifest
 
 

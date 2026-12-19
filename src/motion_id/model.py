@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import math
 from dataclasses import asdict, dataclass, field
@@ -57,7 +58,7 @@ class Params:
     brake_ratio: float = 1.0
 
     def __post_init__(self):
-        for (key, value), (lo, hi) in zip(asdict(self).items(), BOUNDS, strict=False):
+        for (key, value), (lo, hi) in zip(asdict(self).items(), BOUNDS, strict=True):
             if not number(value) or not lo <= value <= hi:
                 raise ValueError(f"Invalid {key}, expected [{lo}, {hi}]")
 
@@ -93,7 +94,8 @@ class Model:
         if self.uncertainty is not None:
             u = self.uncertainty
             if (
-                u.get("method") != "trajectory-balanced-absolute-residual"
+                not isinstance(u, dict)
+                or u.get("method") != "trajectory-balanced-absolute-residual"
                 or u.get("target") != 0.90
                 or not number(u.get("radius_rad"))
                 or u["radius_rad"] < 0
@@ -104,7 +106,7 @@ class Model:
     def payload(self):
         return dict(
             schema=SCHEMA,
-            contract=CONTRACT,
+            contract=copy.deepcopy(CONTRACT),
             parameters=asdict(self.params),
             provenance=self.provenance,
             limits=self.limits,
@@ -119,7 +121,11 @@ class Model:
     @classmethod
     def load(cls, path):
         doc = json.loads(Path(path).read_bytes())
-        if doc.get("schema") != SCHEMA or doc.get("contract") != CONTRACT:
+        if (
+            not isinstance(doc, dict)
+            or doc.get("schema") != SCHEMA
+            or doc.get("contract") != CONTRACT
+        ):
             raise ValueError("Unsupported model schema or dynamics contract")
         if set(doc["parameters"]) != set(Params.__dataclass_fields__):
             raise ValueError("Missing or unknown model parameters")
@@ -131,7 +137,35 @@ class Model:
         )
 
     def key(self, rig):
-        return digest(encode([SCHEMA, asdict(self.params), asdict(rig)]))
+        return digest(
+            encode(
+                [
+                    SCHEMA,
+                    {k: float(v) for k, v in asdict(self.params).items()},
+                    {k: float(v) for k, v in asdict(rig).items()},
+                ]
+            )
+        )
+
+    def outside_fit(self, recording: Recording):
+        """Return observed fit limits crossed by this replay. These do not clip dynamics."""
+        if not self.limits:
+            return ["no_fit_envelope"]
+        r = recording
+        values = {
+            "kp": [r.rig.kp],
+            "load_inertia_kg_m2": [r.rig.inertia],
+            "gravity_amplitude_nm": [r.rig.gravity],
+            "goal_rad": [float(r.command.min()), float(r.command.max())],
+        }
+        issues = []
+        for key, seen in values.items():
+            low, high = self.limits[key]
+            if min(seen) < low or max(seen) > high:
+                issues.append(key)
+        if r.duration > self.limits["max_run_s"]:
+            issues.append("max_run_s")
+        return issues
 
 
 @dataclass(frozen=True)
@@ -145,7 +179,7 @@ class State:
         if (
             not all(number(v) for v in (self.q_rad, self.v_rad_s, self.previous_goal_rad))
             or type(self.tick) is not int
-            or self.tick < 0
+            or not 0 <= self.tick < 2**53
             or abs(self.previous_goal_rad) > math.pi
         ):
             raise ValueError("Invalid servo state")

@@ -152,7 +152,7 @@ class Recording:
     @classmethod
     def load(cls, path):
         d = json.loads(Path(path).read_bytes())
-        if d.get("schema") != FORMAT or d.get("dt_s") != DT:
+        if not isinstance(d, dict) or d.get("schema") != FORMAT or d.get("dt_s") != DT:
             raise ValueError("Unsupported recording schema or tick")
         return cls(
             Rig(**d["rig"]),

@@ -55,17 +55,27 @@ class Batch:
             raise ValueError("Invalid reset state")
         self.q, self.v, self.previous = [
             old.index_copy(0, idx, value)
-            for old, value in zip((self.q, self.v, self.previous), values, strict=False)
+            for old, value in zip((self.q, self.v, self.previous), values, strict=True)
         ]
         self.tick = self.tick.index_fill(0, idx, 0)
 
     def snapshot(self):
+        def portable(goal):
+            # The rounded float32 encoding of pi is just outside the float64 interval.
+            if self.dtype == torch.float32 and abs(goal) == 3.1415927410125732:
+                return math.copysign(math.pi, goal)
+            return goal
+
         rows = zip(
             *(a.detach().cpu().tolist() for a in (self.q, self.v, self.previous, self.tick)),
-            strict=False,
+            strict=True,
         )
         return [
-            pack_state(self.model, rig, State(*row))
+            pack_state(
+                self.model,
+                rig,
+                State(row[0], row[1], portable(row[2]), row[3]),
+            )
             for rig, row in zip(self.rigs, rows, strict=True)
         ]
 
@@ -75,7 +85,7 @@ class Batch:
             raise ValueError("Expected one snapshot per selected environment")
         states = [
             unpack_state(self.model, self.rigs[i], s)
-            for i, s in zip(idx.tolist(), snapshots, strict=False)
+            for i, s in zip(idx.tolist(), snapshots, strict=True)
         ]
         self.reset(
             [s.q_rad for s in states],
@@ -85,6 +95,60 @@ class Batch:
         )
         ticks = torch.tensor([s.tick for s in states], dtype=torch.int64, device=self.device)
         self.tick = self.tick.index_copy(0, idx, ticks)
+
+    def hold_cpu(self, goal, enabled=True, ticks=1):
+        """Fuse an action hold for CPU sampling under torch.no_grad().
+
+        Requires float64, an explicit positive number of ticks and a C99
+        compiler. The policy still trains in torch. For gradients through the
+        dynamics use step_tensors instead.
+        """
+        from dataclasses import asdict
+
+        import numpy as np
+
+        from .fit import _accelerator
+
+        if self.device.type != "cpu" or self.dtype != torch.float64 or torch.is_grad_enabled():
+            raise RuntimeError("Use float64 CPU tensors and torch.no_grad() for hold_cpu")
+        if type(ticks) is not int or not 1 <= ticks <= 1_000_000:
+            raise ValueError("Invalid tick count")
+        if not hasattr(self, "_fused"):
+            self._fused = _accelerator()[2]
+            self._parameters = np.array(
+                list(asdict(self.model.params).values()), dtype=np.float64
+            )
+            self._rig_data = np.array(
+                [[getattr(r, key) for r in self.rigs] for key in ("kp", "inertia", "gravity")],
+                dtype=np.float64,
+            ).ravel()
+        u = self._tensor(goal).expand(self.n).contiguous()
+        on = torch.as_tensor(enabled, device=self.device).expand(self.n)
+        if on.dtype != torch.bool or not torch.isfinite(u).all() or (u.abs() > math.pi).any():
+            raise ValueError("Expected bounded radian goals and boolean flags")
+        q = self.q.detach().contiguous().clone()
+        v = self.v.detach().contiguous().clone()
+        previous = self.previous.detach().contiguous()
+        if (
+            any(a.shape != (self.n,) for a in (q, v, previous))
+            or self._rig_data.size != 3 * self.n
+            or self._parameters.size != 12
+        ):
+            raise ValueError("Inconsistent batch dimensions")
+        self._fused(
+            self._parameters,
+            self._rig_data,
+            self.n,
+            ticks,
+            previous.numpy(),
+            u.detach().numpy(),
+            on.double().contiguous().numpy(),
+            q.numpy(),
+            v.numpy(),
+        )
+        self.q, self.v, self.previous = q, v, u.detach().clone()
+        self.tick = self.tick + ticks
+        return self.q
 
     def step(self, goal, enabled=True):
         goal = self._tensor(goal).expand(self.n)
