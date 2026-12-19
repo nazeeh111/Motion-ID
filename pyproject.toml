@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motion-id"
+version = "0.1.0"
+description = "Identify executable servo dynamics from command and motion recordings"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Motion ID contributors"}]
+dependencies = ["numpy>=1.26,<3"]
+
+[project.urls]
+Source = "https://github.com/nazeeh111/Motion-ID"
+Issues = "https://github.com/nazeeh111/Motion-ID/issues"
+
+[project.optional-dependencies]
+native = ["mujoco>=3.3,<5"]
+learning = ["torch>=2.4,<3"]
+bench = ["torch>=2.4,<3", "mujoco>=3.3,<5", "better-actuator-models==1.2.0", "scipy>=1.13,<2", "pytest>=8,<10"]
+demo = ["pillow>=10,<14"]
+
+[project.scripts]
+motion-id = "motion_id.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+motion_id = ["*.c"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

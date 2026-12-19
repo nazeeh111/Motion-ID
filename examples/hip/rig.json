@@ -1,0 +1,8 @@
+{
+  "kp": 80.0,
+  "arm_mass": 0.02136,
+  "arm_length": 0.15,
+  "payload_mass": 0.07999,
+  "payload_offset": 0.02,
+  "payload_inertia": 3.77e-05
+}

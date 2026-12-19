@@ -1,0 +1,1682 @@
+[
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h40m57.json",
+    "raw": "181c0b070e7bf58f0d49f05f899737cb63f0fba84a4583660ca08e56ce6d8f2f",
+    "grid": "f71415698e5f7cbc8ffeb2f7652dd25c825c52908d0c47172338bacc287fbc40",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 2,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h41m05.json",
+    "raw": "934bcf420f7cdd5eadc1764e2e050b03eb5915483501fd784c61ca298a29665d",
+    "grid": "9dd78aa5e658631009a38b0a84544b1358b5c241819f6ef4ecd61875c98835d2",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 2,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h41m14.json",
+    "raw": "6f5eb552cd36a9a335bd4ef57c8cbdc8995f66ac71380ca2d486b53c21c4c602",
+    "grid": "0ff7730703b57d79148ad045062b2982d80ef7ae57aa3aee46778f4d3bbdd209",
+    "role": "calibration",
+    "family": "up_and_down",
+    "rig": 2,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h41m23.json",
+    "raw": "9a50b6dfe5e7723f0536b45392fb9ed37a729734bcef36b8c2e24a909669e773",
+    "grid": "93fba0bdfb7d56f90f2ac81b2782695548af0b4ad97f2687a0212dbc286387ad",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 2,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h41m31.json",
+    "raw": "9d565a9802e65a4ea0e49da6d99d879bb876243b028eeca03f1eaae2fcc9642f",
+    "grid": "37225fc51c9e1c86c57d582d8ec370f8b36bd408d28ac76ec638178c261e8f21",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 2,
+    "kp": 80.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h41m41.json",
+    "raw": "11d01e31c11c2dc86bc2f1e0f207ab8e30618f7b1cff94de41426c847c7bbaa4",
+    "grid": "49232502e24ed1bb4adfbd69b277384157a82b55d33448acb2559c0692b19fd1",
+    "role": "calibration",
+    "family": "lift_and_drop",
+    "rig": 2,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h41m49.json",
+    "raw": "e022ea6f46c9992e69426247d16117d188bcf46b6638bb997f480bd33e0df136",
+    "grid": "a345f1c57bbe22119d5cd5dac6a50aa8d19bee593d675b98b98cf643a7972b2c",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 2,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h41m58.json",
+    "raw": "c6fd9a6a24db04853a38740defc8657c391420573d322fd4b6a634e6fe46ff49",
+    "grid": "07d677718b37145356c587c3b64b7a77b768ad8464b0d94913bf986522a44324",
+    "role": "validation",
+    "family": "up_and_down",
+    "rig": 2,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h42m08.json",
+    "raw": "5afe603cf65e81103f02d0bf7a7da6c7d8592dc0b6f28eeeda8dba82361b5d1f",
+    "grid": "4c9d07248d47d02c8389d3e5a65cd3f765ab63f2403b72b03117c16966d0f782",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 2,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h42m16.json",
+    "raw": "1657b495acf6cfd68d7106393b4d23cb6a5db03c21a18ec044c0e73ff23b01ae",
+    "grid": "3e5c24890291afc435e0e706f159ba669756e9d93df7f155d41cff1a0c4982c9",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 2,
+    "kp": 40.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h42m25.json",
+    "raw": "a56e561f962e9ce308e4bd2493fa78b1eea7b56f1dfec80a470064b4e87b0688",
+    "grid": "01765bbae1167960512f2247439ffe515d78a73f7bd88aa08bfd0cb6eb8dc87d",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 2,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h42m33.json",
+    "raw": "9a679042879b6b47c02eee6c0b8426e59698ec3087bb59e88cab9be7b76bb018",
+    "grid": "893ae9475bcfdd1109c77540f4ba10d7a2f96d06c88c3540dbc238556c5d493e",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 2,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h42m42.json",
+    "raw": "f264d25603c9fa59f1cc51eb60707f9c1f5e88655aa067593e90fce2f8846d48",
+    "grid": "11b2455cc926384d0ef2eaef65b7ef6acce7be80d6fdc59d7af7b71739d4b125",
+    "role": "gain120",
+    "family": "up_and_down",
+    "rig": 2,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h42m52.json",
+    "raw": "de76de3553260c8996e18608d15b13b83de0ff811038479e7c3d0c8e1672d55e",
+    "grid": "91436fec22709c221787cbdc455af6566609351f959cfbd1e6c8d15297bc33a5",
+    "role": "gain120",
+    "family": "sin_sin",
+    "rig": 2,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h43m00.json",
+    "raw": "3dc02c8c7ac3b6311656cc5c3a5b0a59a68bf48f5fc107e9d819626599d57209",
+    "grid": "2e895d65d2d1e8b90b7f6353f6a75781659ce59bbe035d9def462ad9e89617fc",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 2,
+    "kp": 120.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h43m09.json",
+    "raw": "8d0cf1832812fde84bb0d355f70017bbb85fb11ee2bab689c9ac8029fe39e172",
+    "grid": "a7f00a6e6c06faffba1db54e2b9cfcbc131d7c252d54faa350d4350639606cb8",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 2,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h43m17.json",
+    "raw": "1f6c0cceab61bf7868f6329ac2d6794f46c882119bc294d3c95d929caf1003b1",
+    "grid": "e0ced55318dd5b017bc4dfe792d71c4e6c1c42c57e8db0af202cde26ed451652",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 2,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h43m26.json",
+    "raw": "f83abc0076c1c754a60111549014b53f05f99bcb881211e5375a9a267255f490",
+    "grid": "f739324abf800ac60462cfd36a5c7c48f0498df42944ec12e60fee6f5b29c039",
+    "role": "calibration",
+    "family": "up_and_down",
+    "rig": 2,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h43m36.json",
+    "raw": "78e4d6f7b5fbeabb9fcc2aafaf24ef41952c73afa07583d683157689599f19c5",
+    "grid": "cffe7a73d6e3c2efacdd4d4dc9b56ff2ff7709336952d91e24465fead1be6d5e",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 2,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h43m44.json",
+    "raw": "87cf2769089a8894f4e44bc88ea94e3dac5c1fce51f65f53d4045931880c19a6",
+    "grid": "13e750a657e72ce7dfa4d33e61f7df47d1422caa7d65ff07a88c9e21d188ad40",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 2,
+    "kp": 160.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h43m54.json",
+    "raw": "a5750c8a5b96f048b0064fe2143fee300aa6dc95976bfc23c36f99aabb1a57b9",
+    "grid": "ae32d3451540039e1475e552fec986f05522e7169cf995017510d59c31dfb1a7",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 2,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h52m45.json",
+    "raw": "3f6d27fb71b6678b04c1964f8d61337f5929147fd66314c5c74e0ec47cfa15f7",
+    "grid": "431dd55252b62686669081d0ff76216ed1afb52ddba4a803aef75293ad66e9e6",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 3,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h52m53.json",
+    "raw": "a429a681e0daf55dc3e950d3ccdd7ba2beb98dae4f9f5d2a3be0185809bef8ec",
+    "grid": "d410791b0ba48b81b065db866adbcde5d6a9cd87260bc400cba872a340c8b6ef",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 3,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h53m02.json",
+    "raw": "b7466055770fc848bc9c85efe2f3d442bb815e4ae38ff3d89258cb25acc9f2e7",
+    "grid": "049995961f30ed3d3c06a2f0bb469c152427854587164c5352e6c06e5c7f9461",
+    "role": "calibration",
+    "family": "up_and_down",
+    "rig": 3,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h53m11.json",
+    "raw": "a7a42766b78e48fbb38b2b8747b795b57da610a2414e5ab807914b659a2814b0",
+    "grid": "3dac426ad9e14bdc34040d455c30ad5e861924f9d066ab1c7c5420d546ae6772",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 3,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h53m19.json",
+    "raw": "396da257a4b3af8442d9f6f78d9d4f1108d2f7a73ff0ee072fdd7ad6dd4cda02",
+    "grid": "70368fdca5cffb564110edad162108561613777106645c61d98217514f173e0c",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 3,
+    "kp": 80.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h53m29.json",
+    "raw": "f8cddceb967009b8d0c8d20de4f1237b019749b1a170b68b5e237bd14e404435",
+    "grid": "f07cbed4c1d6f78ae67889eaf45503e89feb0843b03a1a04faa2a6b85e199bc7",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 3,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h53m37.json",
+    "raw": "0b17cabe40367240e867af77d07baeb014fbbae6855ea624bf0ba7a787c66311",
+    "grid": "a175398e1d78497e0b4c2ec33e6b65e8ceb33505454b04b3e122ca9cff78e6e2",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 3,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h53m45.json",
+    "raw": "7b1b3a5f66a51fb85d7b1023095c6f4e2ccbf2202c6dd37fb66dc345500a19e7",
+    "grid": "7a25347cb309931c685c73471004d92e904bbf8f0d3298fafb30c6372de76430",
+    "role": "calibration",
+    "family": "up_and_down",
+    "rig": 3,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h53m54.json",
+    "raw": "9835cdc197a0c76db1e54cf238f10e94f6d8b97b0d1f1bd3acffb33435ed2cf2",
+    "grid": "44c180b3282531496479b6d035043f01e11af5ff573dff875f9abfb982e66261",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 3,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h54m02.json",
+    "raw": "4ef4480d6af54482b81d8bc37debaa3b00dce2f51d2973c7917648e76d04eab2",
+    "grid": "5461e5fbc99c0856946d2cdc464e03bb7394fba009f4c4fff58728b205dd2fe1",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 3,
+    "kp": 40.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h54m11.json",
+    "raw": "a4b3f677494151e9bac0012887aea20546395bedda1b3c3078e7577bdb4b9074",
+    "grid": "e827873612f8b15ec1c712cf473813508540a164db74a9af9585af98cf0d3058",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 3,
+    "kp": 120.0,
+    "n": 1196
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h54m19.json",
+    "raw": "7b988dace547e1c462433dbc2c4be5412cda9f4732dc275bd7c12a4642e9dbbe",
+    "grid": "8981ca08812d67efd42ad6805b192de05ace135a8bc5306362b6dd85d99d767a",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 3,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h54m28.json",
+    "raw": "df7672bd7c2d2f0f25a885aad007600946572eeab4aae099bb88fdf0955ae015",
+    "grid": "120f17fa5f848290e9bb0bd4d2dc08f6b7296c211be7ca0a8c6b01400c4f8746",
+    "role": "gain120",
+    "family": "up_and_down",
+    "rig": 3,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h54m38.json",
+    "raw": "376e4f24bbde7ff6e177b91b79536fb4e36da21258332b60b92b92e318348181",
+    "grid": "5651b2a5282b6bdac8e921284f75d93590edbdb305c65d5a1c3b64d47cff34d7",
+    "role": "gain120",
+    "family": "sin_sin",
+    "rig": 3,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h54m46.json",
+    "raw": "aea9d4c408aa98087a7d34a6a172ef1327504f92ffb6b897f4ea29633c40169e",
+    "grid": "0904ee826b0651fc00844ac8bd84595075826225cdedc80855880376cbec30a7",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 3,
+    "kp": 120.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h54m55.json",
+    "raw": "e598606e2ed28ce8eed0a4cf71ba49d767f02672fdf3a29d5ce21b691b9aa646",
+    "grid": "8bffa7a7193fa33d2508f348aa53c19f50dbca0dc9bc21a0d56deef8f33b0dca",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 3,
+    "kp": 160.0,
+    "n": 1196
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h55m03.json",
+    "raw": "f9d4e5c3fb86695a93da66be9e89d3868b0b27dfb9b018ebe4555782610bb528",
+    "grid": "5c7421e299fbf096bd61a18e711cb025694da7d69efb3643d2d51a6d5580b399",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 3,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h55m12.json",
+    "raw": "00a62d35668e8522c9f26acf1c50ab0efbf860ee158a9121d1e7c448295d52d2",
+    "grid": "4f1d7f594cf8b3ba844ae89a16f4dd86cec9080a03bf8a65f0a44bbc73554d65",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 3,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h55m22.json",
+    "raw": "fde85cdc0f16b34e4d187f5c0c113d77d84ee087be7fed412faf19f3b638ad8a",
+    "grid": "40a36528d213660e24d91d0dee1df7066f3969e9947ae55e33297bbd6c5a3e4e",
+    "role": "validation",
+    "family": "sin_sin",
+    "rig": 3,
+    "kp": 160.0,
+    "n": 1196
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h55m30.json",
+    "raw": "fc9f7678badf08cb9c1ffd2162a4859be9193ab96e91ded735e66b9bf9b1fa65",
+    "grid": "c5fd8f83a44d4c57fdc65c5654a13cb3c228eca67b203ecd25f3247a35f57dd9",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 3,
+    "kp": 160.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_15h55m39.json",
+    "raw": "4ffa7629879c5daed4e20504467d7b2d1eb25f57bd209ab3ce8ceca83edf3841",
+    "grid": "198b8216b63d7adf6911edeec742d34c6b59acb84bcc232e7d41db88810d7b27",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 3,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h26m09.json",
+    "raw": "f51910f05c26a2daf697dbb5e53c41c98178cc11c94c937aaed8bd73b2151db3",
+    "grid": "80adadeb327d908f3c3367c91dd00c0c6ab6c0ab98de9ff91121f119c4ffac51",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 1,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h26m17.json",
+    "raw": "985abdffae3b71fd92ba432133a58c841cb6dee1415b2424875c02f75ac1f452",
+    "grid": "5101af457d682dcf02d913b3c15b9553fde680f09f672305a26c1b7eabcf89ca",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 1,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h26m26.json",
+    "raw": "ed8d78cdd5693e8bb7a6b5a4b5599c554d2fd9bc9e932b329c1461d91a1d12fa",
+    "grid": "3553e77f1cae36f4b5eca583b153690aa01e66e372808e66ae9a3e182b8bb0da",
+    "role": "calibration",
+    "family": "up_and_down",
+    "rig": 1,
+    "kp": 160.0,
+    "n": 1198
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h26m35.json",
+    "raw": "4572929f332690da59e5ff3584e6525ebc4b9d32101e2f08d2233e31ce92955c",
+    "grid": "ebef0c69c6f0fa073ad6d9a7047d569284a356179672157984b34f97d7153671",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 1,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h26m43.json",
+    "raw": "97c808a5cf06508d9113e39ef42253a031a1bb0f84dd2ad3f0aca4d9298da05d",
+    "grid": "310c0097059364f09de1d509612df9b5aa529ef2ef6080d1acf25bbd1a66f9c1",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 1,
+    "kp": 160.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h26m53.json",
+    "raw": "25f0f4577b63b448b404903bc613b57bd99b5d977ddd9665c625aa4f4d6c1566",
+    "grid": "6771c1c7b6bdc67ea6fe44443c7dcc9034d687607025b6837a35b71be9048244",
+    "role": "calibration",
+    "family": "lift_and_drop",
+    "rig": 1,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h27m01.json",
+    "raw": "41b4c3b2e4936c55559594e7598aae55cce429b14a7b5cd826ceef173714b412",
+    "grid": "f181dfe4550793dfb362cd6f4a7ee8a44d153a35c1a10ae9e5f17819ef4277e0",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 1,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h27m10.json",
+    "raw": "7ae8eed499a74be7fe335a829d53f7a8b6a681ac03e8bc4029bb653d73e9fad6",
+    "grid": "77040e423f8e46bab4fdfc1d8cae448fd8840fb158df6b870def2eea0051733e",
+    "role": "validation",
+    "family": "up_and_down",
+    "rig": 1,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h27m19.json",
+    "raw": "585aa5d72c847160cd6dc2733deb0edba283c756ac9d8150ab998a05aad2ca9d",
+    "grid": "341238d5d748b105550aa6aeb0a174128819ddf7cc5129ad94b40846fd8cdee4",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 1,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h27m27.json",
+    "raw": "1635ebc2f1186522fb759dcb3de0646033bf51d8b3ce28da611087131dcec32d",
+    "grid": "8a05471051e082fbd06d1bd007b2bf0e01dbea06e99e071f6d79bb96160933c1",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 1,
+    "kp": 80.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h27m37.json",
+    "raw": "d65a7315ee8c888f827c87830f963de32c82a31f56745a38397ec428d32abc63",
+    "grid": "d7af3fa31b2dab1ff405eba76e74824b7889ce2e5ae8de5e2333804e93474071",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 1,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h27m45.json",
+    "raw": "426b3ae1486d45b1bbde59f1c5e6e4bf99eb18599ebf4f5bdecfeb35de28cd53",
+    "grid": "88bef5f53cbda2e6ee9c632c7a2057c9f7a2fae5562c1815d3c95780d0a55d2a",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 1,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h27m54.json",
+    "raw": "fcd3399b80b22826d5bc56ae522d4563e5eb78524a3fff26f68548e20d202e65",
+    "grid": "41d5df3cd9d6f12c29551ce2d4ead3e17eed042199b82405fd3dd631c8cd9160",
+    "role": "gain120",
+    "family": "up_and_down",
+    "rig": 1,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h28m04.json",
+    "raw": "393fee8a7eeed05907bcc921fc5e1ef7393d1d5fb9f33424828d08c28ed56144",
+    "grid": "2eccb4f2dd6efefc166ed4293b0692b8abe3014cfba1382bb7c363e80f0b9058",
+    "role": "gain120",
+    "family": "sin_sin",
+    "rig": 1,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h28m12.json",
+    "raw": "9cc802a285b6affbf28492eebef443b0d5aa3b0b9a5e95ff2c07df763ef143ec",
+    "grid": "8457644c710e6cc00e7a0e0b9c707253209f5d77ec47bc3eb09dcb6551a0987a",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 1,
+    "kp": 120.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h28m21.json",
+    "raw": "c9a9c0f30a43b0d1381eca84c1f26fadc808feb991103b17aeb2ac0be3709a97",
+    "grid": "be56684d380dd9fc0da6d037d0147535d8792629091d5a879eaf5daf7c000481",
+    "role": "calibration",
+    "family": "lift_and_drop",
+    "rig": 1,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h28m29.json",
+    "raw": "14aafc838e1724480bff1e68835814ea09bb28f0063c4150bbf3a2245934d0c8",
+    "grid": "00caee31ee076ece9e9c4eda7fe3f2fb947465d53b1221261f4c7a95665d3730",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 1,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h28m38.json",
+    "raw": "6916e5d659a937aaf4bcb0e038806d196bf27ac2feeae4d97f9ed0c0884801f7",
+    "grid": "66fd0fa0ea1fc51ced64eeddb729bf5254b9462c067e0ea44a511ea8ce5628a6",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 1,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h28m48.json",
+    "raw": "da35bef0ecb250ee0d7e3069db488e3a2b229a7730731eb2115263adb88376c7",
+    "grid": "6d3aee15ad4771209823f199db29ed5dfa77fe09af191ac870f358476676faa0",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 1,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h28m56.json",
+    "raw": "43047bc5ca34733e6e6559a83a70abf6f1ce38e545f59a1f536f38dea1ffe686",
+    "grid": "5d9501f9ea802e2010d97cc5684980c8b880d9f4c77f8e0e88638b0fd5da8b4f",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 1,
+    "kp": 40.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h29m05.json",
+    "raw": "c1bd93fd81c9f2ce0ac0720deae1a26026446b316130a482a78a8b407336a18f",
+    "grid": "a38f8d8fe1f344737d5d6afb4bb7dad01c1495f8f3792443c1aa8dc02b3ff9c7",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 1,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h35m54.json",
+    "raw": "705c94865f94b491a598b963efed8fd8de07520969ad318a4e2193be5e9b6b7a",
+    "grid": "e72a94759ad860013146812eeda6f81b2b0feabef49f9c414876f1288c26bb98",
+    "role": "calibration",
+    "family": "lift_and_drop",
+    "rig": 0,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h36m04.json",
+    "raw": "3c00128e11ec4759f1c9b846c891b95da1e15295aa0e512e663e152f12dc0073",
+    "grid": "18e44607da7aaa0e5490dd942c9a2d2c53bbffa47664457bec2916a563fa7624",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 0,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h36m13.json",
+    "raw": "091e80b1ae9e0c8240af1b674dd721db5cb56a6311b1acc60eccdbe973eb559b",
+    "grid": "f4aba6cd9ad5272490979e55ecedf7c448338e9b173ceff0dc4025a562796fca",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 0,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h36m22.json",
+    "raw": "a0a3d9952ca425fd0434a99071c3b78e92f974b918ef9d3d886701165908150b",
+    "grid": "062653360ad3c04be2bc322dcf692aca0d6db44715d5bde3fbc3fd8d8eaac8dd",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 0,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h36m30.json",
+    "raw": "6225505cbf677de895a13aba7a001c5792decda774a7deb33f0978dfb370a733",
+    "grid": "3f4f561f303d57268e1e9004419e9b791707cd4ee4f00210d0000b2c9650ff3b",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 0,
+    "kp": 80.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h36m40.json",
+    "raw": "1dc7693e7080f3876d7e53ffe2d43e826d2137831c48ba6e7fab72d95c01106d",
+    "grid": "140e9590fa5728ef6164916e5332f1f6b5d017b16d3ec8746ba6439a7c3ae6b3",
+    "role": "validation",
+    "family": "lift_and_drop",
+    "rig": 0,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h36m50.json",
+    "raw": "de19090970ba75130071edba4d130a125967b976b11de23c5dcbad0141f52877",
+    "grid": "88c4c0ce9888b35c0be4cbdb3833dd39fcc9c55cf78e4be995f88e1ebc94451a",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 0,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h36m59.json",
+    "raw": "5152e91d32f6b8154cb49bda276a302d31856ca1daec34034cb7e4dcf84d7312",
+    "grid": "f43dd9cc01506252d3e1b43258960291e2ea971892665c13d87dc9fcbbf27279",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 0,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h37m08.json",
+    "raw": "7fb74304048aaa5bb8d8c82794a02b81cd4830267b92f34db7094e5fcf1621d4",
+    "grid": "62dbbf16372a3ef2323400348e01642e77fd95a93da29a7e282ef926d6f5fe2a",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 0,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h37m16.json",
+    "raw": "bbf7bd8028dd5a71e1b20a8ab5c3cc393f68fac94160737bf346723c13bf64ba",
+    "grid": "e26e0091eedc773ace2205c14ac2cd20e3470e8c8577f64a14c751855d8ae55a",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 0,
+    "kp": 40.0,
+    "n": 1398
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h37m26.json",
+    "raw": "52208deb948e9108313aac4b71e30da49dde2668c78da751dc018b6851f5478a",
+    "grid": "074a58f7b4cb336a08bab9939787c04b867c5a72b1122172aa993b03808d6c6f",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 0,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h37m36.json",
+    "raw": "2028134bd13455fe0ca76d37de8e36050fffae0d1ddb3365faceae81c84ad404",
+    "grid": "f6e3af08f95821197315bb19c8f39725d7b027b757ade040c56b4a95ea19c5f6",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 0,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h37m45.json",
+    "raw": "85fd760f045eff182e8151f542ce8e9ffb1fd604abfc51fa22095f723a3e4a3e",
+    "grid": "19e95b31b926426337a7a3851eb59a1e7ba6ca5bf1ceb772b6b29d8f68836543",
+    "role": "gain120",
+    "family": "up_and_down",
+    "rig": 0,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h37m54.json",
+    "raw": "a8f3b9ec9260c2a2cd9a314edf6c4974192235e1ea51053e9289d7729b59c3a5",
+    "grid": "25aeadbc6e0ec2ce0bf8c4a160be30f031ad59847a7fb163cbc41a6e29eb677d",
+    "role": "gain120",
+    "family": "sin_sin",
+    "rig": 0,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h38m02.json",
+    "raw": "22802072ebdef7afce14f92b50a211f8f443559e4b0e527236b27448d3d9f736",
+    "grid": "8158f4e7667eb6677b89abcc1c74fa5cb6d66aeca0dce1fe69f21f4d36aaa015",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 0,
+    "kp": 120.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h38m12.json",
+    "raw": "e27074491b75712b793b997266745b7458684f433a94cab786e32f13f0271893",
+    "grid": "4ea1f3ce15371ae9d53518acd4bbc5f73dbcf81f37961b35001f471797fb58f2",
+    "role": "calibration",
+    "family": "lift_and_drop",
+    "rig": 0,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h38m22.json",
+    "raw": "089fe0b04bb1ab6fb743ba38d062fc9746b08ca8b10c7a9a7b6185012e98b696",
+    "grid": "ae36af89329de204e9e481cc1222c9fb4503da083cd85deae5d7602a75a1e90f",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 0,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h38m31.json",
+    "raw": "2ce5402d9f402ba6877e0232d0724d8867a074e0c6bf20688e4cd3f451219b09",
+    "grid": "bbbd80350bcefb1bb27e6fc3d6853a42a9fc3950562e73dfb696ca684563dfc5",
+    "role": "validation",
+    "family": "up_and_down",
+    "rig": 0,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h38m40.json",
+    "raw": "011f1189958478385b852b6749b1c3a218a6bc5540a7e7e3ad09030202ee8758",
+    "grid": "81d8b22f11a620b0d14da81c6e4ce59ca986b777884376e5e9ca6adc75a795a0",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 0,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h38m48.json",
+    "raw": "2530bd90c68e00b6eff9f30274ecc658ce4f54db4d01587566022d1b22cf9b2c",
+    "grid": "6a6b546c1080751d32db05a8bf9dbe4d7f001490f1a19a71731425c463f423e6",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 0,
+    "kp": 160.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-10-28_16h38m58.json",
+    "raw": "26f957a4a7233a5dd464e3f3e15a4ebae21c95ebe7214dbf50d6e0fd7a11b20d",
+    "grid": "2d6b8c4e14a511419849702c02155613e4ca6a359cced292bd29a38b7094ffaf",
+    "role": "calibration",
+    "family": "lift_and_drop",
+    "rig": 0,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h23m15.json",
+    "raw": "4067e609cf6ae870fa7ca9402449158bfa79f84d99b406e932146266e53d6854",
+    "grid": "545feac7e554b5f18cf202e4d2f0bfdef052e0fae46fae2b319976e5536442ee",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 4,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h23m25.json",
+    "raw": "d58ced4bfec945595e89b847cff1ff21b9bcb5edfc888ab0eef6c758882862bd",
+    "grid": "65b13d88877365140390471db3e8c9724aff2224b2ef447694a518abec8dbcd9",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 4,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h23m34.json",
+    "raw": "6cca71b3ca116c30e28af6757f7cd2582dea465ed5c374587a138447214f17d1",
+    "grid": "9f99dc585d5d9749722984c10cbfa615625d9baf557687396635d539b3108b66",
+    "role": "gain120",
+    "family": "up_and_down",
+    "rig": 4,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h23m43.json",
+    "raw": "18215cd37ae883c1f21abf338aab1c6f26ca6e08b17e4caf93c1b8af50c468a7",
+    "grid": "3c52caf4e90ca7923979b56595c984f4f5758324e81f8b97020b29bddd21dad9",
+    "role": "gain120",
+    "family": "sin_sin",
+    "rig": 4,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h23m51.json",
+    "raw": "09260117e59132d5674e2294561c6d2a3dbfaab7549ee3ba99c90b6dbf4d824a",
+    "grid": "c747d13fa341b2bcba8cc30fb0db433352c456c341bda3cb090096cb93b0372a",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 4,
+    "kp": 120.0,
+    "n": 1398
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h24m01.json",
+    "raw": "04ec24367085f4a8e0c79c5c9bbb661194e431d769052597946ec3d4a4b85735",
+    "grid": "ed5d47a39312a7e469a66202fb47bebdd2ee14b891c12660e2b1667aa7c2b0e2",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 4,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h24m11.json",
+    "raw": "76764a53219b572b59ecbaaf663a5e0b2042a40b4ee7c1228ace1e74ae19922b",
+    "grid": "3ebd831e3103ba115ab38027ebb8a4546b6d76b97277aa7a1d95847bf0510f19",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 4,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h24m20.json",
+    "raw": "6fbdfa4ab41dfcb3d311ebb5244632249038a32d68273b6a6cc1e38f2afcbbb0",
+    "grid": "eb6a345a287e3e2307d5be36ea3ecacba6853ce52eac71a48b3ae9c5ddb89c94",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 4,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h24m29.json",
+    "raw": "69a7b43b42b814459ebc73a480abed036e90bdc69ddaba95077a71800c4ce0d1",
+    "grid": "878a643ea940b7b5c9c4f7b6c994f0a979894482524fb233c3248f49ffed6d91",
+    "role": "validation",
+    "family": "sin_sin",
+    "rig": 4,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h24m37.json",
+    "raw": "fec75e46a2ac16c307d032d1d954764fdf7029bf5c0f90c65d4a683b75512649",
+    "grid": "13d5c3fe935ec852a7aa969bd91be92f4f2bf2f9c068917c68c61a8d2d34d393",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 4,
+    "kp": 80.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h24m47.json",
+    "raw": "eacc64e5221dd0c5a0454a986c9940c2d050d6c772e0c4046a04296d1a102daa",
+    "grid": "1042a7ead2aa2bb2e438abc752f655183866b72466acc71b40c64d520efb89d1",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 4,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h24m57.json",
+    "raw": "8c004c19dca83ddb0bb342645a623ac3cf8421ba41ad34b46fcc2fd17179faab",
+    "grid": "9e7a5e2c7b3a51542f5453403da66875ef98e8fe32e36838cf75a5b7daa84215",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 4,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h25m06.json",
+    "raw": "069557b5157a22d5eca77edfdf8729ea10776bfacc7dca26c0ab0d7525c24372",
+    "grid": "def6b4710c18d1c01960acc73d333b80a1a35038392fdd24604ca0ef0d2289d2",
+    "role": "calibration",
+    "family": "up_and_down",
+    "rig": 4,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h25m15.json",
+    "raw": "dbdeed10c38625b9aeddcd1390440c0d293e08f4b1784e5240b3a642d02c4bfe",
+    "grid": "8e918d2191a28cb107636cec7205945f57270dd79489809ef383edc38251e360",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 4,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h25m23.json",
+    "raw": "2736f032fcd68f105016010aa90000e217f8e71cbce37555fcce411a1907dd97",
+    "grid": "43531d13f9970856fdf9cff07ff7f70f36b3130bc2c12dee2d217356822598a2",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 4,
+    "kp": 40.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h25m33.json",
+    "raw": "0d4dd385c95708807733ddfdc90e55e7dca66759174a5b3b9c90fb2d80a94c4d",
+    "grid": "cef63c85e015e546e31efd072af1ef4c241d7282de8b9ebb504a09306ce9c524",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 4,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h25m43.json",
+    "raw": "7fdcc7d399fffb23c399d4fc0eb04665447abec9cd5de2016c3dc7085f053bd7",
+    "grid": "afe250b1fc9715d6dd21657ee9a695c5e6b7d2d72aa0174b2272d39e7b85a175",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 4,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h25m52.json",
+    "raw": "de63b94caba856e4cee51b3a8704e04acb50eab867f2745842882616d0406864",
+    "grid": "c2a94728843788626051a663b86e16d2f029900aaa78d6949a6b9c3666065501",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 4,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h26m01.json",
+    "raw": "cd3874c6893a5281690a0a7c447ef30c883f10af3b0f5eea1c0770b4d810466b",
+    "grid": "d5fc3566d3eee60b47784ac6c800d9ed938682d64bab53ad5ef673f38080b49a",
+    "role": "calibration",
+    "family": "sin_sin",
+    "rig": 4,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h26m10.json",
+    "raw": "68e2909e62e7886d94f7f310cc64609c4b89d31a24f5c6d4e56bf08551d3b296",
+    "grid": "879256a0523cf60566327e55a3f7655fc3069057f1f07060bc14204f05127d1f",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 4,
+    "kp": 160.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h26m19.json",
+    "raw": "c7a552e2de31b2329c81355e303cfbfd5e6a3819b5949ee309aef986c5e650be",
+    "grid": "0850e7f5d4059d59b8c041df2bf58a5028ae72f4aa331b7cbf7521c81c1df945",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 4,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h41m59.json",
+    "raw": "039a2861ab11bd602629dcc4a2b0b8cdc8e5ac9f3b35abb4a5d11a97c2d7a081",
+    "grid": "cfc1813299187356801ef591a0abab259f5aec0510a705bc78bb8d92ef006bc1",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 5,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h42m06.json",
+    "raw": "c842beb09ccf4f66f5b1dbe35d9334e215a4d8489c800223571737cb2e207bab",
+    "grid": "506b6aee4166a0c6c4007238215c11e768b8ee28f3b88d3cfe6330426b4b71ec",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 5,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h42m16.json",
+    "raw": "cc8d712c644a0123bf103117d1e1b346a340880efb3f16e59c7d551f96305de3",
+    "grid": "8ac57b3e7561c17c0fb79c781e95e193739fc6974135988926160569a867bfd6",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 5,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h42m25.json",
+    "raw": "b23f68dc465e07fa0584941532d67f30ffd59b2738391f26c11d07c7313b3387",
+    "grid": "f8f0e0d0458aff5fc638bcc9a3971958e4912d47d4427016ef563f1c05e18ee6",
+    "role": "calibration",
+    "family": "sin_sin",
+    "rig": 5,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h42m33.json",
+    "raw": "e6b1e026d527f609aabb04350fce54d732f343b82d5c57f34715cc32fa3e2c17",
+    "grid": "673bab29c6b62a4e41b91cd6bfb983336884f58cbcf78e6cc59e061defe5a904",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 5,
+    "kp": 160.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h42m43.json",
+    "raw": "c1e0d19ba7b4d2b0a82e6947c52fe62c7717ecdb763563b9f741de041e5d2a44",
+    "grid": "e756dd0949b47d5c0af7ef93b920b3006a51648da361d986184fd05cf63eb014",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 5,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h42m51.json",
+    "raw": "0fc510dad94e337fa336861032658c4ab0eb75565e544dfa6174dbd62cc38606",
+    "grid": "3f4d64a6910e25caf1972ed176073844f38c64abce14297c4aab1695396ddd11",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 5,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h43m00.json",
+    "raw": "3db9de42803ded6a0487bb635266ea69063980f6851973610b7be74a1366585c",
+    "grid": "55d7cb9b8734beead637544a570f831e5fd0bbe9d5571eb52bf733eef6325af4",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 5,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h43m09.json",
+    "raw": "b64beed4bd6cb6e22af998d86591d9705e2636c44fcac925f09610ce7520171e",
+    "grid": "83b5e3b40702a66731e09323377e473b4eda648f0b91cccc402958f628a7ed80",
+    "role": "calibration",
+    "family": "sin_sin",
+    "rig": 5,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h43m17.json",
+    "raw": "8c79bd5f42f47a9c15dc8187a3e09099605207cb62fceff0e4e639331e11dfc6",
+    "grid": "31a5f321aef9af3d8a8a55b43a7759654d7eb4cc3099696f5b1a186311096784",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 5,
+    "kp": 80.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h43m27.json",
+    "raw": "3f4ec2837f0b48a889bc4a6c5b54d34c280410982e8858ab7d0bb3fdeb98e4b2",
+    "grid": "eea01003b5db29b1a86a673f09253f829e32e4fada73d48531ec32041147e68f",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 5,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h43m35.json",
+    "raw": "e97b9b6ef84a2b3c40c90f6a47134394f9e93e22fc257aa8473eab028a6e133e",
+    "grid": "9edf7594c5439a94109859791e0169b23579da5c5962aa5824670d8317680f3b",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 5,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h43m44.json",
+    "raw": "2b14a2626a99b34c46e7472e3e810d2a6a765dfc2ded4319db44bc3d2c16b317",
+    "grid": "c3ee09f43bf66e55650274981f8d78e2feebf38aeffe065158dc7fc33b2bc4fe",
+    "role": "gain120",
+    "family": "up_and_down",
+    "rig": 5,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h43m53.json",
+    "raw": "448cbcef321d6937023ad3c3278713988c6681378226951ddd6300ba524e5c3a",
+    "grid": "a1eb9ad84bb4385f4f3ecf403b9d5d7667e4db7de468663db5ab5d1c1d0c3652",
+    "role": "gain120",
+    "family": "sin_sin",
+    "rig": 5,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h44m01.json",
+    "raw": "f3ecb90e190d1268736149d6d3d04aee4d8e0fadd1f3d069265bc3430e50faa0",
+    "grid": "44b3b2775b19e93bba395ed17af574b091bbbd5eccd106130b8736a1d9045252",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 5,
+    "kp": 120.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h44m11.json",
+    "raw": "fe9b1b65d352012e94d3ec45f879f340c1acc7b492aa7b6623980ee0ed7b6d27",
+    "grid": "916571b3230ce73becccf03fe2be8fdc492eed365e938d172418dc46d6c938b6",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 5,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h44m19.json",
+    "raw": "1c9f8bf5990c8dde9f106f4bfe8463dc93a5db459569ece8df8d690c1d71e285",
+    "grid": "9d97ea686fe3d48c7a1d63ab077c9442b84e32d8f34362ebb13db1ec292b8f5f",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 5,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h44m28.json",
+    "raw": "54d4eae9bd1c66af555afa4934dc5465ec7b1ad776f12d77776135defcfdafb5",
+    "grid": "19e7cd199c9765bb72032dfddb9a50564feaa00ef769d2034aea4fa6e0338b26",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 5,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h44m37.json",
+    "raw": "006a4177bc80aecfd8caaabc345c94ca44c77f4621a5de74992f7b77233cd2b0",
+    "grid": "aae42fd362faab86319198fecb1fbc5fc18101fb365ddb1241a1d930f91a9937",
+    "role": "validation",
+    "family": "sin_sin",
+    "rig": 5,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h44m45.json",
+    "raw": "b2f48b5fa17ba96623a64f036bff4fbbab37eca46dacb1805f7b486086a18746",
+    "grid": "e6c0dcee2507c92873a17b17cd67fbe92e0e5cbc254ec25b35927ec054606e38",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 5,
+    "kp": 40.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_15h44m55.json",
+    "raw": "e84635cec7203f19640f13ad6f1c347adcfd774c3a3cbb027fc5badc02ac39a7",
+    "grid": "85bdb0982fe6f03ddd302e6f57eab26fa5c5c684a47f9ebde77131f92787b58f",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 5,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h02m35.json",
+    "raw": "c7ef073497fec4d4e1134eb3ad207c7cd9637a9cace25ec1fcb458d445939fec",
+    "grid": "82ac82522ad6cdef269754d7e5b0dd7f25abf1a5e3366f08af70f3252f0355ba",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 6,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h02m43.json",
+    "raw": "1a1a5bf5d8f017980aef4d9e23bd41c699fcf8073ded1c33babaaa717cdab60e",
+    "grid": "a00aca79d47bf3b03099a952f26912f0d38325eb0bee3afd03791b6e4e27a923",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 6,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h02m52.json",
+    "raw": "56904533d10504fec8d0055ad43f1818440bb300759a4c5b1a2558cb97e9bf1b",
+    "grid": "62a15e0c41bf123ee38a41a1160170c060fd520653d60f7009fabf56a23f6619",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 6,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h03m01.json",
+    "raw": "14314294d172439f460ab67e4544ee1f3051ba490acc57ead0b3a2bd3dea69c2",
+    "grid": "b56abf1dcd28dd5c19addb62c3ee3e6969f5a9395f908b85b1be569c1f8ea01a",
+    "role": "calibration",
+    "family": "sin_sin",
+    "rig": 6,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h03m09.json",
+    "raw": "154939aa653e7d870fe0b091b0f7bd4e6b2266e9558fde3b0ea48ce99b5212e6",
+    "grid": "16db50df2dd75557bff386cee0d7676ad44458401aa16cc2172d45de2095dc1a",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 6,
+    "kp": 40.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h03m19.json",
+    "raw": "188fbb613b5ed0d3f6dc2fe3ae095acc4488a36b7d995439baa5dc69c755353c",
+    "grid": "6ae857ce7022af591cc182d81baa5d936d13164f027f48e61cf76e20ff50a72f",
+    "role": "validation",
+    "family": "lift_and_drop",
+    "rig": 6,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h03m27.json",
+    "raw": "b9f715e18a4a991618f31797db753f16bbb77fe1e24677ce727a561b719cd4ca",
+    "grid": "e6df592208c0b2555103a1775bcc143f9ac9c46083ab2bd1fc6233da61ccd9b8",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 6,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h03m36.json",
+    "raw": "2b5920bde82f58dc48d4142d87908e583171e606756e49b5524e0e475bd7163e",
+    "grid": "4b15b14abac8267f1c9ee5ae5cb290dc1c891764ba48dd09d47ce948d0dec8a8",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 6,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h03m45.json",
+    "raw": "f73e6ddbec4430d7aec0a84067b9ee9fca38727014a3c50ed34891eaecfd2401",
+    "grid": "649a3207e2207cb6cf0bbc784e224fdc426d7a85dc95342459147372d8017745",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 6,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h03m53.json",
+    "raw": "7e2d3fa5fa6f63eb45bcc82d21c508a1f8182edc22b4ec8e455fc196b2d848f1",
+    "grid": "45abc3a84d154a63759b62d408c0aedb033aa9c7c850b36b8ab452c075245f3d",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 6,
+    "kp": 160.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h04m03.json",
+    "raw": "bc0329bcca20787d596ce35d20e0f6daa6e4c1327877987312633f0447aeee49",
+    "grid": "5b60b92399db2315c60947c5e363e8c67d2349d7b63c5e7792640b23f8041265",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 6,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h04m10.json",
+    "raw": "56106b938728544bad965155018f105102cdcdfa47e7bdf6e90ab3c9fd2fda44",
+    "grid": "f7c502fa2c4f4ed678b5ebf0cc556480adf1df56a7a5c88a01c1c45bf7561dbd",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 6,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h04m20.json",
+    "raw": "26ea74eba43f372a31269a02182e5ee6dee2a54cfd669c5aefa6d01391a4def1",
+    "grid": "0d4fac54c0c6b43acb1f82832f352e2ba1e4ac5fe813ff068679cf90733ff540",
+    "role": "gain120",
+    "family": "up_and_down",
+    "rig": 6,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h04m29.json",
+    "raw": "314702a6d511b4be4c1182f8f4f3f32fca8d11f190d0a60668b236dbb85ad909",
+    "grid": "363d0b46a9e9b02d583579223023a73a05bca2de4b110154dd6e78e6b8d1a985",
+    "role": "gain120",
+    "family": "sin_sin",
+    "rig": 6,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h04m37.json",
+    "raw": "0ca7c81ee19f5a7e627da2f78a6fc5d43b1b5c37f33f70552306c43ed8e9c3f6",
+    "grid": "95eb23c5591316b40c2bebb30923bf1d733a2634318d1c32d0e9b522c726f1e3",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 6,
+    "kp": 120.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h04m47.json",
+    "raw": "c465dad6f07de60f9314604f34c0605ebdcf11d4a432b2d8efa81a0d7c27c1cc",
+    "grid": "b6b3e1ac124266758d9e373d235938f3714b7924004323c16b4690d4ba87a7d8",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 6,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h04m54.json",
+    "raw": "6b0333020f7b57bec3f2f45e6ee19d508e1878fcbe9cadbddd47b80078191b71",
+    "grid": "eabde2ee4aba87d59fc95df71396f5a304cbb18e9a1e68e691fc87fca7a12c78",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 6,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h05m04.json",
+    "raw": "12f91bc2b107d00130da5b2ee7c2568f001958c58a368ce089a4d0d95c8b94b1",
+    "grid": "b18f8dddce161360a133ad4e7bf2299da75e4a7bcec1d533b71dcb18af4b4e44",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 6,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h05m13.json",
+    "raw": "bea85b968ddc854ffb267129e8bd691b498038e4ff16cf43b76aedfc1dcdb0ca",
+    "grid": "b826542d7fcc0a549555c1be8bc2a8ccc07af4ee504c0ca186c296c0b3a5913e",
+    "role": "calibration",
+    "family": "sin_sin",
+    "rig": 6,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h05m21.json",
+    "raw": "c872463771fc938aa1c951c95c4f5649b2f32ac53b3210516c8da07c6ed99707",
+    "grid": "72210a89db724a7cdb258334703be019ce1ba7a18e978c46b4ca4e68b2dc7ec1",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 6,
+    "kp": 80.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h05m31.json",
+    "raw": "5d851171d983b824fda7e0eb6c12db4bb1904f2a9fcecfb1783521200ec27218",
+    "grid": "f0df3f05739c8aa88e854b54a1567c79747fa7cad700125e7f9289b4996d37bc",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 6,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h25m23.json",
+    "raw": "35fd790507940bb4eb83c91339a9087e44b4d69b44145507d86c60fced3b1aa6",
+    "grid": "c17633379ab3ea97379ace63721add05651f8704fcdf020d4f8acfc8c0bb8f6c",
+    "role": "calibration",
+    "family": "lift_and_drop",
+    "rig": 7,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h25m31.json",
+    "raw": "59df1e0af6b5c59de9e60d60d5ae3a146994b054420ea14ea8b52c0bc2fab1c9",
+    "grid": "52b7c8a6c2f37faa40ddab50f8fed54b61b2c39ce62ece1924c21547a33b7ea1",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 7,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h25m40.json",
+    "raw": "504b4b72ebb5b7a3e614a9c4e22c53c399bfb8e36ee47ceffa48a5dc24521bc7",
+    "grid": "d449b4df0a13c9ec333356e48405c92a5616914aca443a7da4e951316e23eb5f",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 7,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h25m49.json",
+    "raw": "f6882b88df00de70d4076ff084fbdd618dbe44e6ca27536b5e6f366d1372a63c",
+    "grid": "8a28f43579db2a1650fae6d74d3e15b1525f2e6ac59b41df454c0d64e15863a6",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 7,
+    "kp": 160.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h25m57.json",
+    "raw": "8863160681e6bde8d28121bfab00310d3ff8c8857b575a9e98ee2ed99cd7a443",
+    "grid": "89172869e58c7a31038e8a07124902ed980da09055e90c640108b481eac834eb",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 7,
+    "kp": 160.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h26m07.json",
+    "raw": "bbbf12e47cd096b6a68aed39aaf1b094bc1b120f2992ace51fce1cd6f1bd3f66",
+    "grid": "fab88dbff9078aafcd8c472478e2cb163a4c4724b3fb44af01bbef0ad9de986c",
+    "role": "validation",
+    "family": "lift_and_drop",
+    "rig": 7,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h26m15.json",
+    "raw": "036709bdd1690e523e8a9668dedd5027e16dcb3e0efc354096d829ef29e892c9",
+    "grid": "dbd6dc2e237356593fc5a247bcf40f352d2835470ee3132341a8db1f9f8f2c57",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 7,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h26m24.json",
+    "raw": "0c934d6fb80271faff2e19d5fc8c7037e9f2b1707199559e7be6dabdb29cb434",
+    "grid": "3513650aafc4e57dc5e90b7da07d8fb97d55045bf8c61128d0e7af019dcbfebe",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 7,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h26m34.json",
+    "raw": "1e785bca70430403be82ff49d37149c72fc4035f137c7fca17980517b387f2bb",
+    "grid": "d5f629c91cac8bb22d28bf96556229af8ca357204f9172be3d7db03cc98ec689",
+    "role": "fit",
+    "family": "sin_sin",
+    "rig": 7,
+    "kp": 80.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h26m42.json",
+    "raw": "9cd6633708c3aea4dfd35a08ebc92468fb2de126f51f1010922e74c62b59e4d8",
+    "grid": "f527aeb45edeb2053a582f8d8a06527ee56d928ae26f5fec3f06f2f373ee276e",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 7,
+    "kp": 80.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h26m51.json",
+    "raw": "ba5980c6f5766bd9605798381a3f5fff918b5f69a1da4a3e015c2a4dc1f07194",
+    "grid": "f50ad6046ee0d77ab43f236f62898557310e2d1ad68acd7f4b67e01128d0b262",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 7,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h26m59.json",
+    "raw": "12b2aaad40b6a7e5e388b35a408cbc260baffd9e142381fa0b5f5bbad32c0191",
+    "grid": "6f779dda7101b3fb172fa60c31642ef635852d1558ff512297294dd1b93668ee",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 7,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h27m08.json",
+    "raw": "8e95673d107e2982cc30e808edab2e1eccede5338632ad7a2695a98ed61e3916",
+    "grid": "978443d965c11c9cd279404ae13e1f74bd7c2e145baeb714541bea60f77bfca0",
+    "role": "gain120",
+    "family": "up_and_down",
+    "rig": 7,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h27m18.json",
+    "raw": "459581f836047418b97ccfd05596fafa270b854bc2083573d9d4ab07c6b8501b",
+    "grid": "c23078e79c3ab49e50c7c4c5f6d7cbbd9553d721083f45d4a256c021599a64c7",
+    "role": "gain120",
+    "family": "sin_sin",
+    "rig": 7,
+    "kp": 120.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h27m26.json",
+    "raw": "09c3691f3ec1770d964464ace514797043e33764a6cb823962a941c21f239d40",
+    "grid": "3469b3b0da7f78aa5e1985714d09dfe687690e9be5a2556f68fdf98909520586",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 7,
+    "kp": 120.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h27m35.json",
+    "raw": "eacd2516a32fe24be0462fac4633b683149adefe923d32238aea171cbb03ee22",
+    "grid": "b269c0a79221f635620b6feeb8253996e13e210603fe98002ffec8700f293faa",
+    "role": "fit",
+    "family": "lift_and_drop",
+    "rig": 7,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h27m43.json",
+    "raw": "3526b8723f49b3f90d0d0138009f7a5848afc674841d4bbbf96ae573a419db5e",
+    "grid": "76ad83367df87d68da4373d1a663f7efb816296382db00c5ce736dcf11c564d4",
+    "role": "sin_time_square",
+    "family": "sin_time_square",
+    "rig": 7,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h27m52.json",
+    "raw": "6cb50f5811663a01922b1f418a293792c7e9d3fb62e5c85bae261ee05cee3d98",
+    "grid": "5a0b8e6cdb5c271b12f49d2da73fe5c61d9159dc959535f9701e321257526e92",
+    "role": "fit",
+    "family": "up_and_down",
+    "rig": 7,
+    "kp": 40.0,
+    "n": 1197
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h28m02.json",
+    "raw": "26f580b6b535f8d8e3d956d9cca0e1696e2b7f41322e1d4ea6b3f7e773286325",
+    "grid": "709cfe14a3bbcfa615abbe82e69ba6f6853c7f6f19c76637f8bdfe5dd9325e3f",
+    "role": "calibration",
+    "family": "sin_sin",
+    "rig": 7,
+    "kp": 40.0,
+    "n": 1198
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h28m10.json",
+    "raw": "0e91571e7ece6281b56b63a726916a0914d4a3b2f491bae53544a1672ad6ca46",
+    "grid": "80e0bc87ecb9fce950582a2025e57d40c42e1e869cf01fe009fac8e2689c83cb",
+    "role": "gait_hip",
+    "family": "gait_hip",
+    "rig": 7,
+    "kp": 40.0,
+    "n": 1397
+  },
+  {
+    "member": "md300_logs/id_2/raw/2026-11-06_16h28m19.json",
+    "raw": "deead02d8137fe9ab9190791f7e118cbc1a28e1a5a0d4811dd8b71f17045e9cf",
+    "grid": "86ca8182e1f8b13325cc218a5724ac5785f281f2679105fe53dffa8861de0c4a",
+    "role": "gain120",
+    "family": "lift_and_drop",
+    "rig": 7,
+    "kp": 120.0,
+    "n": 1197
+  }
+]

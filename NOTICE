@@ -1,0 +1,16 @@
+Motion ID
+Copyright 2026 Motion ID contributors
+
+The processed examples and evaluation results are based on MangDang
+MD-300-150 identification logs from mangdangroboticsclub/bam,
+release md300-data-v1. Copyright 2026 MangDang. Apache License 2.0.
+https://github.com/mangdangroboticsclub/bam/releases/tag/md300-data-v1
+We select the hip output and resample signals, omit channels, derive
+mechanical parameters and report predictions and errors.
+
+The MD-300 controller equations, load friction baseline and reference
+tests draw on Better Actuator Models (BAM) by Marc Duclusaud and
+Grégoire Passault, copyright 2025, and MangDang, copyright 2026.
+https://github.com/Rhoban/bam (Apache License 2.0)
+Changes include a causal resampler, alternative identification code,
+independent integrators and learned models. See docs for details.
