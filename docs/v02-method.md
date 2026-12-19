@@ -200,11 +200,11 @@ The threshold, training problem and primary time measure stayed fixed.
 
 The [initial plan](https://github.com/nazeeh111/Motion-ID/commit/bfb0dad8415cf534ea2da3f7552eb3ede0d35b53)
 predates fitting on the two fresh outputs. The additional qualification
-rules here were developed with validation data. A separate public Git
-commit fixes the selection, every candidate, all constant and conditional
+rules here were developed with validation data. The [selection commit](https://github.com/nazeeh111/Motion-ID/commit/8cf24222e9a3a530a004eea28a9a01302373a258)
+fixes the selection, every candidate, all constant and conditional
 bands, timing blocks and scoring code. The [manifest generator](../bench/upgrade/freeze.py)
 checks committed bytes through Git, includes digests for BAM sources and
-published parameters, then pins the manifest in a second revision. The
+published parameters, then pins the manifest in a [second revision](https://github.com/nazeeh111/Motion-ID/commit/70fb151ea7fcac413fc92844bc2db19fbc8165a2). The
 benchmark rechecks this pin before reading test trajectories. This guards
 against accidental changes in a trusted checkout. The public Git history
 is the independent reference for the decision.

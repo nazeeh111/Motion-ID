@@ -5,6 +5,10 @@ swinging axis. The model takes a position setpoint and an enable bit, with
 known inertia and gravity. It does not estimate winding current, thermal
 state, gear tooth contact, contact forces or coupled arm motion.
 
+The equations below are the shared M3 base model. The [0.2 response
+and uncertainty specification](v02-method.md) gives the speed-dependent
+term, expanded state, and empirical half-width for profiled models.
+
 ## One tick
 
 Use SI units. Let `h = 0.005 s`, `q` be angle in rad, `v` angular velocity
@@ -44,6 +48,14 @@ fitted constant measures a unique physical property.
 
 ## Interchange
 
+Side and knee recordings use version 2 and identify the output in the
+rig. Version 1 hip recordings omit that key. A version 2 servo contract
+declares its transmission and response function. With a conditional
+interval, a version 2 snapshot also stores the two moving averages and
+the previous enable flag. The state key covers the live interval function.
+The legacy version 1 hip key is unchanged and only binds plant and rig.
+For that format, keep the interval file matched separately.
+
 * `motion-id/recording/1` stores SI geometry, gain, source digest, family,
   module, first source time and equal-length arrays of goals, enables and labels.
 * `motion-id/servo/1` carries parameter values with unit-bearing keys, the
@@ -58,12 +70,11 @@ fitted constant measures a unique physical property.
 
 ```python
 import json
-from motion_id import Model, Recording
+from motion_id import example
 from motion_id.native import Native
 from motion_id.batch import Batch
 
-servo = Model.load("models/md300-hip.json")
-r = Recording.load("examples/hip/validation.json")
+servo, r = example("knee")
 axis = Native(servo, r.rig)
 axis.reset(r.position[0], r.command[0])
 axis.step(r.command[0], bool(r.enabled[0]))
@@ -76,7 +87,20 @@ before = batch.snapshot()
 batch.reset(0., 0., ids=[1])
 assert before[0] == batch.snapshot()[0]
 axis.restore(batch.snapshot()[0])
+print(axis.tick, axis.radius)  # elapsed physics ticks, current half-width in rad
 ```
+
+Run [the complete example](../examples/state_handoff.py) from a checkout
+with the native and learning extras installed.
+
+~~~sh
+python examples/state_handoff.py side
+~~~
+
+At tick 320 it moves the native state into two tensor environments. It resets
+only the second, then resumes the first in MuJoCo at tick 880. It checks the
+remaining position and half-width against a continuously running native
+instance. The only measured pose used for stepping is the first.
 
 The native adapter creates a hinge with the correct first and second
 moments. A small part of rotor inertia is allocated to the body so the
@@ -109,13 +133,30 @@ source in a temporary directory. No executable material comes from model JSON.
 The observed torque scale can combine resistance and torque constant. Back
 EMF and viscous loss can trade off. A better angle fit alone cannot identify
 them separately. The empirical band summarizes the calibration distribution.
-It is neither a safety margin nor a simultaneous trajectory guarantee. Outside
+Its intended use is marginal coverage on similar runs. It provides no pathwise or safety guarantee. Outside
 the fit envelope, under contacts, at other firmware settings or other time
 steps, recalibrate and validate before interpreting scores.
 
 ### Interpreting the release envelope
 
-The exported M3 fit observed gains 40, 80 and 160, command extrema close
+The 0.2 profiled fits all saw controller gains 40, 80 and 160, command
+extrema near ±1.759 rad and an unloaded condition. Their upper limits
+differ by output. Values below come from each export. Effective delay
+includes sensor, sampling and command alignment effects.
+
+| Output | Max added inertia (kg m²) | Max gravity moment (N m) | Longest fit (s) | Effective delay (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| [Side](../src/motion_id/assets/side.json) | 0.007714257 | 0.44438 | 5.985 | 3.084 |
+| [Knee](../src/motion_id/assets/knee.json) | 0.007716491 | 0.44448 | 5.980 | 3.101 |
+| [Hip](../src/motion_id/assets/hip.json) | 0.007168117 | 0.41337 | 5.980 | 2.973 |
+
+Use the matching rig and the documented 5 ms clock. Commands outside
+±π, incompatible outputs and unsupported gains fail input validation.
+Within those limits the simulator continues through an extrapolation
+and reports ranges crossed. A new gain, waveform or temperature can
+still lie inside the numeric range check.
+
+The original v0.1 M3 hip fit observed gains 40, 80 and 160, command extrema close
 to ±1.76 rad, load inertia from 0 through 0.007168 kg m², gravity amplitude
 up to 0.4134 Nm and runs up to 5.98 s. The range check is a bounding box,
 so gain 120 is inside that box despite being unseen during fitting. The

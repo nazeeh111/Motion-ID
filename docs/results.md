@@ -1,5 +1,7 @@
 # MD-300 hip benchmark · v0.1.0
 
+> This page covers the previous hip study in [v0.1.0](https://github.com/nazeeh111/Motion-ID/tree/v0.1.0). See the [v0.2 results](v02-results.md) for all three outputs.
+
 **The release uses a refitted BAM M3 model.** The extended variant fit its
 training data slightly better, then lost on validation. We [froze the choice
 on GitHub](https://github.com/nazeeh111/Motion-ID/commit/2073f53558242c5ad16cfe67f40d24768a40cb25)

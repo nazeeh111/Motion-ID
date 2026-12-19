@@ -1,6 +1,45 @@
 # Recording card
 
-## Why the hip servo
+## The three outputs in 0.2
+
+The [BAM controller description](https://github.com/Rhoban/bam/blob/a3d02daa3d97c0af5736bc9f47b3209537db7141/bam/mangdang/README.md)
+distinguishes side abduction (bus 7), outer coaxial hip (bus 8) and inner
+coaxial knee (bus 9, rod drive). The public [raw ZIP](https://github.com/mangdangroboticsclub/bam/releases/tag/md300-data-v1)
+contains 489 separate pendulum runs. The 0.2 [assignment](../bench/upgrade/plan.json)
+keeps gain 120 and whole output-specific motions outside development.
+The controller, signal units, drive bit, clock alignment and initial
+state below apply to all three. The fresh outputs are **different gear
+trains**. Do not apply a calibrated hip plant to a knee or a side output.
+
+| Output | Modules in this archive | Runs | Raw frames | Grid steps | Median / max spacing | Median / max input age |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Side | 1 only | 163 | 211,605 | 194,940 | 4.622 / 9.385 ms | 2.298 / 8.952 ms |
+| Knee | 2 only | 158 | 218,796 | 194,973 | 4.464 / 9.225 ms | 2.219 / 8.804 ms |
+| Hip | 1 and 2 | 168 | 230,727 | 207,329 | 4.497 / 9.183 ms | 2.244 / 8.674 ms |
+
+The [full clock and load audit](../results/v02/audit.json) reconstructs
+every grid and records eight load cells per axis. Here a cell denotes a
+module and load combination. An unloaded shaft, a bare arm and six
+payloads are represented per new output. Arm lengths range from 100 to
+150 mm when present. Attached masses range from 61.22 to 257.13 g on side
+and 61.22 to 257.19 g on knee. Each payload center is 20 mm beyond the
+arm. The audit records the rod mass, mass moments, gravity amplitude
+and payload inertia for every cell and checks them against the publisher's
+processed equivalent. Only the raw **geometry_** fields supply model inputs.
+
+A raw frame carrying a changed goal sometimes falls between grid samples
+and is superseded by a later frame. The audit counts 13,338 such unused
+frames on side, 16,193 on knee and 15,718 on hip, including the tail.
+For enable changes the corresponding counts are five, three and one.
+An unused frame does not necessarily mean its state is lost. A later
+frame may still carry the same value. No run was excluded for this reason.
+Largest absolute first reported speed was 1.771 rad/s on side, 0.448
+on knee and 0.821 on hip. Initializing with that reading changes fresh
+sweep endpoints by less than 0.001 mrad on average. Reported potentiometer
+zero settings also vary within each module. Onboard measurements alone
+cannot separate re-zeroing, compliance and effective actuator delay.
+
+## Why the original study used the hip servo
 
 The [MD-300-150 release](https://github.com/mangdangroboticsclub/bam/releases/tag/md300-data-v1)
 contains raw angle targets, enables, sensor readings, firmware readback and
@@ -29,7 +68,7 @@ the exact firmware and recorder commits remain unknown.
 | Excluded signals | Speed in rad/s, controller current in mA (`load`), reconstructed duty, hold error, reported temperatures and supplied voltage setting do not drive the primary model. Voltage sag at the terminals is unmeasured. |
 | Initialization | First raw position, zero velocity, previous goal equal to the first goal. No estimated history from later samples. A pre-roll hold motivates zero velocity, but the largest absolute first reported speed is 0.821 rad/s. A separate sensitivity run uses that first speed only. |
 
-### Timing audit
+### Original hip timing audit
 
 [Audit output](../results/audit.json) covers 230,727 raw samples in 168
 files, or 1,037.057 s between first and last stamps. Each file begins 10.89
@@ -51,7 +90,7 @@ grid is used. There are no clips, midpoint restarts or warm-up exclusions.
 A reported delay includes sampling and timestamp conventions as well as
 firmware and sensing. Do not add the median input age as a second correction.
 
-### Loads
+### Original hip loads
 
 Each of eight combinations contributes 21 recordings. The 79.99 and 80 g
 loads belong to different modules. Module identity stays out of the model.

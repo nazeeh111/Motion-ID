@@ -131,6 +131,8 @@ def test_auto_fits_a_profile_and_cli_traces_it(tmp_path, capsys):
             *map(str, sorted(SIDE.glob("cal-*.json"))),
             "--budget",
             "256",
+            "--variant",
+            "auto",
             "--fast",
             "-o",
             str(out),

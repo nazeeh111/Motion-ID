@@ -1,0 +1,203 @@
+{
+  "first_altered_command_tick": 620,
+  "outputs": {
+    "hip": {
+      "labels_replaced_per_method": 108061,
+      "methods": {
+        "learned": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "f94c8b77f843e94fa5f5f2865a357a8e96560f495141111abb878021d9a510cc",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "legacy": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "9481d9a657e1ad7da8ebe8ed7ceff1927e6043dc88c7933c7dcffe5f59e06f22",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "matched": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "f64e6ed11a414e881ffccc790b6291eef54b9318f02e79ecdb5856bbe67b571e",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "motion": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "f8430fb3afdc7674dd87d5607a6050ff150fd6518d993d6a359953423e75a01d",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "nominal": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "347a6bcfb835b3e65f6061d65a6001a8dedaa91e4d2fed647769f2a88520d71b",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "profiled": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "092657aedcbf535e02cc5d253f13747cfda38f6e868be87043baaec819561ffd",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "profiled-fixed": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "35efc583d6158b5821abd838cc8aee571cceae6daa3f9b34bccf1a2c74b3a35e",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "published-m3": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "91f85c617ebf38f5b6c63ac816ffc1f8ad77ae8df2c1e587992491c2694e6405",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "published-m6": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "ea5170e09995fa8b6713c0c241d21f9c2a93a0ba7e28a1e6406d780b4c07812a",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "sysid": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "41f4f99783142e7a68cc9e5b0ac3c9d40ce8fb4aef4f0068ac59c24b42a6d82c",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        }
+      },
+      "trajectory_count": 85
+    },
+    "knee": {
+      "labels_replaced_per_method": 107663,
+      "methods": {
+        "learned": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "1dd1ec9abd4105fba46e5a9b80a8dc6da810cc3ff44eb52986132ab66068509d",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "legacy": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "6357dd68d04b991c688f8db7febc6cf7b9ab37a9b2c1e14907d5126a5804db00",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "matched": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "6cc9382709b224b1173fc58b9b18ab2dd5c884b704ca002b3524bcb324c38c75",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "motion": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "d4a189ccd5bdc929295bf2bc20994172cc886c7a4c310662ac229e5a8462af75",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "nominal": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "090671ca5b124d9993195f3d7e31ee9906a24bc7abba74fdf1247943ab9e19b2",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "profiled": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "f674a05911797702ea1b72994798f738a14a3693f38e8c7c769df7debd73e724",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "profiled-fixed": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "7a3e7a9060f4c578e56a6530685515b5aa237a92201e7273c4be8cd264e25634",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "published-m3": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "0c058cbcceb29247f09c53eb089eea2f4c7b8af67aa99e6e0aa754425f9d5506",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "published-m6": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "50441161abda12d49ed8ef66fb11cd0dfdf69a4df45213e2bb3c30a93af6feab",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        },
+        "sysid": {
+          "changed_suffixes": 85,
+          "position_and_radius_sha256": "ac57e55453829e9c287598f643c68e17a7eca8a4935a52f990215a6158ffb20f",
+          "unchanged_after_label_replacement": 85,
+          "unchanged_prefixes": 85
+        }
+      },
+      "trajectory_count": 85
+    },
+    "side": {
+      "labels_replaced_per_method": 100460,
+      "methods": {
+        "learned": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "5c1529e63f849d594f19b2edad5200b94443705aa16c8332d32d10324dabfae3",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "legacy": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "65c00337892e8b546ad7dcf39afeae03463df5e822b52be95dbeade46ff6e7d8",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "matched": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "1db78666c751f249f727be16a32c1208a1a46855baabd887b11439cb7308a54c",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "motion": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "ce7ab73d39ea5f729b02697231bf5a2861006339a64163976c33b643fe6a3a93",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "nominal": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "cdfb274bae8ceaa262046b2b65db1b55f126098410033eff823400394e2d890c",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "profiled": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "70669553df8e3baad3d66f25326f118e5098130c1ba4b2b24b50ea265f9c4141",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "profiled-fixed": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "1b1c5ff1b75db499c3bcdea2ad519f2b6480e46718b3c9650cb5d301dacc3115",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "published-m3": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "cbe9dee819edc8822230536942aef4a26a412b66d7b65dd476d2ea409cd52300",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "published-m6": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "5e2c9a930defb2b6a6648d548fddaee0cf06e7288f16454176c89d3465ab16c4",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        },
+        "sysid": {
+          "changed_suffixes": 84,
+          "position_and_radius_sha256": "ea49947747428b327c11a0c35ea7652a0c6134805e8c37f655db92f95d1a8ba5",
+          "unchanged_after_label_replacement": 84,
+          "unchanged_prefixes": 84
+        }
+      },
+      "trajectory_count": 84
+    }
+  }
+}

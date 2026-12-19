@@ -1,0 +1,92 @@
+{
+  "device": "cpu",
+  "dtype": "float64",
+  "outputs": {
+    "hip": {
+      "maxima": {
+        "eager": {
+          "q_rad": 3.219646771412954e-15,
+          "radius_rad": 1.0269562977782698e-15,
+          "v_rad_s": 3.419486915845482e-14
+        },
+        "fused": {
+          "q_rad": 1.7763568394002505e-15,
+          "radius_rad": 6.106226635438361e-16,
+          "v_rad_s": 3.098910017484968e-14
+        },
+        "restored_eager": {
+          "q_rad": 4.440892098500626e-16,
+          "radius_rad": 1.1102230246251565e-16,
+          "v_rad_s": 1.587618925213974e-14
+        },
+        "restored_fused": {
+          "q_rad": 4.440892098500626e-16,
+          "radius_rad": 9.020562075079397e-17,
+          "v_rad_s": 1.609823385706477e-14
+        }
+      },
+      "model_sha256": "e6a132cb73676094559bf0d6901cb981eaadc49cb0bcf1a63b1c184fb5c7cc00",
+      "runs": 85,
+      "ticks": 108061
+    },
+    "knee": {
+      "maxima": {
+        "eager": {
+          "q_rad": 3.0184188481996443e-15,
+          "radius_rad": 0.0,
+          "v_rad_s": 3.574918139293004e-14
+        },
+        "fused": {
+          "q_rad": 2.3314683517128287e-15,
+          "radius_rad": 0.0,
+          "v_rad_s": 3.630429290524262e-14
+        },
+        "restored_eager": {
+          "q_rad": 1.1102230246251565e-16,
+          "radius_rad": 0.0,
+          "v_rad_s": 1.5987211554602254e-14
+        },
+        "restored_fused": {
+          "q_rad": 1.1102230246251565e-16,
+          "radius_rad": 0.0,
+          "v_rad_s": 1.532107773982716e-14
+        }
+      },
+      "model_sha256": "07d12d08f28e0398a409a6580f3d68f412ca690c453683f931d5c49a05200a2f",
+      "runs": 85,
+      "ticks": 107663
+    },
+    "side": {
+      "maxima": {
+        "eager": {
+          "q_rad": 1.887379141862766e-15,
+          "radius_rad": 0.0,
+          "v_rad_s": 3.5083047578154947e-14
+        },
+        "fused": {
+          "q_rad": 2.3037127760972e-15,
+          "radius_rad": 0.0,
+          "v_rad_s": 3.602673714908633e-14
+        },
+        "restored_eager": {
+          "q_rad": 1.5543122344752192e-15,
+          "radius_rad": 0.0,
+          "v_rad_s": 1.6861512186494565e-14
+        },
+        "restored_fused": {
+          "q_rad": 1.3322676295501878e-15,
+          "radius_rad": 0.0,
+          "v_rad_s": 1.6012365045003918e-14
+        }
+      },
+      "model_sha256": "2e2eac8069785304d66cdc43da1f95bb6dd1866d020ba2b73e292540f04439a5",
+      "runs": 84,
+      "ticks": 100460
+    }
+  },
+  "tolerances": {
+    "q_rad": 1e-09,
+    "radius_rad": 1e-09,
+    "v_rad_s": 1e-07
+  }
+}

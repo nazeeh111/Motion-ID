@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Motion ID · Compare servo recordings</title>
+<style>
+:root{--bg:#101413;--panel:#19201d;--fg:#f3f5ed;--text:#c3cfc9;--soft:#a3b3aa;--line:#35413c;--accent:#ff995f;--model:#a4cafa;--green:#97d8c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1296px;margin:auto;padding:20px 32px 36px}
+h1,h2,p,figure{margin:0}h1{font-size:24px;font-weight:600;letter-spacing:-.03em}
+h2{font-size:20px;font-weight:500}a{color:var(--text);text-underline-offset:4px}a:hover{color:var(--accent)}
+header,footer,.brand,.switches,.legend,.transport,.summary,.group,.nav,.line{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,.summary,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:0 0 16px;gap:8px}
+.brand{gap:12px}.brand small,header p,.meta,small,label,footer,.note,figcaption{font-size:14px;color:var(--text)}
+header p,.meta,small,figcaption,footer{color:var(--soft)}
+.filters{display:grid;grid-template-columns:.8fr 1fr 1.5fr 1.2fr;gap:16px;margin:16px 0}
+.filters label{display:grid;min-width:0;gap:4px}select,button{font:inherit;font-size:15px;color:var(--fg);border:1px solid #52645b;border-radius:6px;cursor:pointer;padding:8px 12px;min-height:44px;background:var(--panel)}
+select{min-width:0;max-width:100%;text-overflow:ellipsis}
+button:hover,select:hover{border-color:var(--text)}button:active{background:#33453b}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.nav{gap:4px;flex-wrap:nowrap}.nav select{flex:1}.step{font-size:20px;line-height:20px;width:44px;padding:0}
+.line{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;gap:8px}
+.line small{font-size:13px}#bandFrom{min-height:36px;font-size:14px;padding:4px 8px}.filters>div{min-width:0}.line .group{gap:12px}.signal{display:flex;align-items:center;gap:8px}
+input{accent-color:var(--accent);cursor:pointer}input[type=checkbox]{width:16px;height:16px;margin:0}
+figure{border-bottom:1px solid var(--line)}.legend{font-size:14px;gap:12px 24px}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+.legend span:before{content:"";width:24px;border-top:3px solid}
+.legend .goal:before{border-top:2px dashed}.goal{color:var(--soft)}
+.legend .ref:before{border-top:2px dashed}.ref{color:var(--model)}.fit{color:var(--accent)}
+.legend .band{color:var(--green)}.legend .band:before{border-top:12px solid #285d50}
+.readings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+.readings div{display:grid;gap:4px}
+.number,output,td{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;white-space:nowrap;font-variant-numeric:tabular-nums}
+.number{font-size:clamp(16px,1.6vw,22px);line-height:1.25}
+#graph{width:100%;height:clamp(344px,46vh,492px);display:block;cursor:crosshair;touch-action:pan-y}
+.transport{flex-wrap:nowrap;padding:8px 0 12px;gap:16px}
+#slider{flex:1;min-width:40px;height:36px;width:100%;margin:0}
+#clock{font-size:15px;min-width:8ch}
+#play{background:var(--fg);color:var(--bg);width:88px;font-weight:600;border:0}
+#play:hover{background:var(--text)}#rate{font-size:14px}
+figcaption{margin-bottom:16px}
+.summary{margin:20px 0 8px}.summary label{display:flex;align-items:center;gap:8px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}
+td,th{padding:12px 8px;border-bottom:1px solid var(--line)}th{font-weight:400}
+thead{color:var(--soft);font-size:14px}th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}tbody .fit th{font-weight:600}
+.note{margin:12px 0 24px;max-width:94ch}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;gap:12px}
+#source{overflow-wrap:anywhere}details{margin-bottom:20px;font-size:14px;color:var(--text)}
+summary{cursor:pointer;padding:4px 0}details p{margin:8px 0;max-width:92ch}summary:hover{color:var(--fg)}
+@media(max-width:960px){main{padding:16px 20px 28px}.filters{grid-template-columns:1fr 1fr;gap:12px}
+.readings{grid-template-columns:repeat(3,1fr);gap:12px}.legend{gap:8px 16px}.number{font-size:18px}.summary{gap:8px}
+th,td{white-space:nowrap}}
+@media(max-width:600px){main{padding:16px}.filters{gap:12px 8px;margin:12px 0}.filters label:nth-child(n+3){grid-column:1/-1}
+header{padding-bottom:12px}header p{font-size:13px}.legend{font-size:13px;gap:4px 16px}.legend span:before{width:16px}
+select{font-size:14px;padding:8px}.brand{gap:8px}h1{font-size:20px}.transport{gap:8px}#play{width:64px;padding:8px 4px}#rate{width:64px;padding:4px}
+#clock{font-size:13px}#graph{height:364px}.readings{gap:12px 4px}.number{font-size:14px}.readings small{font-size:12px}
+.line{padding-bottom:12px}.line .group{gap:16px}footer{gap:8px}.summary label{display:grid;width:100%;gap:4px}
+.summary label select{width:100%}th,td{font-size:13px}.note{margin:12px 0 16px}}
+@media(max-width:355px){.readings{grid-template-columns:1fr 1fr}.transport{flex-wrap:wrap}#slider{order:4;flex-basis:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><g stroke-width="3" fill="none"><path stroke="#f3f5ed" d="M4 26A17 17 0 0 1 36 14M6 31L33 9"/><path stroke="#ff995f" d="M36 16A17 17 0 0 1 9 33"/></g><circle cx="20" cy="20" r="4" fill="#ff995f"/></svg>
+<h1>Motion ID</h1><small>v0.2.0</small>
+</div>
+<p>MD-300-150 &nbsp;·&nbsp; 169 fresh recordings &nbsp;·&nbsp; 85 hip replays</p>
+</header>
+<noscript>JavaScript is needed to draw the traces. The release CSV contains all numerical scores.</noscript>
+<div class="filters">
+<label>Output<select id="axis"><option value="side">Side</option><option value="knee">Knee</option><option value="hip">Hip · retrospective</option></select></label>
+<label>Test group<select id="role"><option value="sweep">Frequency sweeps</option><option value="family">Unseen family</option><option value="gain">Unseen gain</option><option value="all">All recordings</option></select></label>
+<div><label for="run">Recording</label><div class="nav" style="margin-top:4px">
+<button type="button" class="step" id="prev" aria-label="Previous recording">‹</button>
+<select id="run"></select><button type="button" class="step" id="next" aria-label="Next recording">›</button>
+</div></div>
+<label>Compare with<select id="model"></select></label>
+</div>
+<div class="line">
+<div class="group"><h2 id="title"></h2><small id="conditions"></small></div>
+<div class="group">
+<label class="signal"><input id="tail" type="checkbox">Final second</label>
+<label class="signal"><input id="band" type="checkbox" checked>90% band</label><select id="bandFrom" aria-label="Show interval for"><option value="release">v0.2 interval</option><option value="reference">Reference interval</option></select>
+</div>
+</div>
+<figure aria-label="Measured and predicted angle and prediction errors">
+<div class="readings">
+<div><small>Measured · rad</small><span id="meas" class="number"></span></div>
+<div><small>v0.2 · rad</small><span id="fit" class="number fit"></span></div>
+<div><small>Reference · rad</small><span id="ref" class="number ref"></span></div>
+<div><small>v0.2 error · mrad</small><span id="error" class="number"></span></div>
+<div><small>Half-width · mrad</small><span id="radius" class="number"></span></div>
+<div><small>Drive command</small><span class="number" id="drive"></span></div>
+</div>
+<div class="legend"><span class="goal">Goal</span><span>Measured</span><span class="fit">Motion ID v0.2</span>
+<span id="legend" class="ref"></span><span class="band" id="bandKey">v0.2 interval</span></div>
+<canvas id="graph" role="img" aria-label="Angle in radians and prediction minus measurement in milliradians. Use the time slider for the numerical values."></canvas>
+<div class="transport">
+<button type="button" id="play">Play</button>
+<output id="clock" for="slider"></output>
+<input type="range" min="0" id="slider" step="1" aria-label="Time, one tick is 5 milliseconds">
+<select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div>
+<figcaption id="explain"></figcaption>
+</figure>
+<section aria-label="Numerical comparison">
+<div class="summary"><h2>Free-running error</h2>
+<label>Average over<select id="scope"><option value="single">This recording</option><option value="filtered">This output and group</option>
+<option value="fresh-sweep">47 fresh frequency sweeps</option><option value="fresh">169 fresh recordings</option></select></label>
+</div>
+<div class="scroll" role="region" aria-label="Metrics in milliradians and percent" tabindex="0">
+<table>
+<thead><tr><th scope="col">Predictor</th><th scope="col">MAE</th><th scope="col">Last 1 s MAE</th><th scope="col">|Endpoint|</th>
+<th scope="col">Coverage</th><th scope="col">Width</th><th scope="col">Interval score</th></tr></thead>
+<tbody><tr class="fit"><th scope="row">Motion ID v0.2</th><td id="a0"></td><td id="a1"></td><td id="a2"></td><td id="a3"></td><td id="a4"></td><td id="a5"></td></tr>
+<tr class="ref"><th scope="row" id="reference"></th><td id="b0"></td><td id="b1"></td><td id="b2"></td><td id="b3"></td><td id="b4"></td><td id="b5"></td></tr></tbody>
+</table>
+</div>
+<p class="note" id="note" aria-live="polite"></p>
+</section>
+<details>
+<summary>Recording source, units and interpretation</summary>
+<p id="source"></p>
+<p>On side and knee, the release retains M3 with mixed excitation. The original schedule uses seven more reversals at equal total signal time. The speed curve was the pre-test choice on all outputs. Hip retains that curve. The first measured angle initializes each run at rest. At tick k the goal and enable flag apply over the next 5 ms. No observed angle corrects a running model. The shaded region shows ± one empirical half-width around zero error for the selected interval source. The 90% target is marginal, with no guarantee on an individual recording.</p>
+<p>All table angles are milliradians. The endpoint uses absolute final error. The interval score adds 20 times the distance outside the interval to its full width. Lower is better. The table uses the original precision and all post-initial ticks, including when zoomed. Plot coordinates are rounded to 1 µrad.</p>
+<p>The three groups are disjoint. A sweep at gain 120 belongs to sweeps. The output-specific motion at gain 120 belongs to the unseen family. Other gain-120 recordings comprise the gain group. The side and knee test runs are new to Motion ID. The original hip study informed development.</p>
+</details>
+<footer><span>Recorded commands and encoder motion · 200 Hz simulator · Offline viewer</span>
+<a href="https://github.com/nazeeh111/Motion-ID/tree/v0.2.0" rel="noreferrer">Source, protocol and complete scores</a></footer>
+</main>
+<script>
+"use strict";
+const data=/*MOTION_DATA*/;
+const $=id=>document.getElementById(id);
+const plot=$("graph"),slider=$("slider"),picker=$("run"),model=$("model"),background=document.createElement("canvas");
+const format=(v,n)=>(v>0?"+":"")+v.toFixed(n), scale=v=>1000*v;
+const fields=["mae_rad","final_second_mae_rad","abs_drift_rad","coverage","width_rad","interval_score_rad"];
+const palette={line:"#303c37",axis:"#adbbb3",measured:"#f3f5ed",fit:"#ff995f",ref:"#a4cafa",band:"#214c42"};
+const nameOf=()=>data.methods[model.value];
+let list,r,q,u,y,b,delta,other,band,last,first,cursor,coords,playing=false,frame,start;
+function series(values){let total=0;return values.map(x=>(total+=x)/1e6)}
+function angles(item,method){return series(item.fits[method].y||item.fits.profiled.y)}
+function populate(){
+ const axis=$("axis").value,role=$("role").value;
+ list=data.series.filter(x=>x.axis===axis&&(role==="all"||x.role===role))
+ .sort((a,b)=>b.rank-a.rank||a.kp-b.kp||a.family.localeCompare(b.family)||a.member.localeCompare(b.member));
+ picker.replaceChildren();
+ list.forEach((x,i)=>picker.add(new Option((i+1)+" / "+list.length+" · "+x.grams+" g · Kp "+x.kp,i)));
+ picker.value="0";init(true)
+}
+function compare(){
+ let sample;
+ switch($("scope").value){
+ case "single":sample=[r];break;
+ case "filtered":sample=list;break;
+ default:sample=data.series.filter(x=>x.axis!=="hip"&&($("scope").value==="fresh"||x.role==="sweep"));
+ }
+ const mean=(key,own)=>sample.reduce((s,x)=>s+x.fits[own?x.method:model.value].stats[key],0)/sample.length;
+ $("reference").textContent=nameOf();
+ fields.forEach((k,i)=>{
+  for(const col of ["a","b"]){
+   const v=mean(k,col==="a");
+   $(col+i).textContent=k==="coverage"?(100*v).toFixed(2)+"%":scale(v).toFixed(2)
+  }
+ });
+ const d=scale(mean(fields[2],true)-mean(fields[2],false));
+ const prior=(model.value===r.method&&$("scope").value==="single")?"These curves coincide because the release uses this model. ":model.value.startsWith("published-")?"The published BAM weights used overlapping data and are excluded from ranking. ":"";
+ const end=Math.abs(d)<.005?"The mean absolute endpoints tie at this precision. ":
+ "Mean absolute endpoint error is "+Math.abs(d).toFixed(2)+" mrad "+(d<0?"lower":"higher")+" with v0.2. ";
+ $("note").textContent=sample.length+(sample.length===1?" recording":" equally weighted recordings")+" · Angles in mrad. "+end+prior+"Coverage target 90%. Lower interval scores reward narrow bands with fewer large misses."
+}
+function init(reset){
+ pause(); r=list[+picker.value];q=series(r.q);u=series(r.u);last=q.length-1;
+ first=$("tail").checked?last-200:0;slider.min=first;slider.max=last;
+ if(reset)cursor=last;
+ y=angles(r,r.method);b=angles(r,model.value);
+ const useOwn=$("bandFrom").value!=="reference";
+ const w=r.fits[useOwn?r.method:model.value].band;
+ $("bandKey").textContent=useOwn?"v0.2 interval":"Reference interval";
+ band=(Array.isArray(w)?series(w):q.map(()=>w)).map(scale);
+ delta=y.map((v,i)=>scale(v-q[i]));other=b.map((v,i)=>scale(v-q[i]));
+ $("title").textContent=r.family;
+ $("conditions").textContent=r.mm+" mm arm · "+r.grams+" g load · Kp "+r.kp+" · "+(r.axis==="hip"?"Retrospective":"Fresh holdout");
+ $("legend").textContent=nameOf();
+ $("bandKey").style.display=$("band").checked?"inline-flex":"none";
+ $("source").textContent=r.member+" · SHA-256 "+r.source;
+ $("explain").textContent="One initialization · "+last.toLocaleString()+" steps. "+($("tail").checked?"The last 200 steps continue from the full rollout. ":"")+"Select a time in the plot or use the slider’s arrow keys to move 5 ms.";
+ compare();draw()
+}
+function draw(){
+ const w=plot.clientWidth,h=plot.clientHeight,dpr=Math.min(3,devicePixelRatio||1),left=w<600?48:64,right=w-16;
+ plot.width=background.width=Math.round(w*dpr);plot.height=background.height=Math.round(h*dpr);
+ const g=background.getContext("2d");g.scale(dpr,dpr);
+ const end=h*.49,mid=h*.76,span=h*.14;
+ const visible=[...q.slice(first),...y.slice(first),...b.slice(first),...u.slice(first)];
+ const extent=Math.max(.1,...visible.map(Math.abs)),range=Math.ceil(extent*4)/4;
+ const peak=Math.max(10,...delta.slice(first).map(Math.abs),...other.slice(first).map(Math.abs),
+  ...($("band").checked?band.slice(first):[]));
+ const step=peak<100?10:peak<500?50:100,limit=step*Math.ceil(peak/step);
+ const X=i=>left+(i-first)/(last-first)*(right-left),Y=v=>end-(end-36)*(v/range+1)/2,Z=v=>mid-span*v/limit;
+ coords={X,Y,Z,left,right,h,dpr};
+ function rule(a,c,d,e,color){
+  g.beginPath();g.moveTo(a,c);g.lineTo(d,e);g.strokeStyle=color;g.lineWidth=1;g.stroke()
+ }
+ g.font="13px Arial, sans-serif";g.fillStyle=palette.axis;
+ g.fillText("Angle · rad",left,20);g.fillText("Prediction − measured · mrad",left,end+28);
+ if($("band").checked){
+  g.beginPath();g.moveTo(X(first),Z(band[first]));
+  for(let i=first+1;i<=last;i++)g.lineTo(X(i),Z(band[i]));
+  for(let i=last;i>=first;i--)g.lineTo(X(i),Z(-band[i]));
+  g.closePath();g.fillStyle=palette.band;g.fill()
+ }
+ g.fillStyle=palette.axis;g.textAlign="right";
+ for(const v of [range,range/2,0,-range/2,-range]){
+  rule(left,Y(v),right,Y(v),v?palette.line:"#56655e");
+  g.fillText(v.toFixed(2),left-8,Y(v)+4)
+ }
+ for(const v of [limit,0,-limit]){
+  rule(left,Z(v),right,Z(v),v?palette.line:"#61786e");
+  g.fillText(String(v),left-8,Z(v)+4)
+ }
+ function timeLabel(k,align){
+  const x=X(k);g.textAlign=align;
+  if(k>first&&k<last){
+   rule(x,36,x,end,palette.line);rule(x,mid-span,x,mid+span,palette.line)
+  }
+  g.fillText((k*data.dt).toFixed(first?3:k===last?2:0)+" s",x,h-8)
+ }
+ timeLabel(first,"left");timeLabel(last,"right");
+ const parts=first?(w<540?2:4):0;
+ if(parts){for(let n=1;n<parts;n++)timeLabel(first+n*200/parts,"center")}
+ else{
+  const step=w<600?400:200;
+  for(let i=step;i<last;i+=step)if(X(i)>left+52&&X(i)<right-64)timeLabel(i,"center")
+ }
+ function curve(seq,map,style,width,dash=[],command=false){
+  g.beginPath();g.setLineDash(dash);
+  let active=false;
+  for(let i=first;i<=last;i++){
+   if(command&&!r.on[i]){active=false;continue}
+   if(active){if(command)g.lineTo(X(i),map(seq[i-1]));g.lineTo(X(i),map(seq[i]))}
+   else g.moveTo(X(i),map(seq[i]));
+   active=true
+  }
+  g.strokeStyle=style;g.lineWidth=width;g.lineJoin="round";g.stroke();g.setLineDash([])
+ }
+ curve(u,Y,palette.axis,1.5,[3,5],true);
+ curve(q,Y,palette.measured,4);
+ curve(b,Y,palette.ref,2,[8,4]);
+ curve(y,Y,palette.fit,1.75);
+ curve(other,Z,palette.ref,1.8,[8,4]);curve(delta,Z,palette.fit,2);
+ show(cursor)
+}
+function show(k){
+ cursor=Math.min(last,Math.max(first,Math.round(k)));slider.value=cursor;
+ const {X,Y,Z,h,dpr}=coords,ctx=plot.getContext("2d"),x=X(cursor),i=cursor;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,plot.width,plot.height);ctx.drawImage(background,0,0);ctx.scale(dpr,dpr);
+ ctx.strokeStyle="#ccd8d0";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,28);ctx.lineTo(x,h*.51);
+ ctx.moveTo(x,h*.60);ctx.lineTo(x,h*.91);ctx.stroke();
+ for(const [v,color,size] of [[Y(q[i]),palette.measured,5],[Y(b[i]),palette.ref,4],[Y(y[i]),palette.fit,3],
+   [Z(other[i]),palette.ref,4],[Z(delta[i]),palette.fit,4]]){
+  ctx.beginPath();ctx.arc(x,v,size,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle="#101413";ctx.stroke()
+ }
+ $("meas").textContent=format(q[i],4);$("fit").textContent=format(y[i],4);$("ref").textContent=format(b[i],4);
+ $("error").textContent=format(delta[i],2);$("radius").textContent=band[i].toFixed(2);
+ $("drive").textContent=r.on[i]?"On":"Off";$("clock").value=(i*data.dt).toFixed(3)+" s";
+ slider.setAttribute("aria-valuetext",$("clock").value+", measured "+q[i].toFixed(4)+" rad, predicted "+y[i].toFixed(4)+" rad, error "+delta[i].toFixed(2)+" mrad")
+}
+function pause(){playing=false;cancelAnimationFrame(frame);$("play").textContent="Play"}
+function tick(t){
+ if(!playing)return;
+ show((t-start)*.001*(+$("rate").value)/data.dt);
+ if(cursor>=last)pause();else frame=requestAnimationFrame(tick)
+}
+function resume(){
+ if(cursor>=last)show(first);
+ start=performance.now()-cursor*data.dt*1000/(+$("rate").value);
+ playing=true;$("play").textContent="Pause";frame=requestAnimationFrame(tick)
+}
+function move(by){picker.value=String((+picker.value+by+list.length)%list.length);init(true)}
+for(const [key,label] of Object.entries(data.methods))model.add(new Option(label,key));
+model.value="legacy";$("scope").onchange=compare;$("axis").onchange=$("role").onchange=populate;
+picker.onchange=()=>init(true);$("next").onclick=()=>move(1);$("prev").onclick=()=>move(-1);
+model.onchange=$("bandFrom").onchange=$("tail").onchange=$("band").onchange=()=>init(false);
+$("play").onclick=()=>playing?pause():resume();$("rate").onchange=()=>{if(playing){pause();resume()}};
+slider.oninput=()=>{pause();show(+slider.value)};
+function point(e){pause();show(first+(e.offsetX-coords.left)/(coords.right-coords.left)*(last-first))}
+plot.onpointerdown=point;plot.onpointermove=e=>{if(e.buttons===1)point(e)};
+window.addEventListener("resize",draw);
+populate();
+</script>
+</body>
+</html>

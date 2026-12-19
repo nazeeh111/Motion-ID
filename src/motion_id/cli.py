@@ -11,15 +11,15 @@ from . import (
     Recording,
     Rig,
     __version__,
-    fit,
     import_csv,
     import_md300,
     replay,
-    score,
 )
 from .dataset import fetch, prepare
-from .public import example, refit
+from .public import refit
 from .records import OUTPUTS
+from .release import example, fit, score
+from .release import model as released_model
 
 
 def parser():
@@ -33,7 +33,7 @@ def parser():
     data.add_argument("archive", type=Path)
     data.add_argument("directory", type=Path)
 
-    imp = commands.add_parser("import", help="convert a raw MD-300 JSON or a SI CSV")
+    imp = commands.add_parser("import", help="convert a raw MD-300 JSON or an SI CSV")
     imp.add_argument("source", type=Path)
     imp.add_argument("--rig", type=Path, help="JSON with Rig fields, required for CSV")
     imp.add_argument("--family", default="custom", help="motion family for CSV input")
@@ -47,7 +47,9 @@ def parser():
     calibrate.add_argument("--seed", type=int, default=42)
     calibrate.add_argument("--fast", action="store_true", help="compile the C99 loss with cc")
     calibrate.add_argument(
-        "--variant", choices=["auto", "profiled", "motion", "bam-m3"], default="auto"
+        "--variant",
+        choices=["recommended", "auto", "profiled", "motion", "bam-m3"],
+        default="recommended",
     )
     calibrate.add_argument("-o", "--out", type=Path, required=True)
     export = commands.add_parser("export", help="validate and export a versioned JSON model")
@@ -65,6 +67,10 @@ def parser():
     again.add_argument("archive", type=Path)
     again.add_argument("--fast", action="store_true", help="compile the C99 loss with cc")
     again.add_argument("-o", "--out", type=Path, required=True)
+    for action in (demo, again):
+        action.add_argument(
+            "--profiled", action="store_true", help="use the frozen speed-curve candidate"
+        )
     for action in (demo, again, run):
         action.add_argument(
             "--backend", choices=["scalar", "mujoco", "torch"], default="scalar"
@@ -133,17 +139,14 @@ def main(argv=None):
             if a.action == "replay":
                 model, r = Model.load(a.model), Recording.load(a.run)
             elif a.action == "demo":
-                model, r = example(a.axis)
+                model, r = example(a.axis, profiled=a.profiled)
             else:
                 # Complete the refit before reading the held-out example.
-                from importlib.resources import as_file, files
-
-                with as_file(files("motion_id").joinpath("assets", a.axis + ".json")) as ref:
-                    original = Model.load(ref)
+                original = released_model(a.axis, profiled=a.profiled)
                 rebuilt = refit(original, a.archive, fast=a.fast)
                 rebuilt.export(a.out)
                 model = Model.load(a.out)
-                _, r = example(a.axis)
+                _, r = example(a.axis, profiled=a.profiled)
             y = replay(model, r, a.backend)
             stats = score(r, y, model.uncertainty)
             stats.update(

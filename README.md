@@ -1,115 +1,138 @@
 # Motion ID
 
-Turn a servo's recorded commands and angles into a model you can step in
-**native MuJoCo** or **batched PyTorch**. Initialize once, then predict
-motion using only the timed goals and drive-enable flags.
+Fit a servo model from **recorded commands and measured motion**. Initialize
+once, then step it in native MuJoCo or batched PyTorch using just the
+command and drive bit. The simulator runs locally without an LLM.
 
-[![Motion ID. A measured and simulated 80 g pendulum during drive release. The residual plot shows when the prediction leaves the calibrated band.](docs/replay.png)](https://github.com/nazeeh111/Motion-ID/releases/download/v0.1.0/motion-id-demo.mp4)
+[![Motion ID replay. A real encoder trajectory and a MuJoCo prediction on a 257.13 g frequency sweep, with the residual and interval underneath.](docs/v02-sweep.png)](https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/motion-id-v0.2.0.mp4)
 
-[Watch the recorded replay](https://github.com/nazeeh111/Motion-ID/releases/download/v0.1.0/motion-id-demo.mp4) ·
-[Download the interactive traces](https://github.com/nazeeh111/Motion-ID/releases/download/v0.1.0/replay.html) ·
-[Get v0.1.0](https://github.com/nazeeh111/Motion-ID/releases/tag/v0.1.0)
+[Get v0.2.0](https://github.com/nazeeh111/Motion-ID/releases/tag/v0.2.0) ·
+[Watch the 33 s replay](https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/motion-id-v0.2.0.mp4) ·
+[Open the offline viewer](https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/compare.html) ·
+[Read the results](docs/v02-results.md)
 
-The first model covers the **MangDang MD-300-150 hip servo**, a 12 V position
-controller and a known vertical pendulum. The public example comes from
-physical recordings. The visualization shows a reconstruction. No policy
-has been transferred to hardware.
+## Replay a real recording
 
-## Try it on a held-out recording
+Use Python 3.10 or later. The core needs only NumPy. The wheel includes
+calibrated servos and complete example recordings. Run the example offline
+after installation.
 
-From a checkout, use Python 3.10 or newer. The core only needs NumPy.
+~~~sh
+python -m pip install https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/motion_id-0.2.0-py3-none-any.whl
+motion-id demo side --csv sweep.csv
+~~~
 
-```sh
-python -m pip install .
-motion-id replay models/md300-hip.json examples/hip/drop.json --csv trace.csv
-```
+Expect **28.42 mrad MAE** over 1,196 post-initial steps. This is the
+heaviest side load at gain 40. The empirical 90% interval covers only
+72.5% of this run. In the CSV, row k records the angle before applying
+that row's command for the next 5 ms.
 
-Expect **0.01402 rad MAE** over 1,196 post-initial ticks. The CSV includes
-the measured trajectory, prediction and empirical interval. In this run the
-drive cuts out at 2 s. The simulator has to predict the fall and settling
-without seeing another measured angle.
+~~~python
+from motion_id import replay
+from motion_id.release import example, score
 
-```sh
-python examples/rebuild.py
-motion-id replay local/servo.json examples/hip/validation.json
-```
+model, recording = example("knee")
+prediction = replay(model, recording)
+print(score(recording, prediction, model.uncertainty))
+model.export("knee.json")
+~~~
 
-This offline walkthrough fits three runs, uses one separate run to show
-uncertainty calibration and scores a 5.98 s reversal. Expect about 0.00705
-rad MAE. The release model uses a larger calibration set. To rebuild it
-from the public ZIP with a C99 compiler on Linux or macOS, run
+## What changed on the MD-300
 
-```sh
-motion-id fetch local/md300_logs.zip
-python examples/refit_release.py local/md300_logs.zip local/rebuilt --fast
-```
+**A better choice of calibration motions helped more than the new torque
+curve.** On 47 fresh frequency sweeps, the retained M3 fit reduced mean
+absolute endpoint error by 20.0% at equal total recording time. Four
+sweeps replaced four slow reversals in the fit and three replaced three
+in validation. We kept the estimator that won the joint accuracy and
+coverage comparison.
 
-## What won
-
-The [training-only refit of Rhoban BAM M3](models/md300-hip.json) won
-[validation](results/selection.json). It is the default. The extended model
-is available with `--variant motion`. The test set contains 28 recordings at
-a withheld gain and 64 recordings from two entirely unseen motion families.
-
-| Free-running position error | All 92 runs | Sweep | Gait |
+| Free-running result | Original M3 schedule | Mixed M3 · shipped | Speed curve |
 | --- | ---: | ---: | ---: |
-| **BAM M3 refit** | **14.08 mrad** | 14.69 | **15.72** |
-| Extended model | 17.75 mrad | 20.01 | 20.36 |
-| MuJoCo SysID | 18.96 mrad | 20.75 | 17.50 |
-| Nominal MuJoCo | 21.99 mrad | **14.24** | 23.28 |
-| Learned history model | 40.45 mrad | 58.43 | 42.83 |
+| Sweep endpoint error | 71.58 mrad | **57.27 mrad** | 64.44 mrad |
+| Sweep final-second MAE | 40.74 mrad | **35.60 mrad** | 40.60 mrad |
+| MAE on 169 fresh runs | 16.52 mrad | **16.39 mrad** | 16.59 mrad |
+| Coverage of a 90% interval | 87.87% | **88.14%** | 84.11% |
+| Interval score, lower is better | 180.43 mrad | 178.56 mrad | **129.33 mrad** |
 
-The refit lowered mean error by 36% versus nominal. Nominal won the
-frequency sweep and had slightly lower overall absolute endpoint drift.
-The 90% band covered **81.3%** of test samples, averaged by trajectory.
-BAM's distributed weights used overlapping recordings. Their results are
-[reported separately](docs/results.md#published-priors).
+Mixed M3 and the speed curve use **identical data**. The
+[pre-test choice](https://github.com/nazeeh111/Motion-ID/commit/8cf24222e9a3a530a004eea28a9a01302373a258)
+was the speed curve. It gave narrower bands and better interval scores,
+but lost on both primary targets. The release therefore uses the already
+fitted mixed M3 control for side and knee. No test observations went back
+into fitting. Hip retains the profiled model and is retrospective.
 
-With the same M3 parameters and calibration data, Motion ID's fused CPU
-path ran **1.54× faster** than vectorized upstream BAM in a
-[counterbalanced training experiment](results/paired.json). That is the
-median paired wall-time ratio across 12 blocks with 128 environments.
-The separate process timings varied substantially. [See all results,
-memory measurements and limitations](docs/results.md).
+The schedule gain varies with the load. Its paired resampling range
+for endpoint change spans zero, as does the small coverage gain. These
+measurements cover one physical module per fresh output. They do not
+establish generalization to another robot or hardware policy transfer.
 
-## Use your own recording
+[![All sweep pairs and six coverage groups. Mixed M3 wins 30 sweeps and loses 17.](docs/v02-pairs.png)](docs/v02-results.md)
 
-Provide one file per run. CSV columns are `time_s,command_rad,enabled,position_rad`.
-Use increasing timestamps, flags 0 or 1, and SI units. The
-[rig JSON](examples/hip/rig.json) supplies gain and measured geometry.
-The importer also accepts the supported raw MD-300 hip logs.
+At the same 128-environment actor-critic workload, the shipped side
+and knee fits used 81.4% and 75.5% of the v0.1 implementation's CPU
+time per sample. Isolated peak RSS was 195.4 and 203.6 MiB respectively.
+[See actual throughput, memory and calibration costs](docs/v02-costs.md).
 
-```sh
+## Fit, export and replay
+
+For the full refit, fetch the verified [public recordings](https://github.com/mangdangroboticsclub/bam/releases/tag/md300-data-v1).
+The command fits from scratch, reloads the exported JSON and compares
+the example rollout with the released plant and the encoder reading.
+Use **--fast** with a C99 compiler on macOS or Linux, or omit it for the
+slower NumPy and Python path.
+
+~~~sh
+motion-id fetch local/md300_logs.zip
+motion-id refit side local/md300_logs.zip --fast -o local/rebuilt.json --csv local/refit.csv
+~~~
+
+A checkout also contains a small offline example. Use **python -m pip
+install .** from its root and run the following commands.
+
+~~~sh
 motion-id import examples/hip/lift.csv --rig examples/hip/rig.json -o lift.json
-motion-id fit lift.json examples/hip/fit-*.json --budget 256 \
-  --calibration examples/hip/calibration.json -o fit.json
+motion-id fit lift.json examples/hip/fit-*.json --calibration examples/hip/calibration.json --budget 256 -o fit.json
 motion-id export fit.json -o servo.json
-motion-id replay servo.json examples/hip/validation.json
-```
+motion-id replay servo.json examples/hip/validation.json --csv trace.csv
+~~~
 
-```python
-from motion_id import Recording, fit, replay, score
+For your own MD-300 recordings, supply one raw JSON or one SI CSV per
+complete run. Use **time_s, command_rad, enabled, position_rad** in
+that order and provide the [measured rig](examples/side/rig.json) for
+CSV. Keep fitting, band calibration and testing on distinct acquisitions.
+A fit without calibration has no uncertainty interval. The exported model
+records the time step, operating ranges, source hashes and initial state.
 
-train = Recording.load("examples/hip/fit-sine.json")
-servo = fit([train], budget=128)
-servo.export("one-run.json")
-test = Recording.load("examples/hip/validation.json")
-print(score(test, replay(servo, test))["mae_rad"])
-```
+Use **motion_id.release.fit** for the recommended MD-300 policy. The
+low-level **motion_id.fit** retains the experimental automatic rule,
+which selects the speed curve when two sufficiently fast runs and enough
+budget are present. **motion_id.example** exposes that frozen candidate.
+Use **motion_id.release.example** for the retained version. The CLI
+defaults to the retained model. Add **--profiled** to demo or refit
+to inspect the original candidate.
 
-Install `'.[native,learning]'` to step the same saved state in both backends.
-The standard tensor path supports gradients. For CPU policy sampling,
-`batch.hold_cpu(goal, ticks=4)` under `torch.no_grad()` applies one 20 ms
-action through four 5 ms simulation ticks. The C path is opt-in. All
-fitting and stepping runs locally, without an LLM.
+## Simulate and train
 
-## Go deeper
+From a checkout, install the backend extras and try a state handoff.
 
-- [Start a batch, restore state and reset selected environments](docs/dynamics.md)
-- [Inspect timing, loads, sensor assumptions and the Anchor-Lab assessment](docs/recordings.md)
-- [Read the protocol](docs/protocol.md) or [reproduce the benchmark](docs/reproduction.md)
-- [Plan an instrumented physical trial](docs/physical-trials.md)
-- [Report an issue](https://github.com/nazeeh111/Motion-ID/issues)
+~~~sh
+python -m pip install '.[native,learning]'
+python examples/state_handoff.py side
+~~~
 
-Motion ID was previously called ActuatorFoundry. [Apache 2.0](LICENSE).
-[Credits and data provenance](NOTICE).
+The example moves a running MuJoCo model into two PyTorch environments,
+resets one and resumes the other in MuJoCo. The tensor path supports
+piecewise gradients. For CPU sampling under **torch.no_grad()**, the
+optional fused path applies one control through four 5 ms ticks.
+[State, equations and limits](docs/dynamics.md) · [Speed curve and uncertainty](docs/v02-method.md).
+
+## Reproduce and inspect
+
+- [Repeat the split, calibration, timing and held-out comparisons](docs/v02-reproduction.md)
+- [Inspect every paired change](results/v02/paired-runs.csv) or [all ten predictors](results/v02/trajectories.csv)
+- [Check the recording assumptions, mechanics, sensing and Anchor-Lab assessment](docs/recordings.md)
+- [Plan independent physical tests](docs/physical-trials.md)
+- [Read the original hip study](docs/results.md) · [Report an issue](https://github.com/nazeeh111/Motion-ID/issues)
+
+Motion ID was previously called ActuatorFoundry.
+[Apache 2.0](LICENSE) · [Data, model and code credits](NOTICE)

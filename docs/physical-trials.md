@@ -92,3 +92,51 @@ deadline misses, interventions and failures. A gain counts only under the
 predeclared safety and resource limits, with uncertainty across hardware and
 independent trials. Release the protocol, deviations, failures and permitted
 measurements together. No transfer claim follows from the current release.
+
+## 6. Confirm the v0.2 sweep and interval results on new hardware
+
+This is a proposed follow-up to the public replay study. A new confirmatory
+cohort must be independent of both the earlier hip work and the two devices
+used for the 0.2 comparison. Keep a sample of the **same command waveform**
+on another module separate from **a new motion family** on that module.
+A run at a withheld gain tests interpolation under a changed controller.
+It cannot establish performance on a new mechanism.
+
+Before starting the cohort, record the following choices in a signed-off
+lab plan.
+
+* Set the independent unit to a physical module. Name the other blocking
+  factors, including session, load geometry, gain and direction. Estimate
+  between-module variance with a separate pilot. Power the study for the
+  smallest engineering-relevant paired endpoint change. Do not count
+  5 ms samples as independent replicates.
+* Fix a common fit, validation and interval-calibration allocation in
+  both seconds and complete runs. Set the ceilings on compute, memory
+  and latency before fitting. Record operator setup time, failed captures
+  and re-zeroing time outside acquisition duration.
+* For each new module, fit both methods from its same calibration signals.
+  For the schedule comparison, counterbalance the order of the original
+  and mixed acquisition blocks. Reserve a high-inertia sweep in both
+  directions and one entirely new motion family for scoring.
+* Register absolute endpoint error against an independent link encoder
+  and the mean absolute error over the final second. Also register
+  whole-run error and signed drift. Record a separate measurement of
+  error against the onboard sensor. A change confined to that channel
+  may indicate filtering or reference bias.
+* Specify the 90% interval target, maximum acceptable coverage gap and
+  width, proper interval score and a rejection rule for high-load
+  undercoverage. Report both the mean across runs and the distribution
+  of per-run coverage. Include the longest consecutive interval miss.
+  Separation of passive and powered states must use the applied drive
+  bit on the preceding physical tick.
+* Blind the scoring process to model names. Compute paired differences
+  on the same trials and uncertainty across modules. Predeclare treatment
+  of incomplete or invalid trials before looking at outcomes. Keep the
+  primary result and any post hoc correction in separate records.
+
+Keep one machine-readable index with module pseudonym, session, block,
+load calibration, gain, waveform family, split, recording hash, stop
+reason, controller revision, model digest and predeclared analysis
+revision. A material change requires a new untouched cohort. Passing
+this test would support the specified prediction claim. It would still
+leave the separate policy study in section 5 to be run.

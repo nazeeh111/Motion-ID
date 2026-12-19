@@ -1,5 +1,7 @@
 # Reproduce the evidence
 
+> This page covers the previous hip study in [v0.1.0](https://github.com/nazeeh111/Motion-ID/tree/v0.1.0). See the [v0.2 reproduction](v02-reproduction.md) for all three outputs.
+
 Start from the repository root. The Git release and its source distribution
 carry the public examples, fitted candidates and evaluation scripts. The
 smaller wheel carries only the library, CLI, fast kernel and licenses.

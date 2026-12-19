@@ -1,5 +1,7 @@
 # Evaluation plan for the MD-300 hip
 
+> This page covers the previous hip study in [v0.1.0](https://github.com/nazeeh111/Motion-ID/tree/v0.1.0). See the [v0.2 protocol](v02-protocol.md) for all three outputs.
+
 The experimental unit is a whole raw JSON file from the id_2 output of
 [md300-data-v1](https://github.com/mangdangroboticsclub/bam/releases/tag/md300-data-v1).
 Use all 168 recordings. Compare using one joint angle and a stationary
