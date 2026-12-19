@@ -15,6 +15,8 @@ import numpy as np
 DT = 0.005
 G = 9.80665
 FORMAT = "motion-id/recording/1"
+AXIS_FORMAT = "motion-id/recording/2"
+OUTPUTS = ("side", "hip", "knee")
 ARCHIVE_SHA = "d0ad06eb792c02e94801a91a8fd85c342af4a6f2f82b99c413e2f5c1ebbdf1f6"
 ARCHIVE_URL = (
     "https://github.com/mangdangroboticsclub/bam/releases/download/md300-data-v1/md300_logs.zip"
@@ -37,7 +39,7 @@ def number(value):
 
 @dataclass(frozen=True)
 class Rig:
-    """MD-300 hip in 12 V PWM mode, kd=400, measured pendulum geometry."""
+    """One MD-300 output in 12 V PWM mode, kd=400, measured pendulum geometry."""
 
     kp: float
     arm_mass: float
@@ -45,9 +47,19 @@ class Rig:
     payload_mass: float
     payload_offset: float
     payload_inertia: float
+    output: str = "hip"
+
+    def payload(self):
+        """Keep existing hip recordings and snapshot keys byte-compatible."""
+        fields = asdict(self)
+        if self.output == "hip":
+            fields.pop("output")
+        return fields
 
     def __post_init__(self):
-        if not all(number(v) and v >= 0 for v in asdict(self).values()):
+        if self.output not in OUTPUTS:
+            raise ValueError("Expected side, hip or knee output")
+        if not all(number(v) and v >= 0 for k, v in asdict(self).items() if k != "output"):
             raise ValueError("Rig parameters must be finite and nonnegative")
         if not 40 <= self.kp <= 160:
             raise ValueError("Expected kp between 40 and 160")
@@ -134,9 +146,9 @@ class Recording:
 
     def payload(self):
         return dict(
-            schema=FORMAT,
+            schema=FORMAT if self.rig.output == "hip" else AXIS_FORMAT,
             dt_s=DT,
-            rig=asdict(self.rig),
+            rig=self.rig.payload(),
             family=self.family,
             module=self.module,
             source_sha256=self.source_sha256,
@@ -152,10 +164,13 @@ class Recording:
     @classmethod
     def load(cls, path):
         d = json.loads(Path(path).read_bytes())
-        if not isinstance(d, dict) or d.get("schema") != FORMAT or d.get("dt_s") != DT:
+        if not isinstance(d, dict) or d.get("dt_s") != DT:
+            raise ValueError("Unsupported recording schema or tick")
+        rig = Rig(**d["rig"])
+        if d.get("schema") != (FORMAT if rig.output == "hip" else AXIS_FORMAT):
             raise ValueError("Unsupported recording schema or tick")
         return cls(
-            Rig(**d["rig"]),
+            rig,
             d["family"],
             d["module"],
             d["source_sha256"],
@@ -208,16 +223,17 @@ def import_csv(path, rig: Rig, family="custom", module="custom") -> Recording:
 
 
 def import_md300(source) -> Recording:
-    """Read the *raw* JSON from the MangDang MD-300-150 hip release."""
+    """Read one raw MangDang MD-300-150 run, preserving the transmission."""
     raw = source if isinstance(source, bytes) else Path(source).read_bytes()
     doc = json.loads(raw)
     if (
         "dt" in doc
         or doc["motor"] != "md300"
-        or doc["servo_id"] % 3 != 2
+        or type(doc["servo_id"]) is not int
+        or not 1 <= doc["servo_id"] <= 12
         or doc["sample_scheme"] != "set_pos_reply_lag1"
     ):
-        raise ValueError("Expected a raw MD-300 hip log with lag-one frame stamps")
+        raise ValueError("Expected a raw MD-300 log with lag-one frame stamps")
     for k, v in dict(
         at32_control_mode=1,
         at32_pwm_scale=0.001,
@@ -232,6 +248,7 @@ def import_md300(source) -> Recording:
             raise ValueError(f"Unsupported firmware or supply setting {k}")
     rig = Rig(
         doc["kp"],
+        output=OUTPUTS[(doc["servo_id"] - 1) % 3],
         **{
             k: doc["geometry_" + k]
             for k in (

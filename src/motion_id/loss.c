@@ -12,9 +12,15 @@ static inline void advance(const double *p, double kp, double inertia,
     double q = *angle, v = *velocity;
     const double error = (1-fraction)*goal + fraction*previous - q;
     const double e = error - fmin(dead, fmax(-dead, error));
-    const double duty = fmin(.99, fmax(-.99,
+    double limit = .99, drag = p[4];
+    if (enabled && fabs(v)>3. && (p[12] != 0. || p[13] != 0.)) {
+        const double ramp = fmin(1., (fabs(v) - 3.) / 5.);
+        limit *= 1. + fmin(.30, fmax(-.10, p[12] * 80. / kp)) * ramp;
+        drag *= 1. + fmin(.15, fmax(-.15, p[13] * 80. / kp)) * ramp;
+    }
+    const double effort = fmin(limit, fmax(-limit,
         e*kp*.001*57.29577951308232*p[2] - p[3]*v));
-    const double motor = p[1]*(enabled ? duty-p[4]*v : -p[11]*p[4]*v);
+    const double motor = p[1]*(enabled ? effort-drag*v : -p[11]*p[4]*v);
     const double bias = -gravity*sin(q+p[9]);
     const double budget = p[5] + fabs(p[10]*bias - p[7]*motor) + p[6]*fabs(v);
     const double stop = (inertia+p[0])*v/dt + motor + bias;
@@ -39,18 +45,40 @@ void simulate(const double *p, double kp, double inertia, double gravity,
 
 /* Structure-of-arrays PyTorch host interface. One control can span several
  * physical ticks, but the previous goal changes on the first tick. */
-void hold(const double *p, const double *rigs, size_t n, size_t ticks,
-          const double *prev, const double *goal, const double *on,
-          double *angles, double *velocities) {
+int hold(const double *p, const double *rigs, size_t n, size_t ticks,
+         const double *q0, const double *v0, const double *prev,
+         const double *goal, const unsigned char *on, const double *history,
+         double *out, int adaptive) {
     for (size_t i=0; i<n; ++i) {
-        double q=angles[i], v=velocities[i], previous=prev[i];
+        const double u=goal[i], kp=rigs[i], flag=on[i];
+        double q=q0[i], v=v0[i], previous=prev[i];
+        double activity=history[i], demand=history[n+i], peak=0.;
+        if (!(fabs(u) <= 3.141592653589793)) return 0;
         for (size_t j=0; j<ticks; ++j) {
-            advance(p, rigs[i], rigs[n+i], rigs[2*n+i], previous, goal[i], on[i], &q, &v);
-            previous = goal[i];
+            double old_v=v;
+            advance(p, kp, rigs[n+i], rigs[2*n+i], previous, u, flag, &q, &v);
+            previous=u;
+            if (adaptive) {
+                double proxy=flag ? fabs(u-q)*kp*.057295779513082325 : 0.;
+                activity=.95*activity+.05*fmin(fabs(v-old_v)/1.5,1.5);
+                demand=.95*demand+.05*fmin(proxy,1.5);
+                peak=fmin(1.,fmax(0.,proxy-.6));
+            }
         }
-        angles[i]=q;
-        velocities[i]=v;
+        if (!isfinite(q) || !isfinite(v)) return 0;
+        out[i]=q;
+        out[n+i]=v;
+        out[2*n+i]=u;
+        if (adaptive) {
+            out[3*n+i]=activity;
+            out[4*n+i]=demand;
+            out[5*n+i]=flag;
+            out[6*n+i]=!flag ? rigs[9*n+i] : rigs[3*n+i]+rigs[4*n+i]*fmin(fabs(v)/8.,2.)
+                       +rigs[5*n+i]*fmin(fabs(u-q)*4.,1.)+rigs[6*n+i]*peak
+                       +rigs[7*n+i]*activity+rigs[8*n+i]*demand;
+        }
     }
+    return 1;
 }
 
 /* A single call per parameter vector avoids crossing the Python boundary at

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .model import BOUNDS, Model, Params, replay
+from .model import BOUNDS, Model, Params, SpeedResponse, replay
 from .records import digest, encode
 
 
@@ -50,9 +50,30 @@ def _accelerator():
         obj.argtypes = [ptr, ptr, ctypes.c_size_t, ctypes.c_size_t, ptr]
         obj.restype = ctypes.c_double
         hold = lib.hold
-        hold.argtypes = [ptr, ptr, ctypes.c_size_t, ctypes.c_size_t, ptr, ptr, ptr, ptr, ptr]
-        hold.restype = None
+        # Batch validates tensor shapes, contiguity and dtypes before passing
+        # their storage addresses. The C call never retains an address.
+        buf = ctypes.c_void_p
+        hold.argtypes = [
+            buf,
+            buf,
+            ctypes.c_size_t,
+            ctypes.c_size_t,
+            buf,
+            buf,
+            buf,
+            buf,
+            buf,
+            buf,
+            buf,
+            ctypes.c_int,
+        ]
+        hold.restype = ctypes.c_int
         return fn, obj, hold
+
+
+def _pack_params(params, response=None):
+    factors = (response.ceiling, response.loss) if response else (0.0, 0.0)
+    return np.array([*asdict(params).values(), *factors], dtype=np.float64)
 
 
 class FastRollout:
@@ -69,9 +90,9 @@ class FastRollout:
         )
         self.size = len(r)
 
-    def __call__(self, params):
+    def __call__(self, params, response=None):
         out = np.empty(self.size, np.float64)
-        p = np.array(list(asdict(params).values()), dtype=np.float64)
+        p = _pack_params(params, response)
         self.fn(p, *self.args, out)
         return out
 
@@ -87,7 +108,7 @@ def _fast_loss(records):
     objective = _accelerator()[1]
 
     def evaluate(params):
-        p = np.array(list(asdict(params).values()), dtype=np.float64)
+        p = _pack_params(params)
         return objective(p, packed, len(records), width, buffer)
 
     return evaluate
@@ -173,7 +194,7 @@ def provenance(records):
             "recording_sha256": digest(encode(r.payload())),
             "samples": len(r),
             "family": r.family,
-            "rig": asdict(r.rig),
+            "rig": r.rig.payload(),
         }
         for r in records
     ]
@@ -196,19 +217,71 @@ def interval(errors):
     }
 
 
-def fit(records, *, calibration=(), budget=1024, seed=42, fast=False, variant="bam-m3"):
-    """Fit only the supplied whole runs. Calibration labels never select parameters."""
+def _excited(r):
+    """A full second or more averaging at least 3 rad/s of command travel."""
+    return r.duration >= 1 and float(np.sum(np.abs(np.diff(r.command)))) >= 3 * r.duration
+
+
+def _profile(base, probes, fast):
+    """Profile two bounded coefficients on high-travel fit records only."""
+    sims = [FastRollout(r) for r in probes] if fast else []
+    best, best_loss = None, math.inf
+    for rise in (0.0, 0.05, -0.05, 0.10, -0.10, 0.15, 0.20, 0.25, 0.30):
+        for drag in (0.0, 0.05, -0.05, 0.10, -0.10, 0.15, -0.15):
+            response = SpeedResponse(rise, drag)
+            candidate = replace(base, response=response)
+            scores = []
+            for i, r in enumerate(probes):
+                y = sims[i](base.params, response) if fast else replay(candidate, r)
+                err = np.abs(y[1:] - r.position[1:])
+                scores.append(
+                    float(
+                        err.mean()
+                        + 0.60 * err[-200:].mean()
+                        + 0.10 * err[-1]
+                        + 0.25 * np.sqrt(np.mean(err**2))
+                    )
+                )
+            # Shrink poorly identified, opposing effects toward a shared design
+            # prior developed on the previous hip study. No per-device weights.
+            loss = sum(scores) / len(scores) + 0.50 * ((rise - 0.15) ** 2 + (drag - 0.10) ** 2)
+            if loss < best_loss:
+                best, best_loss = response, loss
+    if best is None:
+        raise ValueError("No finite response fit")
+    return best, best_loss
+
+
+def fit(records, *, calibration=(), budget=1024, seed=42, fast=False, variant="auto"):
+    """Fit whole recordings. With two fast runs and budget >=256, auto uses profiled.
+
+    A profiled fit assigns 63 trials to the response and one final traversal
+    to the uncertainty scale. The other variants retain the v0.1 estimator.
+    Interval calibration is a separate pass on independent recordings.
+    """
     records, calibration = list(records), list(calibration)
-    if not records or variant not in ("motion", "bam-m3"):
+    if not records or variant not in ("auto", "motion", "bam-m3", "profiled"):
         raise ValueError("Need fit runs and a supported model variant")
+    if type(budget) is not int or budget < 2:
+        raise ValueError("Need at least two evaluations")
     _disjoint(records + calibration)
+    output = records[0].rig.output
+    if any(r.rig.output != output for r in records + calibration):
+        raise ValueError("Do not mix different actuator outputs in one fit")
+    probes = [r for r in records if _excited(r)]
+    if variant == "auto":
+        variant = "profiled" if len(probes) >= 2 and budget >= 256 else "bam-m3"
+    if variant == "profiled" and (len(probes) < 2 or budget < 256):
+        raise ValueError(
+            "Profiled fitting needs two fast trajectories and at least 256 evaluations"
+        )
     n = 12 if variant == "motion" else 10
     initial = list(asdict(Params()).values())[:n]
     accelerated = _fast_loss(records) if fast else None
 
     def unpack(x):
         values = list(map(float, x))
-        if variant == "bam-m3":
+        if n == 10:
             values.extend([values[7], 1.0])
         return Params(*values)
 
@@ -216,14 +289,15 @@ def fit(records, *, calibration=(), budget=1024, seed=42, fast=False, variant="b
         p = unpack(x)
         if accelerated:
             return accelerated(p)
-        model = Model(p)
+        model = Model(p, output=output)
         total = 0.0
         for r in records:
             pred = replay(model, r)
             total += np.mean(np.abs(pred[1:] - r.position[1:]))
         return float(total / len(records))
 
-    best, value = minimize(loss, initial, BOUNDS[:n], budget, seed)
+    base_evals = budget - 64 if variant == "profiled" else budget
+    best, value = minimize(loss, initial, BOUNDS[:n], base_evals, seed)
     info = dict(
         algorithm="bounded-cma-es/1",
         variant=variant,
@@ -251,6 +325,45 @@ def fit(records, *, calibration=(), budget=1024, seed=42, fast=False, variant="b
         max_run_s=max(r.duration for r in records),
         interpretation="observed fit envelope, not a hardware safety rating",
     )
-    model = Model(unpack(best), info, limits)
-    residuals = [(replay(model, r) - r.position)[1:] for r in calibration]
-    return replace(model, uncertainty=interval(residuals))
+    model = Model(unpack(best), info, limits, output=output)
+    if variant != "profiled":
+        residuals = [(replay(model, r) - r.position)[1:] for r in calibration]
+        return replace(model, uncertainty=interval(residuals))
+
+    response, profile_loss = _profile(model, probes, fast)
+    model = replace(model, response=response)
+    preds = [
+        FastRollout(r)(model.params, response) if fast else replay(model, r) for r in records
+    ]
+    info.update(
+        algorithm="bounded-cma-es+speed-profile/1",
+        objective="base trajectory MAE, then regularized fast-run error [rad]",
+        fit_mae_rad=float(
+            np.mean(
+                [
+                    np.mean(np.abs(y[1:] - r.position[1:]))
+                    for y, r in zip(preds, records, strict=True)
+                ]
+            )
+        ),
+        base_fit_mae_rad=value,
+        base_passes=base_evals,
+        profile_candidates=63,
+        residual_passes=1,
+        profile_loss_rad=profile_loss,
+        probe_sources=[r.source_sha256 for r in probes],
+        probe_rule="duration >= 1 s, mean absolute command travel >= 3 rad/s",
+        prior_training="no fitted weights reused",
+        design_prior={
+            "source": "v0.1 hip development",
+            "ceiling": 0.15,
+            "loss": 0.10,
+            "penalty_rad": 0.50,
+        },
+    )
+    if calibration:
+        from .intervals import calibrate
+
+        band = calibrate(records, preds, calibration, [replay(model, r) for r in calibration])
+        model = replace(model, uncertainty=band)
+    return model

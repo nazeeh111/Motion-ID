@@ -1,0 +1,40 @@
+{
+  "axis": "knee",
+  "band": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.14371765206804898,
+    "target": 0.9,
+    "trajectories": 17
+  },
+  "calibration": {
+    "runs": 17,
+    "seconds": 101.66,
+    "signal_sha256": "0431c925004401f1ac5f33b9d805ffa51de1cf3f05b158642bb759cddd366799",
+    "source_list_sha256": "d0d74503f53234a95d85fee80f8cd0e670ed68245313933d9c91b7a5be6c8e8b",
+    "ticks": 20332
+  },
+  "calibration_passes": 1,
+  "combined": {
+    "cpu_s": 22.322463,
+    "peak_rss_mib": 218.0625,
+    "wall_s": 556.5535597500129
+  },
+  "fit_sha256": "4bd62f374fb1242bfe6ac5bbca9213ce134301ce8af80a8d51d4b151336e70aa",
+  "measurement": {
+    "cpu_s": 3.768958,
+    "increase_over_prior_high_water_mib": 8.03125,
+    "process_peak_rss_mib": 134.71875,
+    "wall_s": 91.6066431250074
+  },
+  "method": "learned",
+  "model_sha256": "5639441f772fae71fca348bf69afe8ebc7f21aed233575e33efd4e6bcffa8d2b",
+  "plan_sha256": "27518472689f94768d81505af2c97bd0b9ecffbf9f105c42ae76ae2c3166cfdb",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "torch_threads": 1
+}

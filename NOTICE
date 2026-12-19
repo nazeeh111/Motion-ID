@@ -5,8 +5,10 @@ The processed examples and evaluation results are based on MangDang
 MD-300-150 identification logs from mangdangroboticsclub/bam,
 release md300-data-v1. Copyright 2026 MangDang. Apache License 2.0.
 https://github.com/mangdangroboticsclub/bam/releases/tag/md300-data-v1
-We select the hip output and resample signals, omit channels, derive
-mechanical parameters and report predictions and errors.
+We select side, hip and knee runs, resample signals, omit channels, derive
+mechanical parameters and report predictions and errors. The comparison
+viewer, example sweeps and video show transformed recordings and model
+reconstructions. Original data remain available at the link above.
 
 The MD-300 controller equations, load friction baseline and reference
 tests draw on Better Actuator Models (BAM) by Marc Duclusaud and

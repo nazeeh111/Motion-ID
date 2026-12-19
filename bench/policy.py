@@ -136,12 +136,16 @@ def environment(method, runs):
 def experiment(method):
     train = load("fit")
     runs = [train[i % len(train)] for i in range(N)]
+    return training_loop(runs, *environment(method, runs))
+
+
+def training_loop(runs, env, reset, advance):
+    """One stochastic actor-critic update shared by both release studies."""
     initial = torch.tensor([float(r.position[0]) for r in runs], dtype=torch.float64)
     first = torch.tensor([float(r.command[0]) for r in runs], dtype=torch.float64)
     # References are commanded positions from calibration runs. Each policy
     # episode starts at the bench's first pose and tracks a moving reference.
     goalbank = torch.tensor(np.stack([r.command[:1000] for r in runs]), dtype=torch.float64)
-    env, reset, advance = environment(method, runs)
     torch.manual_seed(SEED)
     actor = nn.Sequential(nn.Linear(4, 32), nn.Tanh(), nn.Linear(32, 2)).double()
     optimizer = torch.optim.Adam(actor.parameters(), lr=0.002)

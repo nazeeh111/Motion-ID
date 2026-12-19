@@ -5,6 +5,7 @@ import math
 import mujoco as mj
 import numpy as np
 
+from . import intervals
 from .model import Model, State, drive, pack_state, unpack_state
 from .records import DT, G, Rig
 
@@ -20,7 +21,7 @@ def pendulum_xml(
     y = radius * math.sin(zero)
     z = -radius * math.cos(zero)
     center = max(0.0, rig.inertia - mass * radius**2) + 1e-8
-    return f"""<mujoco model="md300-hip">
+    return f"""<mujoco model="md300-{rig.output}">
   <option timestep="{DT}" gravity="0 0 -{G}" integrator="Euler"/>
   <worldbody>
     <body name="pendulum">
@@ -38,14 +39,17 @@ class Native:
     """One unconstrained servo. Save only quantities that affect future steps."""
 
     def __init__(self, model: Model, rig: Rig):
+        model.check_rig(rig)
         self.model, self.rig = model, rig
         p = model.params
         self.xml = pendulum_xml(rig, p.armature_kg_m2, p.zero_rad)
         self.m = mj.MjModel.from_xml_string(self.xml)
         self.d = mj.MjData(self.m)
+        self._coeff = intervals.coefficients(model.uncertainty, rig) if model.adaptive else None
         self.reset(0.0, 0.0)
 
-    def _set(self, s):
+    def _set(self, s, memory=intervals.ZERO):
+        self._memory = memory
         mj.mj_resetData(self.m, self.d)
         self.d.qpos[0] = s.q_rad
         self.d.qvel[0] = s.v_rad_s
@@ -59,10 +63,27 @@ class Native:
 
     def snapshot(self):
         state = State(float(self.d.qpos[0]), float(self.d.qvel[0]), self.previous, self.tick)
-        return pack_state(self.model, self.rig, state)
+        return pack_state(self.model, self.rig, state, self._memory)
 
     def restore(self, obj):
-        self._set(unpack_state(self.model, self.rig, obj))
+        self._set(*unpack_state(self.model, self.rig, obj))
+
+    @property
+    def radius(self):
+        """Current interval half-width, in radians."""
+        if not self._coeff:
+            return (
+                None if self.model.uncertainty is None else self.model.uncertainty["radius_rad"]
+            )
+        if not self.tick:
+            return 0.0
+        return intervals.radius(
+            self._coeff,
+            self._memory,
+            self.d.qvel[0],
+            self.previous - self.d.qpos[0],
+            self.rig.kp,
+        )
 
     def step(self, goal, enabled=True):
         goal = float(goal)
@@ -72,8 +93,18 @@ class Native:
             raise ValueError("A changed MuJoCo timestep violates the calibrated contract")
         old_time = self.d.time
         q, v = float(self.d.qpos[0]), float(self.d.qvel[0])
-        self.d.ctrl[0] = drive(self.model.params, self.rig, q, v, self.previous, goal, enabled)
+        self.d.ctrl[0] = drive(
+            self.model.params, self.rig, q, v, self.previous, goal, enabled, self.model.response
+        )
         mj.mj_step(self.m, self.d)
+        if self._coeff:
+            self._memory = intervals.advance(
+                self._memory,
+                float(self.d.qvel[0]) - v,
+                goal - float(self.d.qpos[0]),
+                self.rig.kp,
+                enabled,
+            )
         self.previous, self.tick = goal, self.tick + 1
         if self.d.time != old_time + DT or not all(
             map(math.isfinite, (self.d.qpos[0], self.d.qvel[0]))

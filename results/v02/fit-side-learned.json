@@ -1,0 +1,36 @@
+{
+  "axis": "side",
+  "cpu_s": 20.301707,
+  "fit": {
+    "runs": 45,
+    "seconds": 269.08,
+    "signal_sha256": "98ae4cb7b564a3b1bd83f42320b1243138fcbdeb12f52f31a069d012cf3d02dd",
+    "source_list_sha256": "114d5e157e213b0f84e19b318910a6f0491df74548c2311db98e163cba5382dd",
+    "ticks": 53816
+  },
+  "fit_mae_rad": 0.017589738592505455,
+  "increase_over_prior_high_water_mib": 44.40625,
+  "machine": "arm64",
+  "max_cpu_s": 180.0,
+  "max_passes": 1024,
+  "max_rss_mib": 2048.0,
+  "method": "learned",
+  "model_sha256": "24e55e37c7deba1996472cea004395ffb417513e972aeddbf1dff9aead65b5f7",
+  "numpy": "2.5.5",
+  "passes": 160,
+  "plan_sha256": "27518472689f94768d81505af2c97bd0b9ecffbf9f105c42ae76ae2c3166cfdb",
+  "platform": "Darwin",
+  "prior_training": "none",
+  "process_peak_rss_mib": 202.265625,
+  "python": "3.12.16",
+  "seed": 42,
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "torch": "2.15.0",
+  "torch_threads": 1,
+  "wall_s": 502.50688862499373
+}

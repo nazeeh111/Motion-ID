@@ -18,6 +18,8 @@ from . import (
     score,
 )
 from .dataset import fetch, prepare
+from .public import example, refit
+from .records import OUTPUTS
 
 
 def parser():
@@ -44,7 +46,9 @@ def parser():
     calibrate.add_argument("--budget", type=int, default=1024)
     calibrate.add_argument("--seed", type=int, default=42)
     calibrate.add_argument("--fast", action="store_true", help="compile the C99 loss with cc")
-    calibrate.add_argument("--variant", choices=["motion", "bam-m3"], default="bam-m3")
+    calibrate.add_argument(
+        "--variant", choices=["auto", "profiled", "motion", "bam-m3"], default="auto"
+    )
     calibrate.add_argument("-o", "--out", type=Path, required=True)
     export = commands.add_parser("export", help="validate and export a versioned JSON model")
     export.add_argument("model", type=Path)
@@ -52,8 +56,22 @@ def parser():
     run = commands.add_parser("replay", help="free-run and compare to the recording")
     run.add_argument("model", type=Path)
     run.add_argument("run", type=Path)
-    run.add_argument("--backend", choices=["scalar", "mujoco", "torch"], default="scalar")
-    run.add_argument("--csv", type=Path, help="save tick-level predictions and measurements")
+    demo = commands.add_parser("demo", help="replay an included sweep without any downloads")
+    demo.add_argument("axis", nargs="?", choices=OUTPUTS, default="side")
+    again = commands.add_parser(
+        "refit", help="rebuild a released calibration and score the demo"
+    )
+    again.add_argument("axis", choices=OUTPUTS)
+    again.add_argument("archive", type=Path)
+    again.add_argument("--fast", action="store_true", help="compile the C99 loss with cc")
+    again.add_argument("-o", "--out", type=Path, required=True)
+    for action in (demo, again, run):
+        action.add_argument(
+            "--backend", choices=["scalar", "mujoco", "torch"], default="scalar"
+        )
+        action.add_argument(
+            "--csv", type=Path, help="save tick-level predictions and measurements"
+        )
     return p
 
 
@@ -61,19 +79,21 @@ def main(argv=None):
     p = parser()
     a = p.parse_args(argv)
     paths = vars(a)
-    destination = paths.get("out") or paths.get("csv")
-    if destination is not None:
-        inputs = [paths.get(k) for k in ("run", "source", "model", "rig")]
-        inputs += paths.get("runs", []) + paths.get("calibration", [])
+    outputs = [paths[k] for k in ("out", "csv") if paths.get(k) is not None]
+    inputs = [
+        paths[k]
+        for k in ("run", "source", "model", "rig", "archive")
+        if paths.get(k) is not None
+    ]
+    inputs += paths.get("runs", []) + paths.get("calibration", [])
+    for dest in outputs:
         if any(
-            source is not None
-            and (
-                source.resolve() == destination.resolve()
-                or (destination.exists() and source.exists() and destination.samefile(source))
-            )
+            source.resolve() == dest.resolve()
+            or (dest.exists() and source.exists() and dest.samefile(source))
             for source in inputs
         ):
-            p.error("Output would overwrite an input file")
+            p.error("Output would overwrite an input file or another output")
+        inputs.append(dest)
     try:
         if a.action == "fetch":
             print(fetch(a.archive))
@@ -109,18 +129,48 @@ def main(argv=None):
             )
         elif a.action == "export":
             Model.load(a.model).export(a.out)
-        elif a.action == "replay":
-            model = Model.load(a.model)
-            r = Recording.load(a.run)
+        elif a.action in ("replay", "demo", "refit"):
+            if a.action == "replay":
+                model, r = Model.load(a.model), Recording.load(a.run)
+            elif a.action == "demo":
+                model, r = example(a.axis)
+            else:
+                # Complete the refit before reading the held-out example.
+                from importlib.resources import as_file, files
+
+                with as_file(files("motion_id").joinpath("assets", a.axis + ".json")) as ref:
+                    original = Model.load(ref)
+                rebuilt = refit(original, a.archive, fast=a.fast)
+                rebuilt.export(a.out)
+                model = Model.load(a.out)
+                _, r = example(a.axis)
             y = replay(model, r, a.backend)
             stats = score(r, y, model.uncertainty)
+            stats.update(
+                axis=model.output,
+                backend=a.backend,
+                variant=model.provenance.get("variant"),
+                source_sha256=r.source_sha256,
+            )
+            if a.action == "refit":
+                ship = replay(original, r)
+                stats.update(
+                    fitted_runs=len(model.provenance["fit"]),
+                    calibration_runs=len(model.provenance["calibration"]),
+                    parameters_match=model.params == original.params
+                    and model.response == original.response,
+                    max_abs_vs_release_rad=float(max(abs(ship - y))),
+                    interval_max_abs_vs_release_rad=float(
+                        max(abs(original.radii(r, ship) - model.radii(r, y)))
+                    ),
+                )
             stats["outside_fit_envelope"] = model.outside_fit(r)
             used = model.provenance.get("fit", []) + model.provenance.get("calibration", [])
             stats["used_for_fit_or_calibration"] = any(
                 row["source_sha256"] == r.source_sha256 for row in used
             )
             if a.csv:
-                radius = model.uncertainty["radius_rad"] if model.uncertainty else None
+                radius = model.radii(r, y)
                 with a.csv.open("w", newline="") as f:
                     out = csv.writer(f)
                     out.writerow(
@@ -142,8 +192,8 @@ def main(argv=None):
                                 int(r.enabled[i]),
                                 r.position[i],
                                 v,
-                                v - radius if radius is not None else "",
-                                v + radius if radius is not None else "",
+                                v - radius[i] if radius is not None else "",
+                                v + radius[i] if radius is not None else "",
                             ]
                         )
             print(json.dumps(stats, indent=2, allow_nan=False))

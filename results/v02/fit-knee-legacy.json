@@ -1,0 +1,41 @@
+{
+  "axis": "knee",
+  "calibration": {
+    "runs": 17,
+    "seconds": 101.66,
+    "signal_sha256": "0431c925004401f1ac5f33b9d805ffa51de1cf3f05b158642bb759cddd366799",
+    "source_list_sha256": "d0d74503f53234a95d85fee80f8cd0e670ed68245313933d9c91b7a5be6c8e8b",
+    "ticks": 20332
+  },
+  "calibration_passes": 1,
+  "child_cpu_s": 0.218542,
+  "cpu_s": 2.900679,
+  "fit": {
+    "runs": 41,
+    "seconds": 245.185,
+    "signal_sha256": "70ed1269faf1b0e0a911c33651d3d4c5186eed44e236d5ef843742de3812fe9a",
+    "source_list_sha256": "6599609272f7406a3903db21371f3c058e6d7899583db1eecdc2a1c4e77f0e1a",
+    "ticks": 49037
+  },
+  "fit_mae_rad": 0.00991784525842702,
+  "machine": "arm64",
+  "max_cpu_s": 180.0,
+  "max_passes": 1024,
+  "max_rss_mib": 2048.0,
+  "method": "legacy",
+  "model_sha256": "d2a04a520d7913832d326fbb30b5de705c3afe6c42b4c014cf83b2fa0f9107c4",
+  "numpy": "2.5.5",
+  "passes": 1024,
+  "peak_rss_mib": 92.859375,
+  "plan_sha256": "27518472689f94768d81505af2c97bd0b9ecffbf9f105c42ae76ae2c3166cfdb",
+  "platform": "Darwin",
+  "python": "3.12.16",
+  "seed": 42,
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "wall_s": 68.3152778329968
+}

@@ -1,0 +1,40 @@
+{
+  "axis": "hip",
+  "band": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.06498911637217497,
+    "target": 0.9,
+    "trajectories": 19
+  },
+  "calibration": {
+    "runs": 19,
+    "seconds": 113.63,
+    "signal_sha256": "b3eb78f0537c9cbc67b1520341980b8f3c1cd35ee1e238bc22ad7f6108d9405f",
+    "source_list_sha256": "67353fe7ff9dda37342c8396d251973cc71ff31c5d57327701fdcc95da42b49c",
+    "ticks": 22726
+  },
+  "calibration_passes": 1,
+  "combined": {
+    "cpu_s": 0.12753099999999995,
+    "peak_rss_mib": 93.3125,
+    "wall_s": 2.804212125003687
+  },
+  "fit_sha256": null,
+  "measurement": {
+    "cpu_s": 0.12753099999999995,
+    "increase_over_prior_high_water_mib": 0.0,
+    "process_peak_rss_mib": 93.3125,
+    "wall_s": 2.804212125003687
+  },
+  "method": "nominal",
+  "model_sha256": null,
+  "plan_sha256": "27518472689f94768d81505af2c97bd0b9ecffbf9f105c42ae76ae2c3166cfdb",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "torch_threads": null
+}

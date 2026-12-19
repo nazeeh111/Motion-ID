@@ -1,0 +1,1077 @@
+{
+  "contract": {
+    "controller": {
+      "cap_mA": 1500,
+      "deadband_rad": 0.0017453292519943296,
+      "duty_per_deg_per_kp": 0.001,
+      "kd": 400,
+      "ki": 0,
+      "max_pwm": 0.99,
+      "mode": 1,
+      "supply_V": 12
+    },
+    "device": "MangDang MD-300-150 id_3",
+    "dt_s": 0.005,
+    "initial": "first angle, stationary, first goal held before t=0",
+    "input": "goal_rad[k] and enable[k] drive [k,k+1)",
+    "integration": "semi-implicit Euler",
+    "interval": "drive-stratified-absolute-residual/1",
+    "output": "position_rad[k] before stepping",
+    "reset": "only explicitly selected episodes",
+    "response": "speed-ramp/1",
+    "rig": "one vertical pendulum, SI geometry, down at zero",
+    "state": [
+      "q_rad",
+      "v_rad_s",
+      "previous_goal_rad",
+      "tick",
+      "speed_change_ema",
+      "demand_ema",
+      "last_enabled"
+    ],
+    "transmission": "knee"
+  },
+  "limits": {
+    "goal_rad": [
+      -1.7592132114797043,
+      1.7592066238057735
+    ],
+    "gravity_amplitude_nm": [
+      0.0,
+      0.4444795465949999
+    ],
+    "interpretation": "observed fit envelope, not a hardware safety rating",
+    "kp": [
+      40.0,
+      160.0
+    ],
+    "load_inertia_kg_m2": [
+      0.0,
+      0.007716490999999998
+    ],
+    "max_run_s": 5.98
+  },
+  "parameters": {
+    "armature_kg_m2": 0.00043651684191026684,
+    "brake_ratio": 1.0,
+    "delay_s": 0.0031014691469683615,
+    "derivative_s_rad": 0.0045967321255199626,
+    "dry_nm": 0.002687076343085078,
+    "emf_s_rad": 0.059165688696258364,
+    "kp_ratio": 1.173774363964364,
+    "load_friction": 0.16218190536964602,
+    "motor_friction": 0.16218190536964602,
+    "stall_nm": 0.6447937739633682,
+    "viscous_nm_s_rad": 0.004081544536590495,
+    "zero_rad": 0.02116150318508611
+  },
+  "provenance": {
+    "acquisition": "mixed",
+    "algorithm": "bounded-cma-es+speed-profile/1",
+    "archive_sha256": "d0ad06eb792c02e94801a91a8fd85c342af4a6f2f82b99c413e2f5c1ebbdf1f6",
+    "base_fit_mae_rad": 0.010991842248193343,
+    "base_passes": 960,
+    "budget": 1024,
+    "calibration": [
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "a28e55ec9bd67199e8d661d7a075997aa14702bcdc6cbc06dacf4d81291a78e3",
+        "rig": {
+          "arm_length": 0.0,
+          "arm_mass": 0.0,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "23aeea6d4d968f957bd45dcb875936b3edf8352af981bef978b116dd687767c1"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "710417846fdd17ffe5dd3c17325e945b4e8557271b93c33db66bd652e74e62f1",
+        "rig": {
+          "arm_length": 0.0,
+          "arm_mass": 0.0,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "058c27bdcdecd6bd2a55fbf92517afd13f6c474980fcea768d665b550873d37c"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "58eff2da4ec0991291f7e2efbff7b82b43799db810dfbd3de3c01e35bc97ccad",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "aea5e6e5b7e0f69a43cfb43ed0804c43f217f21bb775143358be89e7aac6116f"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "4b109d86a005fee50e93c93addb9c4765390fc0e7f658cfe62d6790a8b5c7bd3",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "8843062ea4510fe9636e095ae57a1107345f077efcb766ba9f79948aeebdbb25"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "1c19489522dae39e0c127ab16a6f593c4d9a18a4d14dc2b93f7f102554564b94",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "27f142633806609a545c80461a117c43e400d37f1548982aab5b657812e88f21"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "28f09af1db00c460b6303a0ac2029d237b8ff8b635f25cfa7e3e648e1d9adbbe",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "a64133f6342bd89539df9ba1a42516db6b8c9797697589e82fe810efc0c0a6dc"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "3d953edd19b1bc879956c1d6dd741db80f4ce5b428e033d3f3aec810da54e97b",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "8b67546bf53f05b6b016bcb68354b1e1dd3e76141903b7f01b3c65b09b9eab9f"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "d49fb71972f62bb88678d1eabf02967c198173bcb4663eafe7f842d8c6140e68",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "814238e9e39975bb8702d40e867165b37c6909bc256172e7e07649bc91f8daf8"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "b7516febfd0b16b6fcefd20be162b98089813475b56ff401c17033f90b07480b",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 5.71e-05,
+          "payload_mass": 0.12001,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "cce9e454cf2b122d54670dfc63822f4cb9d4633e78904723507ed439cb734103"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "9dc7cf332a33d685b06d774f68e0122e6e389f5db6c4c15d4c1f220fdc43391e",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 5.71e-05,
+          "payload_mass": 0.12001,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "3b0410b82804feb9b7d4a1fcb0cf81a3d9decb32e5f935f47c35a94bcbd14af1"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "4e960729d546aea66feec5f5af8cd7a32a454b65b3b13bce5341e60c89c5fea5",
+        "rig": {
+          "arm_length": 0.125,
+          "arm_mass": 0.01872,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 7.68e-05,
+          "payload_mass": 0.16095,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "449bd06b78ba0476f9b66835408265accf53b8d6cb03c3be5559e55af5ace8b0"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "b547ac1f6a97446827514a33a552965eedde598fb8ab02f6acf44c6c7c2b1833",
+        "rig": {
+          "arm_length": 0.125,
+          "arm_mass": 0.01872,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 7.68e-05,
+          "payload_mass": 0.16095,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "05b28049745b03c3f063aa8503228031c00be377b95ab03be407ece3ceb5bd91"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "a569157fb22363fa4e1e70711e7abcc6f74ebdf00682acb140847040b26b1a38",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 3.77e-05,
+          "payload_mass": 0.08,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "ebb18faa9aec248ee82ad1425eb33a24938b4f373c56fbdc16447e8de63815b3"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "826e0719d3456eebbd86a1593f6d2ce38e977940791ff5f1fe0a5eed89e8a6cb",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 3.77e-05,
+          "payload_mass": 0.08,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "1db7dcf107aba2ef6ea5880226b6d2896ebb57c3002a7596478acb66d289ef38"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "96d2a57808faa10c30c89a1b5b3e7a11f3e100a808bc055870ae4309e49908b2",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0001144,
+          "payload_mass": 0.2385,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "049f64d559bd0d7c6e39897a45dbded371d4033f9530b64e175c862215f0582b"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "74e6e589810a4f18112c4090285cce92a78770c8b1f748b0d02ec8cbb32c8d74",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0001144,
+          "payload_mass": 0.2385,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "28218d2be32dc419908dbc5fd532209756a1d769411e1199f270d216a630ea30"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "da80f7212d6ab2b6610dd175706a6f8b67be0450a5381971ed42aa9f665a26fb",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0001235,
+          "payload_mass": 0.25719,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "216ed24b9c2013af44f3c0ff4c37e084afd749f19bf76cbf5124ff645aca53c2"
+      }
+    ],
+    "chosen_method": "profiled",
+    "design_prior": {
+      "ceiling": 0.15,
+      "loss": 0.1,
+      "penalty_rad": 0.5,
+      "source": "v0.1 hip development"
+    },
+    "fit": [
+      {
+        "family": "up_and_down",
+        "recording_sha256": "344446640ceeeea6391f5cbc7c6ae4b8f720fcf79d8b1195c4880ac560e60616",
+        "rig": {
+          "arm_length": 0.0,
+          "arm_mass": 0.0,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "82d6734bc2c42cbdd6514914e5be2adfc8b0ab88dc08e970f10207c9d6f0eaa2"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "2bfb8f27f31086c7880ca9519e706807cc70ad9d0475db4c531182809da259e8",
+        "rig": {
+          "arm_length": 0.0,
+          "arm_mass": 0.0,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "8bc9930da7f5dd44a6e5e0ee51ac4f0b7ffc75aa6613f06725da8c7d2e5feead"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "05f2336f8fb12b9d89ceada135e18a1d4770cd6dffd26e8274b0f128c728ead0",
+        "rig": {
+          "arm_length": 0.0,
+          "arm_mass": 0.0,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "9d168afd44dc9a94de9a6aa29cfabc65f62e2d2c0893244a6257c0631ab8b8d5"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "5f07d34e4bd56dba80d03d5b9adc87db8f762652435f89b8d8cd918de09eb112",
+        "rig": {
+          "arm_length": 0.0,
+          "arm_mass": 0.0,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "a801d3ae91307c0a6aac01a288595e3d3b64b0d50806031015b9b04f9297b135"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "549dcbf5a65d568c022519be85a62472508a4eedcd80a5338794af7c70467dc9",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "3f1be2941efa31aaa2bff949a32700292a9b7f5cfaa138499bef7295bebb4c4b"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "3cac981419f9b1797e9752a60f36d185a2200f38513c2cab7d31dadd916b34dc",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "5cfac2bd5e14980a5fdb9fb7a10e3a0a44c527b321b058a2d4ea2e60c6984f07"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "3c19043553d2903e0870708fb8e5093131a63a231496b0ac9ff7bb6e94bb4ed0",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "24d9f11d930acb9438b42f847c222f6662d21d79484bb2623b9f9bdbd695e85f"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "14da1940358a6fd0732ab25510f2c9bd5cefa7bc0a776a0dc6648fdc4978aba7",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "2dc987d90cde52c671c82fe1b30908bb9ccda55cdba4c352bdded57e3275d090"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "1888029becfdc2db8f55ee056e615f3a24077c540bd73ea215a1e86d6f21ee72",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 0.0,
+          "payload_mass": 0.0,
+          "payload_offset": 0.0
+        },
+        "samples": 1197,
+        "source_sha256": "b63b615a06b9cd92977d61af3e553fae7873d94410a560fd207e073e99362681"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "cb524f71bd64d6bf5a04e216711b514b7bcd292ee3257971f690592264ee8b8a",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "2d404c40570e4db282fb5a7908c0fbc51c897806ebeab216dcc0dfdd36db159e"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "4a19530044d1b250d5311234af0e30c5a9d3bf7499b546aa50b672cbf613aae9",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "de54dc1e0ce63470757f2eacf9d69ad685cc8045749a998ff4e1ef789273fe2d"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "2670e3fad02b286763c4d0836741201cd791cb9a4838dd62fcd962c1989cf61c",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "70287b3fbaaf11450583637912169652b8d86e2bc82ad61d70cac6ec0cb8c89d"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "f7a86c215c8189bdc897b9ef7eb6ba405e6886bd3f2a8e8113b04dcb326aa49b",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "8520f36dd825fc0cae766b8c703aaa0aa6de13a32c840018e6329d7749193bf5"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "b8fb5f4ba436ae96c1eef20c9ea5863464992dc04f299aa047d57124794ae216",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "a4e58572d75168b66ac984ba9ff9e9e7e4313d542f85d621583cf4955ab407a3"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "cb6ef7d40b9738c158f3cf03c76102c1c544ac4fd9792e76eafdf46a6f87525c",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 2.86e-05,
+          "payload_mass": 0.06122,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "14b07f8c19d1c64f54886cab5cf5eaf87d0f1d9a40264f17e0897676b4b00e22"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "dd4e3eb8a7f23a0c6b03ba6888f38f4b8e0ad6b0b0f1c91976bc5b31f0d493b8",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 5.71e-05,
+          "payload_mass": 0.12001,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "79dcdda1d03169c6079256ea3222b301b414d5cca211e99e7d04eb5bc8ff1e57"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "d3910e07cb81b1cdef633c217b2237862ccd9c926860b94fd1622554517ac4f1",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 5.71e-05,
+          "payload_mass": 0.12001,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "2e634cd56cb46d1caa38e6d66d4092ee2d2693035a1ab075796bd04a041d8696"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "35edcc11b4679999b192f8a0c75ba84b601df3d787efd7b3a845b9e87ef78502",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 5.71e-05,
+          "payload_mass": 0.12001,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "8c658b4a99e795b9021126324bb2e8236afff112b4a8e1a7af71dfc4477ea9bc"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "54c3f2ebae502d812776618507f0388cd8e8032f8c2cd0c2589457b5ad3672af",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 5.71e-05,
+          "payload_mass": 0.12001,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "0494097a85193e9d477b70c7416133f07c3a8d2f1b8e1009aac87e766a392ad7"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "dc958fe60e46e242402e5e9554af7dc6e26d64508ed165e0d6c902519f72971b",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 5.71e-05,
+          "payload_mass": 0.12001,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "552e56a46a7ea1480e56f9a6ae458202acedc9203053f093df40b1791729af50"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "d477dd866129fe75225eca351217e05514e73cfecf94a21d1975e6bcea9629d4",
+        "rig": {
+          "arm_length": 0.1,
+          "arm_mass": 0.01618,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 5.71e-05,
+          "payload_mass": 0.12001,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "ac4dd7b795f8030da42d2b451c109d24222279d67d216ee2dfdb5cad0eb34772"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "90e42a316a40e62e74c5a6e26332a1b4489336445071eef6158891ad23cde408",
+        "rig": {
+          "arm_length": 0.125,
+          "arm_mass": 0.01872,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 7.68e-05,
+          "payload_mass": 0.16095,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "ed0fd3c0a39a895fce8cee4e296c955e310c69f0489fbd6baa2b24c9bfab0c12"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "6a0a4c2cf2f691743b9f6228d186b00ffd0f0b178875779b1a128e43a2c7833a",
+        "rig": {
+          "arm_length": 0.125,
+          "arm_mass": 0.01872,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 7.68e-05,
+          "payload_mass": 0.16095,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "a8022399f6597c60a42bdaf303e48ee809443b6053f0a30a6e1559ed72e657c8"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "26fbf5c77ed8a3b48388e77d67a8120726a6be36161f3db795b995d0492dc0c6",
+        "rig": {
+          "arm_length": 0.125,
+          "arm_mass": 0.01872,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 7.68e-05,
+          "payload_mass": 0.16095,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "b7e687890fbf16655239eb8cdaac0e670f0db953574f6024b954792cc37b804e"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "a8d23a8d520513292d57946d601bf526af16b40c40e5453963e70d1618b2e215",
+        "rig": {
+          "arm_length": 0.125,
+          "arm_mass": 0.01872,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 7.68e-05,
+          "payload_mass": 0.16095,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "290e5b1d48300b4fcab9a8f115685c0363d66617738f44d850d76f32fce8b4d0"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "3961a89a2f23fcc85b6b22cc67be84a55dde2e300614bc92949567bd988ea37e",
+        "rig": {
+          "arm_length": 0.125,
+          "arm_mass": 0.01872,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 7.68e-05,
+          "payload_mass": 0.16095,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "c39fe17f25059aa3c573bb1a752c5bd96b31f6dcd219e5b5647a2b228900c772"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "fe259bf640b1da4dd6507e9c963f0c92b8d4790b65c3af6cc074f5345c29f719",
+        "rig": {
+          "arm_length": 0.125,
+          "arm_mass": 0.01872,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 7.68e-05,
+          "payload_mass": 0.16095,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "c40f9fe65b4c4724b464f5158ba4806c8723dd24bb7066c2ba510aff1a784039"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "47fabde3f70f31bcffaefff0b4b882d81f1e337b2c8487388f19f000c595583f",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 3.77e-05,
+          "payload_mass": 0.08,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "e12094f3885d08032c27c89a3850baa6736a0184b5bec3efa9cea9500bd0b3ef"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "2e1ba4541fded7cb7d7e344e49db3187605c0e15432ef14ed777379275fa0dc3",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 160.0,
+          "output": "knee",
+          "payload_inertia": 3.77e-05,
+          "payload_mass": 0.08,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "18431324f6a25da40e9c5ccc1b017f693303ca30f1e11ed7f90766311a86fb5c"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "a5b41c68f5f467a78d87e92e7c9a7253cc89a0f35d44bbf5517e849c25185156",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 3.77e-05,
+          "payload_mass": 0.08,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "71274ba849f667ca4d2aaf4f51d37147ec17ae8617d11fd30a662939b416f6d3"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "eddd1292c5aefc67f53474b57c9f6466af54d7ce407ef8d55f259dd2acbb6247",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 3.77e-05,
+          "payload_mass": 0.08,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "97f8bd0a16e5411016b9b47cf7c6b4f0cf903ba826b6d9f90e3f6e1a777ce5ac"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "d3550bcf49f839660a139f562770869239637dd14361eb49619b8d48bd9ec280",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 3.77e-05,
+          "payload_mass": 0.08,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "ca901ecede094fdeda3b9585c5b907d9621b2c5ba3ebc91dc6d894f3ca597b86"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "a30909a3cb3fd64c4b8255b6a54999d1eda781bd5d8dddea6bcde334ca31355f",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0001144,
+          "payload_mass": 0.2385,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "7db1a1b7d8e2813a54f69eb3e67c7bf726ded0e82a796744bd7d52d44a7864ba"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "3cb4f05532f0baa9f1ede91e697cbd8b30f2a0d5d373fbfe2e4bca883f8fc056",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0001144,
+          "payload_mass": 0.2385,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "29895c7c1c6530202b947b43d60ca0372e67a95f079743607f234d3809dd2639"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "a0d465f782596fccff2308900dadeb858cef56267600e075d2be890ec3d6538d",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0001144,
+          "payload_mass": 0.2385,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "1fa0a275e89b92ae09e8544b692fe28c859fa86a4537653effda59acebe1ba5f"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "a059a3f3f0d1d8cade0fc19fc43a2e214a8b2854cfefd5c4df6a8eddf4ea8c22",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0001144,
+          "payload_mass": 0.2385,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "c6257270b8e908f4fe8a9fe0935456a10fcef8c273074bf041e88cb88d236036"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "d8e33190c1aa7f3e033b99a3551bf9cede795a84914c51abc8421251b8e4acaa",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0001235,
+          "payload_mass": 0.25719,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "3eb61c6916ccb6129c970bc5347c18bfec2f37cecac49061a7b7fb259945a0d4"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "51e9b891f32c4114d2f4df8997b90190063808f2c0ced8a194659b1217050878",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0001235,
+          "payload_mass": 0.25719,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "90d0c707ea60221fde998c9be53caf985f644f17ea3da4d61649a2e522fc7577"
+      },
+      {
+        "family": "sin_sin",
+        "recording_sha256": "774c03a9576e48138d83671af43d238aa6ce236bcec540947efad23397eae609",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 80.0,
+          "output": "knee",
+          "payload_inertia": 0.0001235,
+          "payload_mass": 0.25719,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "7937c5be5b8e6ecfdded5911c22dcd0bc5a1e311776ee4adb85bb3bbbf825fe6"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "8e39633ed459ee2399d849e190cb86682ba8cbc58f62fa8269b4f6b285cc0539",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0001235,
+          "payload_mass": 0.25719,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "05fada99b75be41dbd4efef347b3bf728f48408a526d9781123e50e25449ef9b"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "75ec086b777423741695fbe506b4e6e45024ec21936adf067aaa055a33a4d54c",
+        "rig": {
+          "arm_length": 0.15,
+          "arm_mass": 0.02136,
+          "kp": 40.0,
+          "output": "knee",
+          "payload_inertia": 0.0001235,
+          "payload_mass": 0.25719,
+          "payload_offset": 0.02
+        },
+        "samples": 1197,
+        "source_sha256": "c9cc23e0bdc0302ab06eb709fb36b20f3d2f8bd6aac0df949ec2d5213b771c1f"
+      }
+    ],
+    "fit_mae_rad": 0.011099658941213595,
+    "objective": "base trajectory MAE, then regularized fast-run error [rad]",
+    "plan_sha256": "27518472689f94768d81505af2c97bd0b9ecffbf9f105c42ae76ae2c3166cfdb",
+    "preprocessor": "first sample / 5 ms ZOH commands / linear labels",
+    "prior_training": "no fitted weights reused",
+    "probe_rule": "duration >= 1 s, mean absolute command travel >= 3 rad/s",
+    "probe_sources": [
+      "de54dc1e0ce63470757f2eacf9d69ad685cc8045749a998ff4e1ef789273fe2d",
+      "a8022399f6597c60a42bdaf303e48ee809443b6053f0a30a6e1559ed72e657c8",
+      "c6257270b8e908f4fe8a9fe0935456a10fcef8c273074bf041e88cb88d236036",
+      "3eb61c6916ccb6129c970bc5347c18bfec2f37cecac49061a7b7fb259945a0d4"
+    ],
+    "profile_candidates": 63,
+    "profile_loss_rad": 0.07944162782111053,
+    "raw_members": {
+      "0494097a85193e9d477b70c7416133f07c3a8d2f1b8e1009aac87e766a392ad7": "md300_logs/id_3/raw/2026-11-06_12h09m04.json",
+      "049f64d559bd0d7c6e39897a45dbded371d4033f9530b64e175c862215f0582b": "md300_logs/id_3/raw/2026-11-06_13h09m15.json",
+      "058c27bdcdecd6bd2a55fbf92517afd13f6c474980fcea768d665b550873d37c": "md300_logs/id_3/raw/2026-11-06_11h16m08.json",
+      "05b28049745b03c3f063aa8503228031c00be377b95ab03be407ece3ceb5bd91": "md300_logs/id_3/raw/2026-11-06_12h27m17.json",
+      "05fada99b75be41dbd4efef347b3bf728f48408a526d9781123e50e25449ef9b": "md300_logs/id_3/raw/2026-11-06_14h00m53.json",
+      "14b07f8c19d1c64f54886cab5cf5eaf87d0f1d9a40264f17e0897676b4b00e22": "md300_logs/id_3/raw/2026-11-06_11h50m13.json",
+      "18431324f6a25da40e9c5ccc1b017f693303ca30f1e11ed7f90766311a86fb5c": "md300_logs/id_3/raw/2026-11-06_12h45m27.json",
+      "1db7dcf107aba2ef6ea5880226b6d2896ebb57c3002a7596478acb66d289ef38": "md300_logs/id_3/raw/2026-11-06_12h46m20.json",
+      "1fa0a275e89b92ae09e8544b692fe28c859fa86a4537653effda59acebe1ba5f": "md300_logs/id_3/raw/2026-11-06_13h10m16.json",
+      "216ed24b9c2013af44f3c0ff4c37e084afd749f19bf76cbf5124ff645aca53c2": "md300_logs/id_3/raw/2026-11-06_14h01m18.json",
+      "23aeea6d4d968f957bd45dcb875936b3edf8352af981bef978b116dd687767c1": "md300_logs/id_3/raw/2026-11-06_11h15m22.json",
+      "24d9f11d930acb9438b42f847c222f6662d21d79484bb2623b9f9bdbd695e85f": "md300_logs/id_3/raw/2026-11-06_11h41m50.json",
+      "27f142633806609a545c80461a117c43e400d37f1548982aab5b657812e88f21": "md300_logs/id_3/raw/2026-11-06_11h42m26.json",
+      "28218d2be32dc419908dbc5fd532209756a1d769411e1199f270d216a630ea30": "md300_logs/id_3/raw/2026-11-06_13h10m41.json",
+      "290e5b1d48300b4fcab9a8f115685c0363d66617738f44d850d76f32fce8b4d0": "md300_logs/id_3/raw/2026-11-06_12h25m22.json",
+      "29895c7c1c6530202b947b43d60ca0372e67a95f079743607f234d3809dd2639": "md300_logs/id_3/raw/2026-11-06_13h09m06.json",
+      "2d404c40570e4db282fb5a7908c0fbc51c897806ebeab216dcc0dfdd36db159e": "md300_logs/id_3/raw/2026-11-06_11h48m19.json",
+      "2dc987d90cde52c671c82fe1b30908bb9ccda55cdba4c352bdded57e3275d090": "md300_logs/id_3/raw/2026-11-06_11h42m08.json",
+      "2e634cd56cb46d1caa38e6d66d4092ee2d2693035a1ab075796bd04a041d8696": "md300_logs/id_3/raw/2026-11-06_12h08m20.json",
+      "3b0410b82804feb9b7d4a1fcb0cf81a3d9decb32e5f935f47c35a94bcbd14af1": "md300_logs/id_3/raw/2026-11-06_12h08m55.json",
+      "3eb61c6916ccb6129c970bc5347c18bfec2f37cecac49061a7b7fb259945a0d4": "md300_logs/id_3/raw/2026-11-06_14h00m18.json",
+      "3f1be2941efa31aaa2bff949a32700292a9b7f5cfaa138499bef7295bebb4c4b": "md300_logs/id_3/raw/2026-11-06_11h41m05.json",
+      "449bd06b78ba0476f9b66835408265accf53b8d6cb03c3be5559e55af5ace8b0": "md300_logs/id_3/raw/2026-11-06_12h25m39.json",
+      "552e56a46a7ea1480e56f9a6ae458202acedc9203053f093df40b1791729af50": "md300_logs/id_3/raw/2026-11-06_12h09m22.json",
+      "5cfac2bd5e14980a5fdb9fb7a10e3a0a44c527b321b058a2d4ea2e60c6984f07": "md300_logs/id_3/raw/2026-11-06_11h41m41.json",
+      "70287b3fbaaf11450583637912169652b8d86e2bc82ad61d70cac6ec0cb8c89d": "md300_logs/id_3/raw/2026-11-06_11h48m45.json",
+      "71274ba849f667ca4d2aaf4f51d37147ec17ae8617d11fd30a662939b416f6d3": "md300_logs/id_3/raw/2026-11-06_12h45m54.json",
+      "7937c5be5b8e6ecfdded5911c22dcd0bc5a1e311776ee4adb85bb3bbbf825fe6": "md300_logs/id_3/raw/2026-11-06_14h00m36.json",
+      "79dcdda1d03169c6079256ea3222b301b414d5cca211e99e7d04eb5bc8ff1e57": "md300_logs/id_3/raw/2026-11-06_12h07m54.json",
+      "7db1a1b7d8e2813a54f69eb3e67c7bf726ded0e82a796744bd7d52d44a7864ba": "md300_logs/id_3/raw/2026-11-06_13h08m50.json",
+      "814238e9e39975bb8702d40e867165b37c6909bc256172e7e07649bc91f8daf8": "md300_logs/id_3/raw/2026-11-06_11h50m03.json",
+      "82d6734bc2c42cbdd6514914e5be2adfc8b0ab88dc08e970f10207c9d6f0eaa2": "md300_logs/id_3/raw/2026-11-06_11h15m41.json",
+      "8520f36dd825fc0cae766b8c703aaa0aa6de13a32c840018e6329d7749193bf5": "md300_logs/id_3/raw/2026-11-06_11h49m29.json",
+      "8843062ea4510fe9636e095ae57a1107345f077efcb766ba9f79948aeebdbb25": "md300_logs/id_3/raw/2026-11-06_11h41m22.json",
+      "8b67546bf53f05b6b016bcb68354b1e1dd3e76141903b7f01b3c65b09b9eab9f": "md300_logs/id_3/raw/2026-11-06_11h49m02.json",
+      "8bc9930da7f5dd44a6e5e0ee51ac4f0b7ffc75aa6613f06725da8c7d2e5feead": "md300_logs/id_3/raw/2026-11-06_11h15m50.json",
+      "8c658b4a99e795b9021126324bb2e8236afff112b4a8e1a7af71dfc4477ea9bc": "md300_logs/id_3/raw/2026-11-06_12h08m38.json",
+      "90d0c707ea60221fde998c9be53caf985f644f17ea3da4d61649a2e522fc7577": "md300_logs/id_3/raw/2026-11-06_14h00m26.json",
+      "97f8bd0a16e5411016b9b47cf7c6b4f0cf903ba826b6d9f90e3f6e1a777ce5ac": "md300_logs/id_3/raw/2026-11-06_12h46m11.json",
+      "9d168afd44dc9a94de9a6aa29cfabc65f62e2d2c0893244a6257c0631ab8b8d5": "md300_logs/id_3/raw/2026-11-06_11h16m36.json",
+      "a4e58572d75168b66ac984ba9ff9e9e7e4313d542f85d621583cf4955ab407a3": "md300_logs/id_3/raw/2026-11-06_11h49m46.json",
+      "a64133f6342bd89539df9ba1a42516db6b8c9797697589e82fe810efc0c0a6dc": "md300_logs/id_3/raw/2026-11-06_11h48m35.json",
+      "a801d3ae91307c0a6aac01a288595e3d3b64b0d50806031015b9b04f9297b135": "md300_logs/id_3/raw/2026-11-06_11h18m08.json",
+      "a8022399f6597c60a42bdaf303e48ee809443b6053f0a30a6e1559ed72e657c8": "md300_logs/id_3/raw/2026-11-06_12h24m46.json",
+      "ac4dd7b795f8030da42d2b451c109d24222279d67d216ee2dfdb5cad0eb34772": "md300_logs/id_3/raw/2026-11-06_12h09m39.json",
+      "aea5e6e5b7e0f69a43cfb43ed0804c43f217f21bb775143358be89e7aac6116f": "md300_logs/id_3/raw/2026-11-06_11h40m37.json",
+      "b63b615a06b9cd92977d61af3e553fae7873d94410a560fd207e073e99362681": "md300_logs/id_3/raw/2026-11-06_11h42m36.json",
+      "b7e687890fbf16655239eb8cdaac0e670f0db953574f6024b954792cc37b804e": "md300_logs/id_3/raw/2026-11-06_12h24m55.json",
+      "c39fe17f25059aa3c573bb1a752c5bd96b31f6dcd219e5b5647a2b228900c772": "md300_logs/id_3/raw/2026-11-06_12h25m49.json",
+      "c40f9fe65b4c4724b464f5158ba4806c8723dd24bb7066c2ba510aff1a784039": "md300_logs/id_3/raw/2026-11-06_12h26m50.json",
+      "c6257270b8e908f4fe8a9fe0935456a10fcef8c273074bf041e88cb88d236036": "md300_logs/id_3/raw/2026-11-06_13h10m24.json",
+      "c9cc23e0bdc0302ab06eb709fb36b20f3d2f8bd6aac0df949ec2d5213b771c1f": "md300_logs/id_3/raw/2026-11-06_14h01m09.json",
+      "ca901ecede094fdeda3b9585c5b907d9621b2c5ba3ebc91dc6d894f3ca597b86": "md300_logs/id_3/raw/2026-11-06_12h47m22.json",
+      "cce9e454cf2b122d54670dfc63822f4cb9d4633e78904723507ed439cb734103": "md300_logs/id_3/raw/2026-11-06_12h08m11.json",
+      "de54dc1e0ce63470757f2eacf9d69ad685cc8045749a998ff4e1ef789273fe2d": "md300_logs/id_3/raw/2026-11-06_11h48m26.json",
+      "e12094f3885d08032c27c89a3850baa6736a0184b5bec3efa9cea9500bd0b3ef": "md300_logs/id_3/raw/2026-11-06_12h45m10.json",
+      "ebb18faa9aec248ee82ad1425eb33a24938b4f373c56fbdc16447e8de63815b3": "md300_logs/id_3/raw/2026-11-06_12h45m36.json",
+      "ed0fd3c0a39a895fce8cee4e296c955e310c69f0489fbd6baa2b24c9bfab0c12": "md300_logs/id_3/raw/2026-11-06_12h24m39.json"
+    },
+    "residual_passes": 1,
+    "seed": 42,
+    "selection_metric": "MAE(all) + 0.5 MAE(sweep) + 0.25 MAE(sweep final second) + 0.10 mean absolute sweep endpoint",
+    "source_release": "https://github.com/mangdangroboticsclub/bam/releases/download/md300-data-v1/md300_logs.zip",
+    "validation_source_ids": [
+      "339e7317194d8065bcca51ee99ad50882eff92194dbf2a56ed11ce5faf2f1fc2",
+      "deaff448a40487715576ef4b40149d11013f345999fe8788cdc90809c0fd4d5e",
+      "b2e8a896dd4a43cc4d9b0bc2decac3a50d621cbc908935f49ee40b1311f5444a",
+      "7d446cd414939122c26e95585e02be1c52c1848f707a38f71fea2b15a8f0e7ee",
+      "d15e2d18ae874aa18ae584abbaab45f9bc6e468119b5b4844f75058acfbb729c",
+      "928b119b34a6cafea112203da1febe258b5d477a2f83d07048b075ad972e60f1",
+      "8fafcde67f39c58f95b58010303a91cbf16806032aaa143e579c795ad6e841f0",
+      "22ed930f022085a3aa2fecd1d965cbc5498bcb02825495b792cdf0bab75eae3b"
+    ],
+    "variant": "profiled"
+  },
+  "schema": "motion-id/servo/2",
+  "speed_response": {
+    "ceiling": 0.1,
+    "loss": 0.1
+  },
+  "uncertainty": {
+    "coefficients_rad": {
+      "demand_ema": 0.0,
+      "demand_ema_inertia": 0.0024281288954577504,
+      "floor": 0.002,
+      "floor_inertia": 0.00366672900610474,
+      "saturation": 0.003007121402687932,
+      "saturation_inertia": 0.0028544159680045185,
+      "speed": 0.009550378351301417,
+      "speed_change_ema": 0.0023098228420095814,
+      "speed_change_ema_inertia": 0.002871890299804954,
+      "speed_inertia": 0.010864722207462792,
+      "tracking": 0.005894382739703092,
+      "tracking_inertia": 0.010384919783025788
+    },
+    "disabled_radius_rad": 0.017940869524961045,
+    "disabled_ticks": 3981,
+    "enabled_ticks": 16351,
+    "fit_trajectories": 41,
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "drive-stratified-absolute-residual/1",
+    "pooled_fallback": false,
+    "quantile": 2.119502322987222,
+    "target": 0.9,
+    "trajectories": 17
+  }
+}

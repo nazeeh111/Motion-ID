@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "d0ad06eb792c02e94801a91a8fd85c342af4a6f2f82b99c413e2f5c1ebbdf1f6",
+  "groups": {
+    "sin_time_square": {
+      "stall_0.72": {
+        "heaviest_count": 4,
+        "heaviest_inertia_kg_m2": 0.007168116999999998,
+        "heaviest_share_of_absolute_endpoint": 0.46824910503086886,
+        "mae_rad": 0.013387361366204737,
+        "mean_abs_drift_rad": 0.03640999261114904,
+        "runs": 32,
+        "stall_nm": 0.72
+      },
+      "v01": {
+        "heaviest_count": 4,
+        "heaviest_inertia_kg_m2": 0.007168116999999998,
+        "heaviest_share_of_absolute_endpoint": 0.7092499465447232,
+        "mae_rad": 0.014693577694525443,
+        "mean_abs_drift_rad": 0.07110927117762735,
+        "runs": 32,
+        "stall_nm": 0.6205102693837854
+      }
+    },
+    "validation": {
+      "stall_0.72": {
+        "heaviest_count": 1,
+        "heaviest_inertia_kg_m2": 0.007168116999999998,
+        "heaviest_share_of_absolute_endpoint": 0.34133076494697306,
+        "mae_rad": 0.022366075441375075,
+        "mean_abs_drift_rad": 0.015135352631472563,
+        "runs": 9,
+        "stall_nm": 0.72
+      },
+      "v01": {
+        "heaviest_count": 1,
+        "heaviest_inertia_kg_m2": 0.007168116999999998,
+        "heaviest_share_of_absolute_endpoint": 0.4676883773992196,
+        "mae_rad": 0.014286325563851121,
+        "mean_abs_drift_rad": 0.018728110972520477,
+        "runs": 9,
+        "stall_nm": 0.6205102693837854
+      }
+    }
+  },
+  "model_sha256": "b1a9d4f06cffc573cb324420c0eb643db74ce45d81c233ea8076b0d59e8b52de"
+}

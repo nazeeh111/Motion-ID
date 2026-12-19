@@ -8,18 +8,19 @@ from bam.model import load_model, load_model_from_dict
 from bam.simulate import Simulator
 
 from motion_id import DT, replay
+from motion_id.records import OUTPUTS
 
 MOTOR = "mangdang_md300_id_2"
 
 
-def convert(p):
+def convert(p, motor=MOTOR):
     """Map identified effective torque constants into one equivalent BAM pair."""
     if p.brake_ratio != 1.0 or p.motor_friction != p.load_friction:
         raise ValueError("Expected the symmetric M3 submodel")
     resistance = np.clip(12 * 0.68 / p.stall_nm, 8, 24)
     return {
         "model": "m3",
-        "actuator": MOTOR,
+        "actuator": motor,
         "kt": float(p.stall_nm * resistance / 12),
         "R": float(resistance),
         "kt_emf": 12 * p.emf_s_rad,
@@ -72,10 +73,14 @@ def make_log(records):
 def predict(records, *, refit=None, prior=None):
     if (refit is None) == (prior is None):
         raise ValueError("Use either training-only parameters or external weights")
+    axis = records[0].rig.output
+    if any(r.rig.output != axis for r in records):
+        raise ValueError("BAM needs one transmission per batch")
+    motor = f"mangdang_md300_id_{OUTPUTS.index(axis) + 1}"
     upstream = (
-        load_model_from_dict(convert(refit.params))
+        load_model_from_dict(convert(refit.params, motor))
         if refit
-        else load_model(motor_name=MOTOR, model=prior)
+        else load_model(motor_name=motor, model=prior)
     )
     positions, velocities, _ = Simulator(upstream).rollout_log(
         make_log(records), reset_period=None, simulate_control=True

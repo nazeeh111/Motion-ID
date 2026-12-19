@@ -4,7 +4,6 @@ import csv
 import json
 import sys
 import zipfile
-from dataclasses import asdict
 from pathlib import Path
 
 from motion_id.records import ARCHIVE_SHA, digest, import_md300
@@ -42,7 +41,7 @@ def write(archive, out):
                                 e["position"],
                             ]
                         )
-                (out / "rig.json").write_text(json.dumps(asdict(r.rig), indent=2) + "\n")
+                (out / "rig.json").write_text(json.dumps(r.rig.payload(), indent=2) + "\n")
             else:
                 r.save(out / (label + ".json"))
 
