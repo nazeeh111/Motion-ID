@@ -22,10 +22,10 @@ the exact firmware and recorder commits remain unknown.
 | Quantity | Interpretation and treatment |
 | --- | --- |
 | Clock | Each raw file is a separate run. Timestamps are host seconds. The command and associated lag-one reply share a frame stamp. The recorder describes the midpoint of the transaction and associates the returning state with the preceding frame. No additional frame shift is applied. |
-| Input | `goal_position` in radians and Boolean `torque_enable`. These are position setpoints, not measured duty or inferred torque. Drive-off retains braking. |
+| Input | `goal_position` in radians and Boolean `torque_enable`. We recompute duty from the setpoint and predicted state. Drive-off retains braking. |
 | Controller | MD-300 outer coaxial hip output, bus address 8. AT32 voltage control mode 1, nominal 12 V, PWM scale 0.001 per degree per gain, maximum duty 0.99, 1500 mA command cap. P gain 40, 80, 120 or 160. D register 400, I register zero. Gains are firmware numbers. |
 | Geometry | Vertical single-axis pendulum, down at zero. Positive angles use the upstream counterclockwise convention. Use `geometry_*` in metres, kilograms and kg m². The raw convenience length and mass can disagree with measured geometry. |
-| Observation | Potentiometer position in radians, not an independent link encoder. The logged zero and scale use 0.1° units. Full travel setting 310°. Position quantization and filtering affect comparisons. |
+| Observation | The position in radians comes from a potentiometer. There is no independent link encoder. The logged zero and scale use 0.1° units. Full travel setting 310°. Position quantization and filtering affect comparisons. |
 | Excluded signals | Speed in rad/s, controller current in mA (`load`), reconstructed duty, hold error, reported temperatures and supplied voltage setting do not drive the primary model. Voltage sag at the terminals is unmeasured. |
 | Initialization | First raw position, zero velocity, previous goal equal to the first goal. No estimated history from later samples. A pre-roll hold motivates zero velocity, but the largest absolute first reported speed is 0.821 rad/s. A separate sensitivity run uses that first speed only. |
 
@@ -86,7 +86,7 @@ and 48 fields. Each joint has 6,000 commands over 119.972 s and 43,756 angle
 observations. For the elbow the median spacings are 16.862 and 2.092 ms
 respectively. Six readings precede the first goal. A row-by-row join would
 pair the wrong times. The elbow's previous-command tracking MAE was 0.02811
-in the file's native units. This is a signal diagnostic, not a prediction score.
+in the file's native units. This measures raw tracking. We have no SO-101 prediction score.
 
 The elbow and jaw commands have correlation −0.9994 in this experiment.
 The rotation and wrist pitch commands are similarly coupled. The sample

@@ -115,3 +115,6 @@ RSS and a second view of timing. Different scheduling can change wall rates.
 For public examples, use the first chronological recording from each test
 group. The three filenames are fixed in [the extractor](../bench/example_data.py).
 The public three-run calibration walkthrough has its own small validation case.
+
+More details on the [reference results](results.md), [recording clocks](recordings.md)
+and [steps to reproduce](reproduction.md) are available with this protocol.

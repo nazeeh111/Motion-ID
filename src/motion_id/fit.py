@@ -196,7 +196,7 @@ def interval(errors):
     }
 
 
-def fit(records, *, calibration=(), budget=768, seed=42, fast=False, variant="motion"):
+def fit(records, *, calibration=(), budget=1024, seed=42, fast=False, variant="bam-m3"):
     """Fit only the supplied whole runs. Calibration labels never select parameters."""
     records, calibration = list(records), list(calibration)
     if not records or variant not in ("motion", "bam-m3"):

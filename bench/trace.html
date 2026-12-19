@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Motion ID · Held-out servo recordings</title>
+<style>
+:root{--paper:#101413;--ink:#f3f5ed;--quiet:#b5c1bb;--rule:#35413c;--hot:#ff955c;--teal:#91d7c4}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(1200px,94%);margin:0 auto;padding:24px 0 30px}
+header,.settings,.legend,.readout,.transport,footer,.brand{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header{justify-content:space-between;padding-bottom:19px;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font-size:23px;font-weight:650;letter-spacing:-.04em}
+header span:last-child,footer,.settings label,small{font-size:14px;color:var(--quiet)}
+.settings{margin:19px 0 12px;align-items:end}label{display:grid;gap:5px}
+button,select{border:1px solid #61716a;border-radius:6px;background:var(--paper);font:inherit;color:var(--ink);min-height:42px;padding:7px 14px;cursor:pointer}
+select{font-size:16px}button:hover,select:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+button{background:var(--ink);color:var(--paper);font-weight:600;width:93px}button:hover{background:#d9e4de}
+output,.number{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+#rig{margin-left:auto;line-height:42px;color:var(--quiet)}figure{margin:0}
+#graph{display:block;width:100%;height:clamp(325px,48vh,490px);touch-action:pan-y;cursor:crosshair}
+#slider{flex:1;min-width:90px;accent-color:var(--hot);margin:0;height:36px;cursor:pointer}
+.readout{padding:15px 0;border-bottom:1px solid var(--rule);justify-content:space-between}
+.readout div{display:grid;gap:3px}.number{font-size:clamp(16px,1.6vw,22px)}
+.legend{font-size:14px;align-items:center;margin-top:14px}.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend span:before{content:"";width:24px;border-top:3px solid}
+.legend span:first-child:before{border-top:2px dashed #a0b7ae}
+.legend span:last-child:before{border-top:10px solid #235349}
+.legend span:last-child{color:var(--teal);margin-left:auto}
+.hot{color:var(--hot)}#clock{font-size:15px;min-width:7ch}
+.transport{padding:9px 0 18px;flex-wrap:nowrap}
+footer{border-top:1px solid var(--rule);justify-content:space-between;padding-top:18px}
+footer a{color:var(--quiet)}#gain{white-space:nowrap}
+@media(max-width:760px){main{width:92%;padding-top:16px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settings label{min-width:0}.settings select{min-width:0;width:100%;padding:6px;font-size:14px}
+#rig{margin:0;grid-column:1/-1;line-height:1.5;font-size:14px}.legend{gap:10px 18px}.legend span:last-child{margin-left:0}.legend span:before{width:16px}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 5px}.number{font-size:14px}small{font-size:12px}header{gap:6px}.transport{gap:10px}button{width:73px;padding:7px}#graph{height:345px}
+footer{gap:8px}.transport select{padding:6px;width:69px}#clock{font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 40 40"><g stroke-width="3" fill="none"><path stroke="#f3f5ed" d="M4 26A17 17 0 0 1 36 14M6 31L33 9"/><path stroke="#ff955c" d="M36 16A17 17 0 0 1 9 33"/></g><circle cx="20" cy="20" r="4" fill="#ff955c"/></svg>Motion ID</div>
+<span>MD-300 hip · Held-out recordings</span></header>
+<div class="settings"><label>Recording<select id="case"></select></label><label>Predictor<select id="fit"></select></label>
+<div id="rig"></div></div>
+<figure aria-label="Measured and predicted pendulum angles over time">
+<div class="readout">
+<div><small>Measured · rad</small><span class="number" id="meas"></span></div>
+<div><small>Predicted · rad</small><span class="number hot" id="pred"></span></div>
+<div><small>Error · mrad</small><span class="number" id="err"></span></div>
+<div><small>Drive</small><span class="number" id="power"></span></div>
+<div><small>Run MAE · mrad</small><span class="number" id="mae"></span></div>
+<div><small>Band coverage</small><span class="number" id="cover"></span></div>
+</div>
+<div class="legend"><span>Goal</span><span>Measured</span><span class="hot">Predicted</span><span id="band"></span></div>
+<canvas id="graph" role="img" aria-label="Top, position in radians over elapsed seconds. Below, prediction minus measurement in milliradians. Move the time slider for numerical values."></canvas>
+<div class="transport"><button id="play" type="button">Play</button><output id="clock" for="slider"></output><input id="slider" type="range" value="0" min="0" aria-label="Time in 5 millisecond steps">
+<select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<figcaption><small>One measured starting angle. Each prediction follows the recorded commands, including the drive-enable bit. The shaded band uses separate calibration runs.</small></figcaption>
+</figure><footer><span>Sample period 5 ms · A 90% calibration target does not guarantee 90% on a new motion.</span><a href="https://github.com/nazeeh111/Motion-ID" rel="noreferrer">Source and benchmark</a></footer>
+<noscript>Enable JavaScript to explore the embedded traces. The accompanying CSV files contain the numerical readings.</noscript>
+</main><script>
+"use strict";
+const data=/*MOTION_TRACES*/;
+const $=id=>document.getElementById(id), plot=$("graph"), sel=$("case"), fit=$("fit"), slider=$("slider");
+const background=document.createElement("canvas");
+let trace, est, errors, last, ind=0, playing=false, start, raf, axes;
+data.series.forEach((s,i)=>sel.add(new Option(s.name,i)));
+Object.entries(data.methods).forEach(([key,name])=>fit.add(new Option(name,key)));
+fit.value=data.selected;
+const signed=(v,n)=>(v>0?"+":"")+v.toFixed(n);
+function draw(){
+ const w=plot.clientWidth,h=plot.clientHeight,scale=Math.min(3,devicePixelRatio||1),x0=55,x1=w-15;
+ plot.width=background.width=Math.round(w*scale);plot.height=background.height=Math.round(h*scale);
+ const c=background.getContext("2d");c.scale(scale,scale);
+ const min=Math.min(...trace.q,...trace.u,...est.y),max=Math.max(...trace.q,...trace.u,...est.y);
+ const amp=Math.ceil(Math.max(...errors.map(Math.abs),est.limit*1000,10)/10)*10;
+ const x=i=>x0+(x1-x0)*i/last, y=v=>h*.52-(v-min)/(max-min||1)*(h*.52-37);
+ const z=v=>h*.78-(v/amp)*(h*.13);
+ axes={x,y,z,x0,x1,scale,w,h};
+ function rule(a,b,d,e,color){c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.strokeStyle=color;c.lineWidth=1;c.stroke()}
+ c.font="13px Arial,sans-serif";c.fillStyle="#b5c1bb";c.fillText("Angle · rad",x0,16);c.fillText("Prediction error · mrad",x0,h*.61);
+ c.fillStyle="#173d36";c.fillRect(x0,z(est.limit*1000),x1-x0,z(-est.limit*1000)-z(est.limit*1000));
+ c.fillStyle="#b5c1bb";c.textAlign="right";
+ for(let j=0;j<=4;j++){const t=min+(max-min)*j/4;rule(x0,y(t),x1,y(t),"#323c37");c.fillText(t.toFixed(2),x0-10,y(t)+4)}
+ for(const a of [amp,0,-amp]){rule(x0,z(a),x1,z(a),a?"#323c37":"#54776c");c.fillText(a,x0-10,z(a)+4)}
+ c.textAlign="center";
+ for(let t=0;t<last*data.dt-.2;t+=(w<600?2:1)){let s=x(t/data.dt);rule(s,37,s,h*.52,"#29332e");c.fillText(t+" s",s,h-6)}
+ c.textAlign="right";c.fillText((last*data.dt).toFixed(2)+" s",x1,h-6);
+ function curve(seq,map,color,width,cmd=false){
+  c.beginPath();let valid=false;c.setLineDash(cmd?[5,5]:[]);
+  seq.forEach((v,i)=>{if(cmd&&!trace.on[i]){valid=false;return} if(!valid)c.moveTo(x(i),map(v));else c.lineTo(x(i),map(v));valid=true});
+  c.strokeStyle=color;c.lineJoin="round";c.lineWidth=width;c.stroke();c.setLineDash([])
+ }
+ curve(trace.u,y,"#a0b7ae",1.7,true);curve(trace.q,y,"#f3f5ed",3.8);curve(est.y,y,"#ff955c",1.8);curve(errors,z,"#ff955c",1.5);
+ show(ind)
+}
+function show(k){
+ ind=Math.min(last,Math.max(0,Math.round(k)));slider.value=ind;
+ const {x,y,z,scale,h}=axes,c=plot.getContext("2d"),u=x(ind);
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,plot.width,plot.height);c.drawImage(background,0,0);c.scale(scale,scale);
+ c.strokeStyle="#e7f3e9";c.lineWidth=1;c.beginPath();c.moveTo(u,29);c.lineTo(u,h*.54);c.moveTo(u,h*.64);c.lineTo(u,h*.92);c.stroke();
+ for(const [v,color] of [[y(trace.q[ind]),"#f3f5ed"],[y(est.y[ind]),"#ff955c"],[z(errors[ind]),"#ff955c"]]){
+ c.fillStyle=color;c.beginPath();c.arc(u,v,4,0,Math.PI*2);c.fill();c.strokeStyle="#101413";c.stroke()}
+ $("clock").value=(ind*data.dt).toFixed(3)+" s";slider.setAttribute("aria-valuetext",$("clock").value);
+ $("meas").textContent=signed(trace.q[ind],3);$("pred").textContent=signed(est.y[ind],3);
+ $("err").textContent=signed(errors[ind],1);$("power").textContent=trace.on[ind]?"On":"Off";
+}
+function pause(){playing=false;cancelAnimationFrame(raf);$("play").textContent="Play"}
+function init(reset){
+ pause();trace=data.series[+sel.value];est=trace.fits[fit.value];last=trace.q.length-1;slider.max=last;
+ errors=est.y.map((v,i)=>(v-trace.q[i])*1000);
+ if(reset)ind=Math.floor(last*.37);
+ $("rig").textContent=Math.round(trace.kg*1000)+" g load · Kp "+trace.kp+" · "+last.toLocaleString()+" steps";
+ $("mae").textContent=(est.mae*1000).toFixed(2);$("cover").textContent=(est.coverage*100).toFixed(1)+"%";
+ $("band").textContent="Calibration band ±"+(est.limit*1000).toFixed(1)+" mrad";draw()
+}
+function tick(now){if(!playing)return;show((now-start)*.001*(+$("rate").value)/data.dt);if(ind>=last)pause();else raf=requestAnimationFrame(tick)}
+function resume(){if(ind===last)show(0);start=performance.now()-ind*data.dt*1000/(+$("rate").value);playing=true;$("play").textContent="Pause";raf=requestAnimationFrame(tick)}
+$("play").onclick=()=>playing?pause():resume();slider.oninput=()=>{pause();show(+slider.value)};
+sel.onchange=()=>init(true);fit.onchange=()=>init(false);$("rate").onchange=()=>{if(playing){pause();resume()}};
+plot.onclick=e=>{pause();show((e.offsetX-axes.x0)/(axes.x1-axes.x0)*last)};
+window.addEventListener("resize",draw);init(true);
+</script></body></html>

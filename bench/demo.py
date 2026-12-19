@@ -127,7 +127,15 @@ class ReplayFigure:
             "gait_hip": "Hip gait",
         }.get(self.r.family, "Hip servo")
         art.text(280, 55, name, 26, TEXT)
-        art.text(1228, 55, "Native MuJoCo   /   5 ms per tick", 20, WHITE, "normal", "rm")
+        art.text(
+            1228,
+            55,
+            "Native MuJoCo    /    5 ms tick    /    ½× playback",
+            20,
+            WHITE,
+            "normal",
+            "rm",
+        )
         art.line([(50, 101), (1230, 101)])
         art.text(51, 145, "MD-300 hip", 24, WHITE, "bold")
         art.text(
@@ -151,6 +159,9 @@ class ReplayFigure:
         art.line([(222, 360), (222, 502)], GRID)
         for angle in (-90, 0, 90):
             x, y = radial(222, 363, 174, math.radians(angle))
+            if angle:
+                x = 222 + math.copysign(151, angle)
+                y -= 21
             art.text(x, y, str(angle) + "°", 15, TEXT, "normal", "mm")
         art.text(446, 145, "Angle", 23, WHITE, "bold")
         art.text(515, 145, "rad", 17, TEXT)
@@ -165,7 +176,8 @@ class ReplayFigure:
             else:
                 art.line([(x, 145), (x + 23, 145)], color, 3)
             art.text(x + 34, 145, label, 18, color)
-        for a in np.arange(self.low, self.top + 0.01, 0.5 if self.top - self.low <= 2.5 else 1):
+        spacing = 0.5 if self.top - self.low <= 3 else 1.0
+        for a in np.arange(math.ceil(self.low / spacing) * spacing, self.top + 0.01, spacing):
             y = self.ymap(a)
             art.text(505, y, f"{a:.1f}", 15, TEXT, "mono", "rm")
             art.line([(521, y), (1227, y)], GRID)
@@ -190,9 +202,10 @@ class ReplayFigure:
             y = self.emap(a)
             art.text(505, y, f"{a}", 15, TEXT, "mono", "rm")
             art.line([(521, y), (1227, y)], GRID if a else "#60766b")
-        for t in range(0, round(self.r.duration) + 1):
-            x = self.x(min(t / DT, self.last))
+        for t in range(0, round(self.r.duration)):
+            x = self.x(t / DT)
             art.text(x, 609, f"{t} s", 15, TEXT, "mono", "mm")
+        art.text(1227, 609, f"{self.r.duration:.3f} s", 15, TEXT, "mono", "rm")
 
         def trace(data, mapper, color, width):
             art.line([(self.x(i), mapper(v)) for i, v in enumerate(data)], color, width)
@@ -220,7 +233,8 @@ class ReplayFigure:
     def frame(self, i):
         art = Sheet(self.sheet.copy())
         x = self.x(i)
-        for a, b in ((190, 375), (445, 585)):
+        top = 220 if any(6 <= x - self.x(edge) <= 82 for edge in self.off) else 190
+        for a, b in ((top, 375), (445, 585)):
             art.line([(x, a), (x, b)], WHITE, 1)
         for y, col in (
             (self.ymap(self.q[i]), WHITE),
@@ -258,7 +272,7 @@ class ReplayFigure:
         return art.im.resize((W, H), Image.Resampling.LANCZOS)
 
 
-def record(model, run, out, ffmpeg=None):
+def record(model, run, out):
     out.mkdir(parents=True, exist_ok=True)
     csvpath = out / "replay.csv"
     command = [
@@ -285,7 +299,7 @@ def record(model, run, out, ffmpeg=None):
         np.mean(np.abs(data["position_rad"] - data["prediction_rad"])[1:]), stats["mae_rad"]
     )
     summary = dict(
-        command=command,
+        command=["python", *command],
         model_sha256=digest(model.read_bytes()),
         recording_sha256=digest(run.read_bytes()),
         output=stats,
@@ -295,45 +309,53 @@ def record(model, run, out, ffmpeg=None):
     fig = ReplayFigure(rec, model_obj, data, stats)
     still = (int(fig.off[0]) + 38) if len(fig.off) else round(fig.last * 0.42)
     fig.frame(still).save(out / "replay.png")
-    if ffmpeg:
-        args = shlex.split(ffmpeg) + [
-            "-loglevel",
-            "error",
-            "-y",
-            "-f",
-            "rawvideo",
-            "-pix_fmt",
-            "rgb24",
-            "-s",
-            f"{W}x{H}",
-            "-r",
-            str(FPS),
-            "-i",
-            "pipe:0",
-            "-an",
-            "-c:v",
-            "libx264",
-            "-threads",
-            "1",
-            "-pix_fmt",
-            "yuv420p",
-            "-crf",
-            "17",
-            "-preset",
-            "veryfast",
-            "-movflags",
-            "+faststart",
-            str(out / "motion-id.mp4"),
-        ]
-        with subprocess.Popen(args, stdin=subprocess.PIPE) as process:
-            for index in (
-                np.linspace(0, fig.last, round(rec.duration * 2 * FPS) + 1).round().astype(int)
-            ):
+    print(run.name, stats["mae_rad"], flush=True)
+    return fig
+
+
+def encode_movie(out, figures, ffmpeg):
+    args = shlex.split(ffmpeg) + [
+        "-loglevel",
+        "error",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        f"{W}x{H}",
+        "-r",
+        str(FPS),
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "17",
+        "-preset",
+        "veryfast",
+        "-movflags",
+        "+faststart",
+        str(out / "motion-id.mp4"),
+    ]
+    with subprocess.Popen(args, stdin=subprocess.PIPE) as process:
+        for fig in figures:
+            indices = (
+                np.linspace(0, fig.last, round(fig.r.duration * 2 * FPS) + 1)
+                .round()
+                .astype(int)
+            )
+            for index in indices:
                 process.stdin.write(fig.frame(index).tobytes())
-            process.stdin.close()
-            if process.wait() != 0:
-                raise RuntimeError("Video encoding failed")
-    print(stats["mae_rad"], flush=True)
+            print(fig.r.family, len(indices), "frames", flush=True)
+        process.stdin.close()
+        if process.wait() != 0:
+            raise RuntimeError("Video encoding failed")
 
 
 if __name__ == "__main__":
@@ -343,4 +365,12 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--ffmpeg", help="ffmpeg executable, omit for a static preview")
     a = parser.parse_args()
-    record(a.model, a.run, a.out, a.ffmpeg)
+    if a.run.is_dir():
+        figures = [
+            record(a.model, a.run / (name + ".json"), a.out / name)
+            for name in ("drop", "chirp", "gait")
+        ]
+    else:
+        figures = [record(a.model, a.run, a.out)]
+    if a.ffmpeg:
+        encode_movie(a.out, figures, a.ffmpeg)

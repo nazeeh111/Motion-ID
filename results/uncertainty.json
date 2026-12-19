@@ -1,0 +1,51 @@
+{
+  "bam-m3": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.022819233613472552,
+    "target": 0.9,
+    "trajectories": 19
+  },
+  "learned": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.09994015538263445,
+    "target": 0.9,
+    "trajectories": 19
+  },
+  "motion": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.023261203517570994,
+    "target": 0.9,
+    "trajectories": 19
+  },
+  "nominal": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.06498911637217497,
+    "target": 0.9,
+    "trajectories": 19
+  },
+  "published-m3": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.023182232406365744,
+    "target": 0.9,
+    "trajectories": 19
+  },
+  "published-m6": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.02425159875168459,
+    "target": 0.9,
+    "trajectories": 19
+  },
+  "sysid": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.06102615493716024,
+    "target": 0.9,
+    "trajectories": 19
+  }
+}

@@ -50,13 +50,13 @@ fitted constant measures a unique physical property.
   fixed contract, calibration membership, source hashes, fit objective and
   seed, empirical limits and a residual interval when calibrated. A model
   fitted without separate calibration has `uncertainty: null`.
+  `model.outside_fit(recording)` lists any observed ranges exceeded,
+  including duration. It never clips a prediction.
 * `motion-id/state/1` stores q, v, previous goal, integer tick, tick duration
   and a key derived from the dynamics and rig. Restoring with a different
-  payload, gain, model or time step fails. The key checks compatibility,
-  not publisher identity. Transfer one JSON object per environment.
+  payload, gain, model or time step fails. The key checks compatibility. Publisher authentication is separate. Transfer one JSON object per environment.
 
 ```python
-from pathlib import Path
 import json
 from motion_id import Model, Recording
 from motion_id.native import Native
@@ -112,3 +112,13 @@ them separately. The empirical band summarizes the calibration distribution.
 It is neither a safety margin nor a simultaneous trajectory guarantee. Outside
 the fit envelope, under contacts, at other firmware settings or other time
 steps, recalibrate and validate before interpreting scores.
+
+### Interpreting the release envelope
+
+The exported M3 fit observed gains 40, 80 and 160, command extrema close
+to ±1.76 rad, load inertia from 0 through 0.007168 kg m², gravity amplitude
+up to 0.4134 Nm and runs up to 5.98 s. The range check is a bounding box,
+so gain 120 is inside that box despite being unseen during fitting. The
+gait recordings last longer than the fit runs. The identified 3.095 ms
+effective delay is specific to this sampled pipeline. Parameter bounds in
+the fitting code define a search region and carry no hardware authorization.

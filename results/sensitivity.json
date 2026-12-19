@@ -1,0 +1,49 @@
+{
+  "initial_speed_nonzero": 32,
+  "max_abs_initial_speed_rad_s": 0.8066346964819024,
+  "means": {
+    "arm_length_plus_2mm": {
+      "endpoint_change_rad": 0.006147081231549888,
+      "initial_100ms_mae_rad": 0.002023746280636723,
+      "mae_rad": 0.014707084947484966,
+      "mean_change_in_prediction_rad": 0.001660238406635385
+    },
+    "encoder_plus_0.5deg": {
+      "endpoint_change_rad": 9.261171473664931e-07,
+      "initial_100ms_mae_rad": 0.004959906496911513,
+      "mae_rad": 0.016808925598231293,
+      "mean_change_in_prediction_rad": 0.00015970890699089658
+    },
+    "first_speed_from_controller": {
+      "endpoint_change_rad": 2.6759491493983337e-06,
+      "initial_100ms_mae_rad": 0.0030620136605315124,
+      "mae_rad": 0.014105130001210178,
+      "mean_change_in_prediction_rad": 6.370710358213872e-05
+    },
+    "gravity_zero_plus_0.5deg": {
+      "endpoint_change_rad": 0.001654271736184197,
+      "initial_100ms_mae_rad": 0.0019992913243953615,
+      "mae_rad": 0.014497959297924738,
+      "mean_change_in_prediction_rad": 0.0009637645278224929
+    },
+    "input_one_tick_older": {
+      "endpoint_change_rad": 0.01758678725408819,
+      "initial_100ms_mae_rad": 0.0025432994280749645,
+      "mae_rad": 0.021062255905563577,
+      "mean_change_in_prediction_rad": 0.010722936752912207
+    },
+    "payload_plus_5pct": {
+      "endpoint_change_rad": 0.010750918866039816,
+      "initial_100ms_mae_rad": 0.002024406424252087,
+      "mae_rad": 0.015760623799313554,
+      "mean_change_in_prediction_rad": 0.0041036943813256895
+    },
+    "unchanged": {
+      "endpoint_change_rad": 0.0,
+      "initial_100ms_mae_rad": 0.002025287828386686,
+      "mae_rad": 0.014076635703956675,
+      "mean_change_in_prediction_rad": 0.0
+    }
+  },
+  "trajectories": 92
+}
