@@ -44,6 +44,7 @@ def reproduce(out, archive=None, score_only=False):
     run("evaluate", "select")
     run("evaluate", "test")
     run("parity")
+    run("check_results")
     if not score_only:
         run("sensitivity", archive)
         for method in (
