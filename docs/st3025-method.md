@@ -206,3 +206,21 @@ These [conditional estimates](../results/st3025/development-check.json)
 depend strongly on the panel. The 90% target describes the intended
 use across runs. In particular, the disabled calibration samples show
 substantial undercoverage. The interval rule stays fixed for testing.
+
+## Stationary signals discovered at import
+
+The [first pinned loader](https://github.com/nazeeh111/Motion-ID/commit/4897a2acb08f7d378dcdc1c1c899f7a8b671ad78)
+stopped at the duplicate-signal check before computing any test scores.
+All 135 raw file digests differ. After sampling, two pairs of unpowered
+acquisitions have identical constant goal, drive and encoder sequences.
+They are at load ranks 0 and 1 for gains 4 and 16. The 27 unpowered
+diagnostics thus have 25 distinct sampled signals.
+
+The [acquisition adapter](../bench/waveshare/acquisitions.py) checks
+the two exact signal digests, verifies the load pairs, zero drive and
+constant readings, and retains every original file in its original order.
+It enforces distinct signals jointly across **all 108 non-passive runs**,
+including fitting, calibration, validation and testing. This import
+correction was made after opening the files and before computing scores.
+The original seal, model bytes, evaluator, thresholds and test assignments
+are unchanged. No passive run contributes to the decision.

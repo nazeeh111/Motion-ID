@@ -1,0 +1,15 @@
+{
+  "distinct_non_passive": 108,
+  "stationary_passive_pairs": {
+    "0a6656ed986f9599af42fa2f5657932cd1a1e4d207a61342c4b239ab9f7228e8": [
+      "b34f46d2a80fd4d39ac07a590ef8c9d6123c782632c576845ad6ff4a88f28463",
+      "1cd6a54fd189de1c225c3243555da2bc04cc63704f96f0ef360c988a84b2d06a"
+    ],
+    "c8b6f1e559e3f558276e3a527b000b6dabb81514bfb6e570808c093c2bfbcb5a": [
+      "a2383fb794aa8aeb69da291c47b97464505927418c550b4b3ac6ccc6832809d5",
+      "61a998da78d19c44c487edda520273d8945c28426099e8074f1dafa2bb115db7"
+    ]
+  },
+  "unique_signals": 133,
+  "unique_sources": 135
+}
