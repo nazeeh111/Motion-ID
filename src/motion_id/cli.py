@@ -20,6 +20,7 @@ from .public import refit
 from .records import OUTPUTS
 from .release import example, fit, score
 from .release import model as released_model
+from .st3025 import cli as st3025
 
 
 def parser():
@@ -78,7 +79,36 @@ def parser():
         action.add_argument(
             "--csv", type=Path, help="save tick-level predictions and measurements"
         )
+    st3025.configure(commands)
     return p
+
+
+def write_csv(path, r, y, radius):
+    with path.open("w", newline="") as f:
+        out = csv.writer(f)
+        out.writerow(
+            [
+                "time_s",
+                "command_rad",
+                "enabled",
+                "position_rad",
+                "prediction_rad",
+                "lower_rad",
+                "upper_rad",
+            ]
+        )
+        for i, v in enumerate(y):
+            out.writerow(
+                [
+                    i * DT,
+                    r.command[i],
+                    int(r.enabled[i]),
+                    r.position[i],
+                    v,
+                    v - radius[i] if radius is not None else "",
+                    v + radius[i] if radius is not None else "",
+                ]
+            )
 
 
 def main(argv=None):
@@ -101,6 +131,8 @@ def main(argv=None):
             p.error("Output would overwrite an input file or another output")
         inputs.append(dest)
     try:
+        if a.action == "st3025":
+            return st3025.run(a, write_csv)
         if a.action == "fetch":
             print(fetch(a.archive))
         elif a.action == "prepare":
@@ -173,32 +205,7 @@ def main(argv=None):
                 row["source_sha256"] == r.source_sha256 for row in used
             )
             if a.csv:
-                radius = model.radii(r, y)
-                with a.csv.open("w", newline="") as f:
-                    out = csv.writer(f)
-                    out.writerow(
-                        [
-                            "time_s",
-                            "command_rad",
-                            "enabled",
-                            "position_rad",
-                            "prediction_rad",
-                            "lower_rad",
-                            "upper_rad",
-                        ]
-                    )
-                    for i, v in enumerate(y):
-                        out.writerow(
-                            [
-                                i * DT,
-                                r.command[i],
-                                int(r.enabled[i]),
-                                r.position[i],
-                                v,
-                                v - radius[i] if radius is not None else "",
-                                v + radius[i] if radius is not None else "",
-                            ]
-                        )
+                write_csv(a.csv, r, y, model.radii(r, y))
             print(json.dumps(stats, indent=2, allow_nan=False))
     except (
         OSError,
@@ -207,7 +214,7 @@ def main(argv=None):
         ImportError,
         TypeError,
         KeyError,
-        OverflowError,
+        ArithmeticError,
     ) as exc:
         p.error(str(exc))
 

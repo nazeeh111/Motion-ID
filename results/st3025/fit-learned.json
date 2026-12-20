@@ -1,0 +1,38 @@
+{
+  "calibration": {
+    "runs": 13,
+    "signal_sha256": "f1fa592dd65d458fa55833ec2547914be51faf909170b87e02bc48b29c057b91",
+    "ticks": 15580
+  },
+  "calibration_passes": 1,
+  "cpu_s": 17.361735,
+  "fit": {
+    "runs": 29,
+    "signal_sha256": "14466f235b525cabbfc55c4d80ac5ff59ed9af3bcd9f46e3d04631c8d5b0870e",
+    "ticks": 34756
+  },
+  "framework": "2.15.0",
+  "increase_over_prior_high_water_mib": 60.765625,
+  "interval": {
+    "interpretation": "empirical marginal interval, no simultaneous or OOD guarantee",
+    "method": "trajectory-balanced-absolute-residual",
+    "radius_rad": 0.43225823183810563,
+    "target": 0.9,
+    "trajectories": 13
+  },
+  "method": "learned",
+  "model_sha256": "a47095e2310ee7cfc5e9824ee3870781ad3dc77eb943b4f15939bd7fa0111225",
+  "passes": 160,
+  "plan_sha256": "85089108ac9d3bb007238476feb0f92d63309cf8c74e24b44e45e1e99ec093fb",
+  "prior_training": "none",
+  "process_peak_rss_mib": 207.1875,
+  "python": "3.12.16",
+  "seed": 42,
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "wall_s": 335.1196893330198
+}

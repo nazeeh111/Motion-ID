@@ -16,3 +16,11 @@ Grégoire Passault, copyright 2025, and MangDang, copyright 2026.
 https://github.com/Rhoban/bam (Apache License 2.0)
 Changes include a causal resampler, alternative identification code,
 independent integrators and learned models. See docs for details.
+
+Waveshare ST3025 examples and comparisons use the st3025-bam-data-v1
+pendulum recordings released by Theo Moore-Calters, distributed with
+duck_mini_pro_headless under the Apache License 2.0.
+https://github.com/i1Cps/duck_mini_pro_headless/releases/tag/st3025-bam-data-v1
+Motion ID selects and resamples command, drive and angle channels, adds
+calibrated models, predictions and empirical prediction intervals, and
+adapts the Waveshare support in Rhoban BAM to a causal discrete simulator.

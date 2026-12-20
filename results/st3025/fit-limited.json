@@ -1,0 +1,31 @@
+{
+  "calibration": {
+    "runs": 13,
+    "signal_sha256": "f1fa592dd65d458fa55833ec2547914be51faf909170b87e02bc48b29c057b91",
+    "ticks": 15580
+  },
+  "compiler_cpu_s": 0.42050699999999996,
+  "cpu_s": 2.733424,
+  "fit": {
+    "runs": 29,
+    "signal_sha256": "14466f235b525cabbfc55c4d80ac5ff59ed9af3bcd9f46e3d04631c8d5b0870e",
+    "ticks": 34756
+  },
+  "increase_over_prior_high_water_mib": 0.0,
+  "machine": "arm64",
+  "method": "limited",
+  "model_sha256": "375baebe8062710066b748f8d1cd3ed6798d5b2a54da77b70bd2f618b14708bc",
+  "numpy": "2.5.5",
+  "passes": 1024,
+  "plan_sha256": "85089108ac9d3bb007238476feb0f92d63309cf8c74e24b44e45e1e99ec093fb",
+  "platform": "Darwin",
+  "process_peak_rss_mib": 42.296875,
+  "python": "3.12.16",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "wall_s": 100.64846670802217
+}

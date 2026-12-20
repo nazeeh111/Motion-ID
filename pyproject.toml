@@ -33,7 +33,9 @@ source-include = [
     "docs/*.md", "docs/*.png", "examples/*.py", "examples/hip/*.json",
     "examples/hip/*.csv", "tests/*.py", "models/*.json", "results/*.json",
     "results/*.csv", "models/v02/*.json", "results/v02/*.json",
-    "results/v02/*.csv", "examples/side/*.json", "bench/upgrade/*.html", "bench/upgrade/*.mjs"
+    "results/v02/*.csv", "examples/side/*.json", "bench/upgrade/*.html", "bench/upgrade/*.mjs",
+    "bench/waveshare/*.py", "bench/waveshare/*.json", "results/st3025/*.json",
+    "results/st3025/*.csv", "models/st3025/*.json", "examples/st3025/*.json"
 ]
 
 [tool.pytest.ini_options]

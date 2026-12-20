@@ -58,7 +58,9 @@ included in elapsed time. The single fit timings are too noisy for a
 claim of faster calibration. All fits satisfy the registered limits.
 
 The other controls consumed the following process CPU seconds per
-output. The MLP trained from scratch for 160 epochs. One epoch and
+output. The MLP trained from scratch for 160 epochs. Its timing includes
+one additional forward pass over the fit set for scoring, bringing the
+total to 161 fit traversals before interval calibration. One epoch and
 one candidate simulation have different costs. SysID counted each
 residual vector evaluated by MuJoCo's optimizer. It took 184, 282 and
 295 calls respectively. The extended dynamics and the original-schedule

@@ -1,0 +1,248 @@
+{
+  "blocks_over_margin": 10,
+  "decision_sha256": "7165ceb3f83bc7a125dd4257e77ccf713a6f71fa479de1f826ec88fd2550e824",
+  "groups": {
+    "all": {
+      "bam-m3": {
+        "abs_drift_rad": 0.09685723166131668,
+        "coverage": 0.9580905778620625,
+        "final_second_mae_rad": 0.04717873461109721,
+        "gap": 0.05809057786206251,
+        "interval_score_rad": 0.1948706703614695,
+        "mae_rad": 0.021999699495739954,
+        "runs": 9,
+        "width_rad": 0.1593654412180887
+      },
+      "limited": {
+        "abs_drift_rad": 0.05664605787896902,
+        "coverage": 0.8987451516590296,
+        "final_second_mae_rad": 0.03517830528814824,
+        "gap": 0.0012548483409704492,
+        "interval_score_rad": 0.12720279058667955,
+        "mae_rad": 0.021338939502628135,
+        "runs": 9,
+        "width_rad": 0.09147851097709675
+      },
+      "weighted-m3": {
+        "abs_drift_rad": 0.07906887562116599,
+        "coverage": 0.9485390889489465,
+        "final_second_mae_rad": 0.03983398530272634,
+        "gap": 0.04853908894894643,
+        "interval_score_rad": 0.1810219973586673,
+        "mae_rad": 0.021796443108457617,
+        "runs": 9,
+        "width_rad": 0.155594988754384
+      }
+    },
+    "sweep": {
+      "bam-m3": {
+        "abs_drift_rad": 0.2238123252347497,
+        "coverage": 0.9259877573734001,
+        "final_second_mae_rad": 0.08352122880019873,
+        "gap": 0.02598775737340009,
+        "interval_score_rad": 0.2556145093906859,
+        "mae_rad": 0.02771047382455512,
+        "runs": 3,
+        "width_rad": 0.1593654412180887
+      },
+      "limited": {
+        "abs_drift_rad": 0.12379900870830142,
+        "coverage": 0.8639398998330551,
+        "final_second_mae_rad": 0.049430530816261725,
+        "gap": 0.03606010016694494,
+        "interval_score_rad": 0.13365064587186745,
+        "mae_rad": 0.022642041458354568,
+        "runs": 3,
+        "width_rad": 0.10012853909993562
+      },
+      "weighted-m3": {
+        "abs_drift_rad": 0.1740873415686142,
+        "coverage": 0.9552031163049527,
+        "final_second_mae_rad": 0.0612188612678737,
+        "gap": 0.05520311630495267,
+        "interval_score_rad": 0.20250719859386182,
+        "mae_rad": 0.024459741038111615,
+        "runs": 3,
+        "width_rad": 0.155594988754384
+      }
+    }
+  },
+  "history_model": {
+    "calibration_passes": 1,
+    "fit_scoring": 1,
+    "optimizer_epochs": 160,
+    "total_fit_passes": 161
+  },
+  "max_online_difference": {
+    "bam-m3": {
+      "q_rad": 1.2212453270876722e-15,
+      "radius_rad": 0.0
+    },
+    "limited": {
+      "q_rad": 4.440892098500626e-16,
+      "radius_rad": 1.491862189340054e-16
+    },
+    "weighted-m3": {
+      "q_rad": 8.881784197001252e-16,
+      "radius_rad": 0.0
+    }
+  },
+  "modes": {
+    "bam-m3": {
+      "calibration": {
+        "all": {
+          "coverage": 0.9006753841034217,
+          "hits": 14032,
+          "mass": 1.0,
+          "runs": 13,
+          "ticks": 15580
+        },
+        "disabled": {
+          "coverage": 0.6731829573934837,
+          "hits": 2686,
+          "mass": 0.2559825495605312,
+          "runs": 5,
+          "ticks": 3990
+        },
+        "powered": {
+          "coverage": 0.9789451765128943,
+          "hits": 11346,
+          "mass": 0.7440174504394688,
+          "runs": 13,
+          "ticks": 11590
+        }
+      },
+      "validation": {
+        "all": {
+          "coverage": 0.9580905778620625,
+          "hits": 10333,
+          "mass": 1.0,
+          "runs": 9,
+          "ticks": 10785
+        },
+        "disabled": {
+          "coverage": 0.9335839598997493,
+          "hits": 2235,
+          "mass": 0.2218515429524604,
+          "runs": 3,
+          "ticks": 2394
+        },
+        "powered": {
+          "coverage": 0.9650774592961194,
+          "hits": 8098,
+          "mass": 0.7781484570475397,
+          "runs": 9,
+          "ticks": 8391
+        }
+      }
+    },
+    "limited": {
+      "calibration": {
+        "all": {
+          "coverage": 0.8528437453710462,
+          "hits": 13287,
+          "mass": 1.0,
+          "runs": 13,
+          "ticks": 15580
+        },
+        "disabled": {
+          "coverage": 0.7155388471177945,
+          "hits": 2855,
+          "mass": 0.2559825495605312,
+          "runs": 5,
+          "ticks": 3990
+        },
+        "powered": {
+          "coverage": 0.9000841130549707,
+          "hits": 10432,
+          "mass": 0.7440174504394688,
+          "runs": 13,
+          "ticks": 11590
+        }
+      },
+      "validation": {
+        "all": {
+          "coverage": 0.8987451516590296,
+          "hits": 9693,
+          "mass": 1.0,
+          "runs": 9,
+          "ticks": 10785
+        },
+        "disabled": {
+          "coverage": 0.9218880534670008,
+          "hits": 2207,
+          "mass": 0.2218515429524604,
+          "runs": 3,
+          "ticks": 2394
+        },
+        "powered": {
+          "coverage": 0.8921470681853744,
+          "hits": 7486,
+          "mass": 0.7781484570475397,
+          "runs": 9,
+          "ticks": 8391
+        }
+      }
+    },
+    "weighted-m3": {
+      "calibration": {
+        "all": {
+          "coverage": 0.9000346271179924,
+          "hits": 14022,
+          "mass": 1.0,
+          "runs": 13,
+          "ticks": 15580
+        },
+        "disabled": {
+          "coverage": 0.6649122807017543,
+          "hits": 2653,
+          "mass": 0.2559825495605312,
+          "runs": 5,
+          "ticks": 3990
+        },
+        "powered": {
+          "coverage": 0.9809295277130421,
+          "hits": 11369,
+          "mass": 0.7440174504394688,
+          "runs": 13,
+          "ticks": 11590
+        }
+      },
+      "validation": {
+        "all": {
+          "coverage": 0.9485390889489462,
+          "hits": 10230,
+          "mass": 1.0,
+          "runs": 9,
+          "ticks": 10785
+        },
+        "disabled": {
+          "coverage": 0.9256474519632414,
+          "hits": 2216,
+          "mass": 0.2218515429524604,
+          "runs": 3,
+          "ticks": 2394
+        },
+        "powered": {
+          "coverage": 0.9550655363639491,
+          "hits": 8014,
+          "mass": 0.7781484570475397,
+          "runs": 9,
+          "ticks": 8391
+        }
+      }
+    }
+  },
+  "paired_median_cpu_ratio": 1.0110975749567022,
+  "qualification": {
+    "all_mae": true,
+    "coverage_gap": true,
+    "interval_score": true,
+    "sweep_endpoint": true,
+    "sweep_tail": true,
+    "training_cost": true
+  },
+  "validation_choice": "limited",
+  "validation_rollouts": 27,
+  "validation_ticks_per_arm": 10785
+}
