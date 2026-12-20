@@ -9,7 +9,13 @@ command and drive bit. The simulator runs locally without an LLM.
 [Get v0.2.0](https://github.com/nazeeh111/Motion-ID/releases/tag/v0.2.0) ·
 [Watch the 33 s replay](https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/motion-id-v0.2.0.mp4) ·
 [Open the offline viewer](https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/compare.html) ·
-[Read the results](docs/v02-results.md)
+[MD-300 results](docs/v02-results.md) · [ST3025 results](docs/st3025-results.md)
+
+The release includes four calibrated outputs, two recording campaigns
+and their test trajectories. The [offline viewer](https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/compare.html)
+lets you inspect 338 complete runs and 3,044 comparisons, including
+the cases where the proposed models lost. Download the file and open
+it locally.
 
 ## Replay a real recording
 
@@ -73,6 +79,32 @@ and knee fits used 81.4% and 75.5% of the v0.1 implementation's CPU
 time per sample. Isolated peak RSS was 195.4 and 203.6 MiB respectively.
 [See actual throughput, memory and calibration costs](docs/v02-costs.md).
 
+## A second test on the Waveshare ST3025
+
+A torque-limited fit cut sweep endpoint error from **198.66 to 152.88
+mrad** on 16 fresh sweeps, with lower final-second error on all 16.
+Sweep coverage moved from 92.40% to 89.27% against a 90% target.
+Both fits used the same recordings and 1,024 passes. The median paired
+training CPU ratio was 1.011, inside the 1.05 limit.
+
+**M3 remains the default.** Across 57 primary runs, the experimental fit
+raised angle MAE by 16.7%, above the 5% limit. Mean coverage moved
+from 96.50% to 84.00%. The small improvement in distance to 90% came
+with substantial undercoverage, particularly on the unfamiliar family.
+Results from the two campaigns are reported separately.
+
+~~~sh
+motion-id st3025 demo --csv st3025.csv
+motion-id st3025 demo --limited --csv challenger.csv
+~~~
+
+[![Measured and predicted motion on a gain-8 ST3025 sweep at 528 g. The shaded area is the experimental interval.](docs/st3025-sweep.png)](https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/st3025-v0.2.0.mp4)
+
+[Watch the 15 s replay](https://github.com/nazeeh111/Motion-ID/releases/download/v0.2.0/st3025-v0.2.0.mp4) ·
+[Compare the pairs and timing sensitivity](docs/st3025-results.md) ·
+[Refit from raw recordings](docs/st3025-reproduction.md) ·
+[Check the controller and units](docs/st3025-method.md)
+
 ## Fit, export and replay
 
 For the full refit, fetch the verified [public recordings](https://github.com/mangdangroboticsclub/bam/releases/tag/md300-data-v1).
@@ -118,6 +150,7 @@ From a checkout, install the backend extras and try a state handoff.
 ~~~sh
 python -m pip install '.[native,learning]'
 python examples/state_handoff.py side
+python examples/state_handoff.py st3025
 ~~~
 
 The example moves a running MuJoCo model into two PyTorch environments,
@@ -129,7 +162,8 @@ optional fused path applies one control through four 5 ms ticks.
 ## Reproduce and inspect
 
 - [Repeat the split, calibration, timing and held-out comparisons](docs/v02-reproduction.md)
-- [Inspect every paired change](results/v02/paired-runs.csv) or [all ten predictors](results/v02/trajectories.csv)
+- Inspect the [MD-300 pairs](results/v02/paired-runs.csv) and [ten predictors](results/v02/trajectories.csv)
+- Inspect the [ST3025 pairs](results/st3025/paired-runs.csv) and [six predictors](results/st3025/trajectories.csv)
 - [Check the recording assumptions, mechanics, sensing and Anchor-Lab assessment](docs/recordings.md)
 - [Plan independent physical tests](docs/physical-trials.md)
 - [Read the original hip study](docs/results.md) · [Report an issue](https://github.com/nazeeh111/Motion-ID/issues)

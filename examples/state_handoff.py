@@ -6,14 +6,21 @@ import json
 import numpy as np
 import torch
 
-from motion_id.batch import Batch
-from motion_id.native import Native
-from motion_id.release import example
-
 
 @torch.no_grad()
 def run(axis):
-    servo, recording = example(axis)
+    if axis == "st3025":
+        from motion_id.st3025 import example as waveshare_example
+        from motion_id.st3025.batch import Batch
+        from motion_id.st3025.native import Native
+
+        servo, recording = waveshare_example()
+    else:
+        from motion_id.batch import Batch
+        from motion_id.native import Native
+        from motion_id.release import example
+
+        servo, recording = example(axis)
     goals, enabled = recording.command, recording.enabled
     # Only the first position initializes the physical state.
     native = Native(servo, recording.rig)
@@ -58,5 +65,7 @@ def run(axis):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("axis", choices=["side", "knee", "hip"], nargs="?", default="side")
+    parser.add_argument(
+        "axis", choices=["side", "knee", "hip", "st3025"], nargs="?", default="side"
+    )
     print(json.dumps(run(parser.parse_args().axis), indent=2))

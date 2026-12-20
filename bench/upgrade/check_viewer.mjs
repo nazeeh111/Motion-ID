@@ -11,9 +11,13 @@ assert.doesNotMatch(html, /<script[^>]+src|fetch\(|XMLHttpRequest|navigator\.sen
 const js = html.split("<script>")[1].split("</script>")[0];
 const data = JSON.parse(js.split("const data=")[1].split(";\n")[0]);
 if (!development) {
-  assert.equal(data.series.length, 254);
-  assert.equal(data.series.filter(x => x.axis !== "hip").length, 169);
-  assert.equal(data.series.filter(x => x.axis !== "hip" && x.role === "sweep").length, 47);
+  assert.equal(data.series.length, data.st3025?338:254);
+  assert.equal(data.series.filter(x => ["side","knee"].includes(x.axis)).length, 169);
+  assert.equal(data.series.filter(x => ["side","knee"].includes(x.axis) && x.role === "sweep").length, 47);
+}
+if(data.st3025){
+  assert.equal(Object.keys(data.st3025).length,6);
+  assert.equal(data.series.filter(r=>r.axis==="st3025"&&r.role==="passive").length,27);
 }
 assert.equal(data.dt, .005);
 assert.equal(Object.keys(data.methods).length, 10);
@@ -64,9 +68,9 @@ const parse=(v,k)=>v.slice(0,k+1).reduce((a,b)=>a+b,0)/1e6;
 const fmt=(v,k)=>(v>0?"+":"")+v.toFixed(k);
 const seen=new Set();
 let cases=0;
-for (const axis of development?["side"]:["side","knee","hip"]) {
+for (const axis of development?["side"]:["side","knee","hip",...(data.st3025?["st3025"]:[])]) {
   dom.axis.value=axis;dom.axis.onchange();
-  for (const role of development?["all"]:["sweep","family","gain"]) {
+  for (const role of development?["all"]:["sweep","family","gain",...(axis==="st3025"?["passive"]:[])]) {
     dom.role.value=role;dom.role.onchange();
     for (let n=0;n<dom.run.options.length;n++) {
       dom.run.value=String(n);dom.run.onchange();
@@ -77,7 +81,7 @@ for (const axis of development?["side"]:["side","knee","hip"]) {
       assert.equal(+dom.slider.max,last);
       assert.equal(+dom.slider.value,last);
       const selected=r.fits[r.method];
-      for(const key of Object.keys(data.methods)) {
+      for(const key of Object.keys(axis==="st3025"?data.st3025:data.methods)) {
         dom.model.value=key;dom.model.onchange();cases++;
         const target=r.fits[key];
         assert.equal(dom.a0.textContent,(selected.stats.mae_rad*1000).toFixed(2));
@@ -115,11 +119,17 @@ now+=100;raf(now);assert.equal(+dom.slider.value,tail+20);
 dom.rate.value=".5";dom.rate.onchange();now+=200;raf(now);assert.equal(+dom.slider.value,tail+40);
 now+=2000;raf(now);assert.equal(+dom.slider.value,+dom.slider.max);assert.equal(dom.play.textContent,"Play");
 if(!development){
+  for(const axis of (data.st3025?["st3025","hip","side"]:["hip","side"])){
+  dom.axis.value=axis;dom.axis.onchange();
+  dom.role.value="all";dom.role.onchange();
+  if (axis==="st3025") assert.equal(dom.run.options.length,57);
   for(const scope of ["fresh-sweep","fresh"]){
     dom.scope.value=scope;dom.scope.onchange();
-    const runs=data.series.filter(r=>r.axis!=="hip"&&(scope==="fresh"||r.role==="sweep"));
+    const runs=data.series.filter(r=>(axis==="st3025"?r.axis===axis&&r.role!=="passive":["side","knee"].includes(r.axis))&&(scope==="fresh"||r.role==="sweep"));
     const avg=runs.map(r=>r.fits[r.method].stats.coverage).reduce((a,b)=>a+b)/runs.length;
     assert.equal(dom.a3.textContent,(100*avg).toFixed(2)+"%");
+    assert.equal(runs.length,axis==="st3025"?(scope==="fresh"?57:16):(scope==="fresh"?169:47));
+  }
   }
 }
 console.log("Control checks passed",seen.size,"recordings",cases,"comparisons",calls,"canvas calls");

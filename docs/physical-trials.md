@@ -96,8 +96,8 @@ measurements together. No transfer claim follows from the current release.
 ## 6. Confirm the v0.2 sweep and interval results on new hardware
 
 This is a proposed follow-up to the public replay study. A new confirmatory
-cohort must be independent of both the earlier hip work and the two devices
-used for the 0.2 comparison. Keep a sample of the **same command waveform**
+cohort must use modules and sessions independent of the MD-300 side,
+knee and hip data and the Waveshare ST3025 campaign. Keep a sample of the **same command waveform**
 on another module separate from **a new motion family** on that module.
 A run at a withheld gain tests interpolation under a changed controller.
 It cannot establish performance on a new mechanism.
@@ -140,3 +140,31 @@ reason, controller revision, model digest and predeclared analysis
 revision. A material change requires a new untouched cohort. Passing
 this test would support the specified prediction claim. It would still
 leave the separate policy study in section 5 to be run.
+
+## 7. Discriminate timing, sensing and torque on ST3025
+
+The [timing sensitivity](st3025-results.md#what-could-look-like-a-torque-limit)
+suggests a specific replication. Use matched heavy and light configurations.
+Include a sweep with reversals, a nested sinusoid and drive-off intervals.
+Choose safe amplitudes, limits and abort conditions through the lab review
+in section 2. The fitted 4.19 N m value is an effective simulation
+parameter and supplies no hardware safety rating.
+
+* Time-stamp the goal write and the returned status separately. Capture a
+  common synchronization pulse on the bus trace and independent encoder.
+  Estimate clock offsets from the pulse before examining prediction error.
+  Retain both the transaction midpoint and the measured write time.
+* Weigh the fixture, measure pivot-to-centroid distances, independently
+  measure shaft zero and record backlash in each direction. Use those
+  measurements to propagate geometry uncertainty before fitting.
+* With synchronized current and supply measurements, compare reversal
+  events at which the frozen model clips its torque with matched events
+  where it does not. An inferred limit should predict a repeatable change
+  in current and independent link acceleration after controlling for speed
+  and supply. Loss of the effect after synchronizing clocks favors a
+  timing explanation. Loss of the effect only with the independent angle
+  measurement favors a sensing explanation.
+* Predeclare both a fixed-parameter ablation of the extra cap and a refit
+  under identical training weights, bounds and evaluation limits. Report
+  both to separate the effect of clipping from that of fitting other
+  parameters differently. Repeat at a withheld gain and on a second unit.

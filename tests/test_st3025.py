@@ -36,7 +36,20 @@ def test_real_cli_fit_export_replay(tmp_path, capsys):
         main(["st3025", *map(str, args)])
         return capsys.readouterr().out
 
-    result = json.loads(call("fit", *train, "--calibration", *cal, "--budget", 20, "-o", out))
+    result = json.loads(
+        call(
+            "fit",
+            *train,
+            "--calibration",
+            *cal,
+            "--variant",
+            "limited",
+            "--budget",
+            20,
+            "-o",
+            out,
+        )
+    )
     assert result["fit_mae_rad"] > 0
     model = st.Model.load(out)
     assert model.band.calibration_runs == 2

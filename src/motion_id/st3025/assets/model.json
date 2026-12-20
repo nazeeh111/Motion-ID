@@ -1,0 +1,710 @@
+{
+  "contract": {
+    "control": "radians, P gain and voltage from the rig, 1.0 normalized duty limit",
+    "device": "Waveshare ST3025",
+    "dt_s": 0.005,
+    "geometry": "uniform rod and point load, down at zero",
+    "initial": "q[0], v=0, prefill with goal[0]",
+    "input": "goal[k] and enable[k] apply over [k,k+1)",
+    "integration": "semi-implicit Euler",
+    "mode": "voltage position, I=D=0, internal profiles off",
+    "off": "zero motor torque, retained bearing and load friction",
+    "output": "position[k] before stepping",
+    "previous_goals": "eight goals, newest first, fractional lag up to 40 ms",
+    "reset": "explicit episode start, only selected environments",
+    "state": [
+      "q_rad",
+      "v_rad_s",
+      "previous_goals_rad",
+      "last_enabled",
+      "tick"
+    ]
+  },
+  "limits": {
+    "arm_length": [
+      0.153,
+      0.272
+    ],
+    "arm_mass": [
+      0.046,
+      0.065
+    ],
+    "command_rad": [
+      -1.5707963267948966,
+      1.5707963213188076
+    ],
+    "duration_s": [
+      5.99,
+      5.995
+    ],
+    "gains": [
+      4,
+      16,
+      32
+    ],
+    "inertia_kg_m2": [
+      0.0004765473333333334,
+      0.04737622708333333
+    ],
+    "interpretation": "observed excitation and measured loads only, no safety guarantee",
+    "kp": [
+      4.0,
+      32.0
+    ],
+    "payload_mass": [
+      0.004,
+      1.082
+    ],
+    "voltage_v": [
+      11.8,
+      12.2
+    ]
+  },
+  "parameters": {
+    "armature_kg_m2": 0.004035225162523257,
+    "delay_s": 0.01457569529340878,
+    "drag_nm_s_rad": 0.6334875578443284,
+    "dry_nm": 0.04907069918708757,
+    "kp_nm_per_rad": 1.0922347418405505,
+    "load_friction": 0.05627749196971903,
+    "stall_12v_nm": 5.2191818238529635,
+    "torque_limit_nm": null,
+    "viscous_nm_s_rad": 0.01706617756210482,
+    "zero_rad": 0.013617508813212137
+  },
+  "provenance": {
+    "algorithm": "bounded-cma-es/1",
+    "archive_sha256": "ae103fe4f05d825005944a860c5de0a0505cd629698b3b54f1f8ff0404120017",
+    "budget": 1024,
+    "calibration": [
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "6082079b13a74db73483ddc70285dec137b5b80649221f670567d729e02f2d39",
+        "rig": {
+          "arm_length": 0.157,
+          "arm_mass": 0.046,
+          "kp": 4.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.9
+        },
+        "samples": 1200,
+        "source_sha256": "4871260d09c90003baa64ea0d9098dd51f5fbeed7a47b1acc9a3acb042b58336"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "9af2248b6223dbb5f93c26f9ba953c0a78ca7efca67c0ab32ba3c3afbed4523e",
+        "rig": {
+          "arm_length": 0.157,
+          "arm_mass": 0.046,
+          "kp": 4.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.9
+        },
+        "samples": 1199,
+        "source_sha256": "313990a42fd9e4da88dbe8b41348fee50e52972ab4b28dd3acb508011470d97d"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "a98a6c7454c7367aa47431218a1a68d10149e6b110186ae88cd59be0891e560d",
+        "rig": {
+          "arm_length": 0.208,
+          "arm_mass": 0.055,
+          "kp": 32.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1200,
+        "source_sha256": "87848859c8a3504a79395f33653b7a4e2d32793ca16dc051558cbf7b9e3aac4d"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "0ef51c08749f854ec33db4c0367b0a99f6ad818638841665a7177509bfd5e59f",
+        "rig": {
+          "arm_length": 0.208,
+          "arm_mass": 0.055,
+          "kp": 4.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1199,
+        "source_sha256": "99c42036085ca84db92d9fe0fbc66091db8d79055318f19a60502fee19f90930"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "618cc04a95a647f3809055ab1b70f0d383d167bd07830f0925ffc72561bf3553",
+        "rig": {
+          "arm_length": 0.272,
+          "arm_mass": 0.065,
+          "kp": 32.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1199,
+        "source_sha256": "ed683255301fb3b65b5b37a3c0e1b8b59600ac124c7a6cda9b252f1033613ba4"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "7b6276307dc7f30cb16ecba7fe5176d61658093800d016ed45afd074d0dca8cc",
+        "rig": {
+          "arm_length": 0.272,
+          "arm_mass": 0.065,
+          "kp": 32.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1199,
+        "source_sha256": "4c90345252b1a641ad169d2dd150014948ee3ff8e0b7d7789389bd62a2209d8e"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "99e5fbacb2a5604a8405d415fc73ed7df4bc88b89d0c43c38777bb25df67855b",
+        "rig": {
+          "arm_length": 0.205,
+          "arm_mass": 0.055,
+          "kp": 16.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.2
+        },
+        "samples": 1200,
+        "source_sha256": "2a3ef9392fe1ef9b20b83b66eb969992ba4f7a5e6c51b7ba4efa734e5c698b81"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "11e5a240ed7bf6a06dfcd7e7816d1f10ffac1dff0e7ca2c9012e724f558f40e4",
+        "rig": {
+          "arm_length": 0.205,
+          "arm_mass": 0.055,
+          "kp": 32.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.2
+        },
+        "samples": 1200,
+        "source_sha256": "45f722aa2064ba03e56be6404c44dd3ecaa29bd5c969f45b1eff07b1bed4c1fe"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "fc32843c8725e9de773362d9598cca33132168b55be05a299136fd8064a7c50e",
+        "rig": {
+          "arm_length": 0.271,
+          "arm_mass": 0.065,
+          "kp": 4.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.0
+        },
+        "samples": 1200,
+        "source_sha256": "f0d5555f896768a170a4f02aa9a28a3ccf7e0d8e32bd2b2ff0c902b4fdc898de"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "40ba7b5441c8f8401a91970d592aee1102818b3e06ac30e6998bf4f3d96d0528",
+        "rig": {
+          "arm_length": 0.153,
+          "arm_mass": 0.046,
+          "kp": 16.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1199,
+        "source_sha256": "3f6770a4c090493ea2da34b4616d328f01e1f699862570999e5531ba62f95e74"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "5dc994fe06fdd0607733b22ee76fc7243f58a602b472f65c14ab602e2ca202ab",
+        "rig": {
+          "arm_length": 0.153,
+          "arm_mass": 0.046,
+          "kp": 16.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1199,
+        "source_sha256": "ebf47de52fff4594e7710ff6c52ebb7bfb437a820d954914e9693943c23e7ef1"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "034e79316be45d0ff872cbc6390ea184ce89a95151451262efcf550c6d1abf6d",
+        "rig": {
+          "arm_length": 0.2075,
+          "arm_mass": 0.055,
+          "kp": 4.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1200,
+        "source_sha256": "bcc2820e7aa4080e1d5e5b630f591d57fd89ebb501e8d897daf1ea76aae26d3f"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "4559fcd53773fcf0c2afeaf1fae77ec49e232ed3a5023e4c76cf838cc5e57413",
+        "rig": {
+          "arm_length": 0.2075,
+          "arm_mass": 0.055,
+          "kp": 4.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1199,
+        "source_sha256": "cb795834a3bcb389efd2b804c4c6b5f142e2fc95ae385a4d024c6689bd00f4d7"
+      }
+    ],
+    "calibration_passes": 1,
+    "fit": [
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "d96b9cbc54183b60d67389a966747985a4c7de71d5709009f9f98db2d53a4130",
+        "rig": {
+          "arm_length": 0.157,
+          "arm_mass": 0.046,
+          "kp": 16.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.9
+        },
+        "samples": 1199,
+        "source_sha256": "51e21844346b5f04d14ddb8bf0f53790b6e25c3ea8cce42462fc466745b8ea38"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "b4bce4b525622f342e3b42b3878d3300dbd5e756b0bb604824c0af33722e1ef2",
+        "rig": {
+          "arm_length": 0.157,
+          "arm_mass": 0.046,
+          "kp": 16.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.9
+        },
+        "samples": 1199,
+        "source_sha256": "8db9456729538a3b400b8b163b3e67af1f35a6ee31190c33222351fb970a9fe7"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "869a62c93134a05369d817b3b3eb968c65d746c216ed899c3eb1b27277494e7a",
+        "rig": {
+          "arm_length": 0.157,
+          "arm_mass": 0.046,
+          "kp": 32.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.9
+        },
+        "samples": 1200,
+        "source_sha256": "1c6d1f739e6d5a13e429a05f4c3da7854d2ca554aed15e0d5a2406ddf7b48fab"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "4669072c30a04b5f4a38a6a6fc6d5db3696ffc8fcdeb690817abbaa543b77179",
+        "rig": {
+          "arm_length": 0.157,
+          "arm_mass": 0.046,
+          "kp": 32.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.9
+        },
+        "samples": 1199,
+        "source_sha256": "0fa6e8b263e37705aeef30831a6f78ea31e6cbc52d832a66c727e5cb9de76125"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "dd55cd4745ecceccd9c51d9082f6be07380bf9bdc3070105762b4a5f6ce65aba",
+        "rig": {
+          "arm_length": 0.157,
+          "arm_mass": 0.046,
+          "kp": 4.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.9
+        },
+        "samples": 1199,
+        "source_sha256": "30ddd2ab7afa55ec1387665ee4289cae6e1a59b89a8e92c5947b880d8a670786"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "d3d18792526a1d527233b2132497136744d58ed743f02d8318cc55a723cb9bcc",
+        "rig": {
+          "arm_length": 0.208,
+          "arm_mass": 0.055,
+          "kp": 16.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1200,
+        "source_sha256": "238f9e681d75816025503bed2ba6165f0798e0a9436253963757195358cc64bb"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "11f1ffa54820140308fdfc9505e6693a1535b8bd30f18fd4f83001e67d2df933",
+        "rig": {
+          "arm_length": 0.208,
+          "arm_mass": 0.055,
+          "kp": 32.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1199,
+        "source_sha256": "dff0ec8c2a30bab295c99b3cfa1007e430110fc08760564f32a93ac36d0fdf31"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "3ea9c6520687969ab3dbaa668db791545fdd3f21e3abf28e996ecf7f8ae971e3",
+        "rig": {
+          "arm_length": 0.208,
+          "arm_mass": 0.055,
+          "kp": 4.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1200,
+        "source_sha256": "c53af1a147c47a20ad995440ad8a60d5faf87855719b1b1e38dfc7a592c0ca64"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "16275215c30b76b2fafea3b5dc1708a88bf9b7c720a9871d12898cf21de2bd7b",
+        "rig": {
+          "arm_length": 0.272,
+          "arm_mass": 0.065,
+          "kp": 16.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1200,
+        "source_sha256": "67f3f4a5c4d79bd81f3b20b6f85840f21e43a79e14683c02802ff7ab0a602100"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "5492d1995155c1c12fd7a497c03443d5be19c7eab1aa732ceed8ed0ba0676265",
+        "rig": {
+          "arm_length": 0.272,
+          "arm_mass": 0.065,
+          "kp": 16.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1199,
+        "source_sha256": "6d1c7b3e3bfd3a3153e5f4b26f3c40fe597d3b648a24011f9786df9ac837cffd"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "fe0c842e98d8f1bd75517b47b6f3c3e5b876c3934b4d51929e4556e4b35e37ca",
+        "rig": {
+          "arm_length": 0.272,
+          "arm_mass": 0.065,
+          "kp": 32.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1200,
+        "source_sha256": "739657946dcbf8e712fcbcc69f4a8f11dba9db47d6172e57231f615e34aa1fbd"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "4ff6b654a63870deccc88a1cddad7c0e21cec86cfce930cd86902969af7268be",
+        "rig": {
+          "arm_length": 0.272,
+          "arm_mass": 0.065,
+          "kp": 4.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1200,
+        "source_sha256": "a8f6b23d7f7d0da6c1b1bb38ec436a4ef98012365c52b62dbd3f4a3a4c65e91e"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "1c62e06727b3a2949277f9e608431923dc9d08716d0ebf89b3eb98a08a9b165c",
+        "rig": {
+          "arm_length": 0.272,
+          "arm_mass": 0.065,
+          "kp": 4.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1199,
+        "source_sha256": "585b48f9cbf72a509c21066cc53695d4faf724e32dcc240d671bfe97aaf9da85"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "60bf11c13ee43d6cfd4332f0d1298b37b669f37e0d4f1adc7d84a2bb129bfd69",
+        "rig": {
+          "arm_length": 0.272,
+          "arm_mass": 0.065,
+          "kp": 4.0,
+          "payload_mass": 0.004,
+          "voltage_v": 11.8
+        },
+        "samples": 1199,
+        "source_sha256": "f6a44f0eea005ae28169f5781f9a785b6a24ecc62b577d2521263a89099d8fb6"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "fc2c3ce23544342c0c02c5c28830d7f3ab15971ef4a82938594198c765bb58ff",
+        "rig": {
+          "arm_length": 0.205,
+          "arm_mass": 0.055,
+          "kp": 16.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.2
+        },
+        "samples": 1200,
+        "source_sha256": "70b20ba73cb0354e700069c26735ed50dc3de27ee7d2be25271e759e7ca982aa"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "46c1906f5898972ff793bf9e95c811e79e20ab2ab3a3d3c3168b12152d433ff4",
+        "rig": {
+          "arm_length": 0.205,
+          "arm_mass": 0.055,
+          "kp": 32.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.2
+        },
+        "samples": 1200,
+        "source_sha256": "29c9eff29fc4124d049d71c4959fb415e99c2ca52905b645b2bd9df6ee8f7924"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "1e8236f0b5da95619a730eff62496c2d57fa2cf4c836b34a1399a82918981e2a",
+        "rig": {
+          "arm_length": 0.205,
+          "arm_mass": 0.055,
+          "kp": 4.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.2
+        },
+        "samples": 1200,
+        "source_sha256": "17f5489163a86bd9b5841dfef397d7f0536c7485f610b787693e3381a86284fd"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "21f0caafc467f0cf12f8e98fd4636a6f4cc20fff995b29da94fe4b0f440bf63d",
+        "rig": {
+          "arm_length": 0.271,
+          "arm_mass": 0.065,
+          "kp": 16.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.0
+        },
+        "samples": 1199,
+        "source_sha256": "9197df16b9146ec75d52e3c4c5dbc99b02433cf37d3826605b40ae9fb697a086"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "2d7c6b116ba3d45e3e1243f68f8c4fe2b738d00e870755ce491d803400c9e737",
+        "rig": {
+          "arm_length": 0.271,
+          "arm_mass": 0.065,
+          "kp": 16.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.0
+        },
+        "samples": 1199,
+        "source_sha256": "cb5a2c2405780e0cb97bd96145bb0cd1c8638ac6e073a4e540830b178b3b2cf6"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "a714616709c5e2047002ad5d67676bb817c7c7914c75a77f8086b55182c2e19b",
+        "rig": {
+          "arm_length": 0.271,
+          "arm_mass": 0.065,
+          "kp": 32.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.0
+        },
+        "samples": 1200,
+        "source_sha256": "d3cea993bfe2c1007191fece613e0a04210c2cf152d41e4d4457d8df21a76419"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "9e171bc5c35e2fbe3ba21d974f4078296cd34363de16b3ad65e6f8eaa8547852",
+        "rig": {
+          "arm_length": 0.271,
+          "arm_mass": 0.065,
+          "kp": 32.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.0
+        },
+        "samples": 1199,
+        "source_sha256": "04eacb46ee9455b56b4e282f59b1fb573941ced8eb4acc4077f6e4d16be2c5c3"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "d68d2ea462e7c86ee4d4b63b28ebba993c4b1a2db48b9a05d6ba32074ca21659",
+        "rig": {
+          "arm_length": 0.271,
+          "arm_mass": 0.065,
+          "kp": 4.0,
+          "payload_mass": 0.528,
+          "voltage_v": 12.0
+        },
+        "samples": 1199,
+        "source_sha256": "22c143e920a4cb18609b936c90e97c8924f3cf39d053b62db55216805ae29638"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "a4e655a8fc25237102969b99ae1a2bbd98e7d954280030c9fb5a0d96764befaa",
+        "rig": {
+          "arm_length": 0.153,
+          "arm_mass": 0.046,
+          "kp": 16.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1200,
+        "source_sha256": "2de0615b377ef773728d27cd77d4935d89b211efccac6925f51f55a537623f00"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "3c339f33df83cfc3bfed95584b57f93d90ea9e7c1f41aaafcfa7a058c15e48ee",
+        "rig": {
+          "arm_length": 0.153,
+          "arm_mass": 0.046,
+          "kp": 32.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1200,
+        "source_sha256": "e02b89b4b2bcd0afb818ab210383f59bf066f48604a157740b12a945f7dfc3a6"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "1a807ac3886c55a69fe27cf6b9fdbcc179719cc305950b41a8137bf7421e57a3",
+        "rig": {
+          "arm_length": 0.153,
+          "arm_mass": 0.046,
+          "kp": 4.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1200,
+        "source_sha256": "87a246a4aa1fa4891ca8e36edb9afcfecdd92a4a6a87db383118a7097692a208"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "07250d34ad6fb10a72c6c8638cec48e0b1d6d1a1a78c167d17f59a3b23c4f1b6",
+        "rig": {
+          "arm_length": 0.153,
+          "arm_mass": 0.046,
+          "kp": 4.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1199,
+        "source_sha256": "f33d90ce4253db6c6c6e5050bd854b4bffc9a3dfa61331cc4f0cd911c98b89a2"
+      },
+      {
+        "family": "lift_and_drop",
+        "recording_sha256": "0ab4fc93b77228c9612c0af37fa6b4a4ee50f747b8f8ecfe1f81a603e18c8787",
+        "rig": {
+          "arm_length": 0.2075,
+          "arm_mass": 0.055,
+          "kp": 16.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1200,
+        "source_sha256": "ddbda964999ddde7d2624011d3cbfaee62919ca3113a6b0a719450eb449b3203"
+      },
+      {
+        "family": "up_and_down",
+        "recording_sha256": "e083aaca85bdbc82ca115258241cfd7acec419e927da3c4f75a9886270ece563",
+        "rig": {
+          "arm_length": 0.2075,
+          "arm_mass": 0.055,
+          "kp": 16.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1199,
+        "source_sha256": "72e93e3a32997cb8c2e36258ffe30eb1edb4661aab74f5ad6baa14c5d65b50a5"
+      },
+      {
+        "family": "sin_time_square",
+        "recording_sha256": "89419a1fe6781394a8ae35e5e583670908c15a93acce4b33b5002625f676313b",
+        "rig": {
+          "arm_length": 0.2075,
+          "arm_mass": 0.055,
+          "kp": 4.0,
+          "payload_mass": 1.082,
+          "voltage_v": 12.1
+        },
+        "samples": 1199,
+        "source_sha256": "bc70883e437c32ed639e52d8846bd93e0f09fff7727c6fa32d43a5384784f6a1"
+      }
+    ],
+    "fit_mae_rad": 0.019677603184632374,
+    "loss_rad": 0.019677603184632374,
+    "optimizer_passes": 1024,
+    "plan_sha256": "85089108ac9d3bb007238476feb0f92d63309cf8c74e24b44e45e1e99ec093fb",
+    "prior_training": "no reused weights, architecture and loss chosen on development data",
+    "probe_sources": [
+      "51e21844346b5f04d14ddb8bf0f53790b6e25c3ea8cce42462fc466745b8ea38",
+      "585b48f9cbf72a509c21066cc53695d4faf724e32dcc240d671bfe97aaf9da85",
+      "29c9eff29fc4124d049d71c4959fb415e99c2ca52905b645b2bd9df6ee8f7924",
+      "9197df16b9146ec75d52e3c4c5dbc99b02433cf37d3826605b40ae9fb697a086",
+      "bc70883e437c32ed639e52d8846bd93e0f09fff7727c6fa32d43a5384784f6a1"
+    ],
+    "raw_members": {
+      "04eacb46ee9455b56b4e282f59b1fb573941ced8eb4acc4077f6e4d16be2c5c3": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.271_kp32_up_and_down_r1_20260709_041103.json",
+      "0fa6e8b263e37705aeef30831a6f78ea31e6cbc52d832a66c727e5cb9de76125": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.157_kp32_up_and_down_r1_20260709_005136.json",
+      "17f5489163a86bd9b5841dfef397d7f0536c7485f610b787693e3381a86284fd": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.205_kp4_lift_and_drop_r1_20260709_031039.json",
+      "1c6d1f739e6d5a13e429a05f4c3da7854d2ca554aed15e0d5a2406ddf7b48fab": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.157_kp32_lift_and_drop_r1_20260709_005136.json",
+      "22c143e920a4cb18609b936c90e97c8924f3cf39d053b62db55216805ae29638": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.271_kp4_up_and_down_r1_20260709_041103.json",
+      "238f9e681d75816025503bed2ba6165f0798e0a9436253963757195358cc64bb": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.208_kp16_lift_and_drop_r1_20260709_032312.json",
+      "29c9eff29fc4124d049d71c4959fb415e99c2ca52905b645b2bd9df6ee8f7924": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.205_kp32_sin_time_square_r1_20260709_031039.json",
+      "2a3ef9392fe1ef9b20b83b66eb969992ba4f7a5e6c51b7ba4efa734e5c698b81": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.205_kp16_lift_and_drop_r1_20260709_031039.json",
+      "2de0615b377ef773728d27cd77d4935d89b211efccac6925f51f55a537623f00": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.153_kp16_lift_and_drop_r1_20260709_003754.json",
+      "30ddd2ab7afa55ec1387665ee4289cae6e1a59b89a8e92c5947b880d8a670786": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.157_kp4_up_and_down_r1_20260709_005136.json",
+      "313990a42fd9e4da88dbe8b41348fee50e52972ab4b28dd3acb508011470d97d": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.157_kp4_sin_time_square_r1_20260709_005136.json",
+      "3f6770a4c090493ea2da34b4616d328f01e1f699862570999e5531ba62f95e74": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.153_kp16_sin_time_square_r1_20260709_003754.json",
+      "45f722aa2064ba03e56be6404c44dd3ecaa29bd5c969f45b1eff07b1bed4c1fe": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.205_kp32_up_and_down_r1_20260709_031039.json",
+      "4871260d09c90003baa64ea0d9098dd51f5fbeed7a47b1acc9a3acb042b58336": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.157_kp4_lift_and_drop_r1_20260709_005136.json",
+      "4c90345252b1a641ad169d2dd150014948ee3ff8e0b7d7789389bd62a2209d8e": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.272_kp32_up_and_down_r1_20260709_041744.json",
+      "51e21844346b5f04d14ddb8bf0f53790b6e25c3ea8cce42462fc466745b8ea38": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.157_kp16_sin_time_square_r1_20260709_005136.json",
+      "585b48f9cbf72a509c21066cc53695d4faf724e32dcc240d671bfe97aaf9da85": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.272_kp4_sin_time_square_r1_20260709_041744.json",
+      "67f3f4a5c4d79bd81f3b20b6f85840f21e43a79e14683c02802ff7ab0a602100": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.272_kp16_lift_and_drop_r1_20260709_041744.json",
+      "6d1c7b3e3bfd3a3153e5f4b26f3c40fe597d3b648a24011f9786df9ac837cffd": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.272_kp16_up_and_down_r1_20260709_041744.json",
+      "70b20ba73cb0354e700069c26735ed50dc3de27ee7d2be25271e759e7ca982aa": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.205_kp16_up_and_down_r1_20260709_031039.json",
+      "72e93e3a32997cb8c2e36258ffe30eb1edb4661aab74f5ad6baa14c5d65b50a5": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.2075_kp16_up_and_down_r1_20260709_025711.json",
+      "739657946dcbf8e712fcbcc69f4a8f11dba9db47d6172e57231f615e34aa1fbd": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.272_kp32_lift_and_drop_r1_20260709_041744.json",
+      "87848859c8a3504a79395f33653b7a4e2d32793ca16dc051558cbf7b9e3aac4d": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.208_kp32_lift_and_drop_r1_20260709_032312.json",
+      "87a246a4aa1fa4891ca8e36edb9afcfecdd92a4a6a87db383118a7097692a208": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.153_kp4_lift_and_drop_r1_20260709_003754.json",
+      "8db9456729538a3b400b8b163b3e67af1f35a6ee31190c33222351fb970a9fe7": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.157_kp16_up_and_down_r1_20260709_005136.json",
+      "9197df16b9146ec75d52e3c4c5dbc99b02433cf37d3826605b40ae9fb697a086": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.271_kp16_sin_time_square_r1_20260709_041103.json",
+      "99c42036085ca84db92d9fe0fbc66091db8d79055318f19a60502fee19f90930": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.208_kp4_up_and_down_r1_20260709_032312.json",
+      "a8f6b23d7f7d0da6c1b1bb38ec436a4ef98012365c52b62dbd3f4a3a4c65e91e": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.272_kp4_lift_and_drop_r1_20260709_041744.json",
+      "bc70883e437c32ed639e52d8846bd93e0f09fff7727c6fa32d43a5384784f6a1": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.2075_kp4_sin_time_square_r1_20260709_025711.json",
+      "bcc2820e7aa4080e1d5e5b630f591d57fd89ebb501e8d897daf1ea76aae26d3f": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.2075_kp4_lift_and_drop_r1_20260709_025711.json",
+      "c53af1a147c47a20ad995440ad8a60d5faf87855719b1b1e38dfc7a592c0ca64": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.208_kp4_lift_and_drop_r1_20260709_032312.json",
+      "cb5a2c2405780e0cb97bd96145bb0cd1c8638ac6e073a4e540830b178b3b2cf6": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.271_kp16_up_and_down_r1_20260709_041103.json",
+      "cb795834a3bcb389efd2b804c4c6b5f142e2fc95ae385a4d024c6689bd00f4d7": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.2075_kp4_up_and_down_r1_20260709_025711.json",
+      "d3cea993bfe2c1007191fece613e0a04210c2cf152d41e4d4457d8df21a76419": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.271_kp32_lift_and_drop_r1_20260709_041103.json",
+      "ddbda964999ddde7d2624011d3cbfaee62919ca3113a6b0a719450eb449b3203": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.2075_kp16_lift_and_drop_r1_20260709_025711.json",
+      "dff0ec8c2a30bab295c99b3cfa1007e430110fc08760564f32a93ac36d0fdf31": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.208_kp32_up_and_down_r1_20260709_032312.json",
+      "e02b89b4b2bcd0afb818ab210383f59bf066f48604a157740b12a945f7dfc3a6": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.153_kp32_lift_and_drop_r1_20260709_003754.json",
+      "ebf47de52fff4594e7710ff6c52ebb7bfb437a820d954914e9693943c23e7ef1": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.153_kp16_up_and_down_r1_20260709_003754.json",
+      "ed683255301fb3b65b5b37a3c0e1b8b59600ac124c7a6cda9b252f1033613ba4": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.272_kp32_sin_time_square_r1_20260709_041744.json",
+      "f0d5555f896768a170a4f02aa9a28a3ccf7e0d8e32bd2b2ff0c902b4fdc898de": "waveshare_st3025_raw/raw/waveshare_st3025_m0.528_L0.271_kp4_lift_and_drop_r1_20260709_041103.json",
+      "f33d90ce4253db6c6c6e5050bd854b4bffc9a3dfa61331cc4f0cd911c98b89a2": "waveshare_st3025_raw/raw/waveshare_st3025_m1.082_L0.153_kp4_up_and_down_r1_20260709_003754.json",
+      "f6a44f0eea005ae28169f5781f9a785b6a24ecc62b577d2521263a89099d8fb6": "waveshare_st3025_raw/raw/waveshare_st3025_m0.004_L0.272_kp4_up_and_down_r1_20260709_041744.json"
+    },
+    "residual_passes": 0,
+    "seed": 42,
+    "source_release": "https://github.com/i1Cps/duck_mini_pro_headless/releases/download/st3025-bam-data-v1/waveshare_st3025_raw.zip",
+    "timing": "5 ms, held commands, linear measurement labels",
+    "variant": "bam-m3",
+    "weighted_objective": false
+  },
+  "schema": "motion-id/st3025/1",
+  "uncertainty": {
+    "calibration_runs": 13,
+    "coefficients_rad": {
+      "disabled": 0.0,
+      "disabled_inertia": 0.0,
+      "floor": 0.07968272060904436,
+      "gap": 0.0,
+      "load_ratio": 0.0,
+      "saturation": 0.0,
+      "speed": 0.0
+    },
+    "method": "constant",
+    "powered": 1.0,
+    "target": 0.9,
+    "unpowered": 1.0
+  }
+}

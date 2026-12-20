@@ -1,6 +1,9 @@
 # Reproduce Motion ID v0.2.0
 
-The wheel contains retained MD-300 models, the experimental profiles and three complete MD-300 sweeps.
+The wheel contains the retained MD-300 models, experimental profiles,
+the fitted ST3025 pair and four full example sweeps. This page covers
+the MD-300. Use the [ST3025 instructions](st3025-reproduction.md) for
+the independent comparison and combined viewer.
 A checkout or the source distribution adds the smaller example fit, all
 baseline models, calibration reports, per-run scores and benchmark code.
 Everything runs locally. The replay and optimizer have no language model

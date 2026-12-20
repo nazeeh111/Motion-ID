@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from . import Recording, Rig, fetch, fit, import_csv, import_raw, refit, release_model
+from .experiment import sweep_candidate
 from .plant import Model, replay, score
 from .public import example
 
@@ -25,7 +26,7 @@ def configure(commands):
     train.add_argument("--seed", type=int, default=42)
     train.add_argument("--budget", type=int, default=1024)
     train.add_argument(
-        "--variant", choices=["limited", "bam-m3", "weighted-m3"], default="limited"
+        "--variant", choices=["limited", "bam-m3", "weighted-m3"], default="bam-m3"
     )
     export = actions.add_parser("export", help="validate and export executable JSON")
     export.add_argument("model", type=Path)
@@ -37,6 +38,12 @@ def configure(commands):
     run.add_argument("model", type=Path)
     run.add_argument("run", type=Path)
     demo = actions.add_parser("demo", help="run the included gain-8 sweep offline")
+    for action in (rebuild, demo):
+        action.add_argument(
+            "--limited",
+            action="store_true",
+            help="use the experimental torque limit that missed the all-run MAE criterion",
+        )
     for action in (rebuild, train):
         action.add_argument("--fast", action="store_true", help="compile the C99 loss with cc")
     for action in (imp, train, export, rebuild):
@@ -86,8 +93,10 @@ def run(a, write_csv):
             model, r = Model.load(a.model), Recording.load(a.run)
         elif a.operation == "demo":
             model, r = example()
+            if a.limited:
+                model = sweep_candidate()
         else:
-            original = release_model()
+            original = sweep_candidate() if a.limited else release_model()
             refit(original, a.archive, fast=a.fast).export(a.out)
             model = Model.load(a.out)
             _, r = example()

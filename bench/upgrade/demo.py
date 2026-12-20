@@ -105,11 +105,15 @@ class Scene:
 
     def prepare(self):
         a = sheet()
-        i = ORDER.index(self.axis) + 1
-        header(a, f"MD-300-150    /    Frequency sweep    /    0{i} of 03")
+        st = self.axis == "st3025"
+        if st:
+            header(a, "ST3025    /    Frequency sweep    /    Held-out gain")
+        else:
+            i = ORDER.index(self.axis) + 1
+            header(a, f"MD-300-150    /    Frequency sweep    /    0{i} of 03")
         a.line([(476, 128), (476, 676)], GRID)
         a.line([(52, 704), (1388, 704)], LINE)
-        a.text(52, 153, TITLES[self.axis], 34, WHITE, "bold")
+        a.text(52, 153, "Waveshare ST3025" if st else TITLES[self.axis], 34, WHITE, "bold")
         label = "Hip study revisited" if self.axis == "hip" else "Fresh holdout"
         if self.development:
             label = "Validation preview"
@@ -121,10 +125,10 @@ class Scene:
             18,
         )
         a.text(52, 616, "Measured", 17)
-        a.text(254, 616, "Simulated", 17)
+        a.text(254, 616, "Torque limit" if st else "Simulated", 17)
         key(a, 520, 143, "Measured", WHITE)
-        key(a, 690, 143, "Motion ID v0.2", ACCENT)
-        key(a, 900, 143, "Original M3", BLUE, True)
+        key(a, 690, 143, "Torque limit" if st else "Motion ID v0.2", ACCENT)
+        key(a, 900, 143, "M3 · shipped" if st else "Original M3", BLUE, True)
         key(a, 1064, 143, "Goal", TEXT, True)
         a.line([(1200, 143), (1224, 143)], BAND, 14)
         a.text(1236, 143, "90% interval", 17, MINT)
@@ -188,11 +192,21 @@ class Scene:
             a.line([(pos, 465), (pos, 473)], "#738980", 1.5)
         a.text(52, 734, "Replay time", 16)
         labels = [
-            (292, "Original M3 endpoint", f"{abs(self.e[-1]):.1f} mrad", BLUE),
-            (600, "v0.2 endpoint error", f"{abs(self.d[-1]):.1f} mrad", ACCENT),
+            (
+                292,
+                "M3 endpoint" if st else "Original M3 endpoint",
+                f"{abs(self.e[-1]):.1f} mrad",
+                BLUE,
+            ),
+            (
+                600,
+                "Limited endpoint" if st else "v0.2 endpoint error",
+                f"{abs(self.d[-1]):.1f} mrad",
+                ACCENT,
+            ),
             (
                 912,
-                "v0.2 coverage",
+                "Limited coverage" if st else "v0.2 coverage",
                 f"{np.mean(abs(self.d[1:]) <= self.w[1:]) * 100:.1f}%",
                 MINT,
             ),
@@ -379,8 +393,9 @@ def capture(root, dest, axis):
     return scene, result
 
 
-def video(dest, scenes, end, ffmpeg):
-    path = dest / "motion-id-v0.2.0.mp4"
+def video(dest, scenes, end, ffmpeg, name="motion-id-v0.2.0.mp4"):
+    path = dest / name
+    seconds = len(scenes) * 9 + 6
     args = shlex.split(ffmpeg) + [
         "-nostdin",
         "-nostats",
@@ -431,8 +446,8 @@ def video(dest, scenes, end, ffmpeg):
         name=path.name,
         sha256=digest(path.read_bytes()),
         fps=FPS,
-        frames=33 * FPS,
-        seconds=33,
+        frames=seconds * FPS,
+        seconds=seconds,
         frame_size=[W, H],
         replay_s=8,
         endpoint_hold_s=1,

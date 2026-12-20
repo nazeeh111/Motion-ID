@@ -99,9 +99,14 @@ def one(row, z, load, method, check=None):
     return item
 
 
-def render(items, out):
+def render(items, out, waveshare=None):
     template = Path(__file__).with_name("trace.html").read_text()
     data = dict(methods=NAMES, dt=DT, series=items)
+    if waveshare:
+        from ..waveshare.viewer import LABELS, series
+
+        data["st3025"] = LABELS
+        items.extend(series(waveshare))
     raw = json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
     token = "/*MOTION_DATA*/"
     if template.count(token) != 1:
@@ -109,7 +114,7 @@ def render(items, out):
     write(out, template.replace(token, raw.replace("<", "\\u003c")).encode())
 
 
-def run(root, out):
+def run(root, out, waveshare=None):
     verify(root)
     audit = read(root / "results/v02/audit.json")["measurements"]
     selected = read(root / "results/v02/deployment.json")["outputs"]
@@ -128,7 +133,7 @@ def run(root, out):
             items.append(item)
     if len(items) != 254:
         raise ValueError("Incomplete viewer")
-    render(items, out)
+    render(items, out, waveshare)
     print("Verified all displayed scores", len(items), "runs", out.stat().st_size, "bytes")
 
 
@@ -136,5 +141,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--waveshare", type=Path, help="Also include the verified ST3025 traces")
     a = p.parse_args()
-    run(a.root, a.out)
+    run(a.root, a.out, a.waveshare)
